@@ -119,6 +119,14 @@ function Navigation({ parentToChild, modeChange }: any) {
             <MenuIcon />
           </IconButton>
 
+          <button
+            className="nav-brand"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="epena.dev"
+          >
+            epena<span>.dev</span>
+          </button>
+
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
             {mode === "dark" ? (
               <LightModeIcon

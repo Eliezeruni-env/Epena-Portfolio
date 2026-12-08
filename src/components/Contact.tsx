@@ -23,10 +23,22 @@ function Contact() {
 
   const sendEmail = (e: any) => {
     e.preventDefault();
+    const nameInvalid = name.trim() === "";
+    const emailInvalid = email.trim() === "";
+    const messageInvalid = message.trim() === "";
+    setNameError(nameInvalid);
+    setEmailError(emailInvalid);
+    setMessageError(messageInvalid);
 
-    setNameError(name === "");
-    setEmailError(email === "");
-    setMessageError(message === "");
+    if (nameInvalid || emailInvalid || messageInvalid) return;
+
+    const subject = encodeURIComponent(
+      lang === "es" ? `Contacto desde epena.dev - ${name}` : `Contact from epena.dev - ${name}`
+    );
+    const body = encodeURIComponent(
+      `${lang === "es" ? "Nombre" : "Name"}: ${name}\n${lang === "es" ? "Correo / Teléfono" : "Email / Phone"}: ${email}\n\n${message}`
+    );
+    window.location.href = `mailto:peliezer51@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (

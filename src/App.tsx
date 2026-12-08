@@ -15,14 +15,14 @@ import { LanguageProvider } from "./context/LanguageContext";
 import "./index.scss";
 
 function PortfolioContent() {
-  const [mode, setMode] = useState<string>("dark");
+  const [mode, setMode] = useState<string>(() =>
+    localStorage.getItem("preferred_theme") === "light" ? "light" : "dark"
+  );
 
   const handleModeChange = () => {
-    if (mode === "dark") {
-      setMode("light");
-    } else {
-      setMode("dark");
-    }
+    const nextMode = mode === "dark" ? "light" : "dark";
+    setMode(nextMode);
+    localStorage.setItem("preferred_theme", nextMode);
   };
 
   useEffect(() => {

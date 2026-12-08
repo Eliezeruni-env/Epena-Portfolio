@@ -14,6 +14,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
+import DownloadIcon from "@mui/icons-material/Download";
 
 import { useLanguage } from "../context/LanguageContext";
 import { cvTranslations } from "../translations/content";
@@ -32,6 +33,15 @@ export default function CvModal({ open, onClose }: CvModalProps) {
     window.print();
   };
 
+  const cvFile =
+    lang === "es"
+      ? "/documents/CV-Detallado-Espanol.pdf"
+      : "/documents/CV-Detailed-English.pdf";
+  const executiveCvFile =
+    lang === "es"
+      ? "/documents/CV-Ejecutivo-Espanol.pdf"
+      : "/documents/CV-Executive-English.pdf";
+
   return (
     <Dialog
       open={open}
@@ -46,6 +56,28 @@ export default function CvModal({ open, onClose }: CvModalProps) {
           <h2>Eliezer Alberto Peña Zabala</h2>
         </div>
         <div className="title-actions">
+          <Button
+            component="a"
+            variant="outlined"
+            size="small"
+            startIcon={<DownloadIcon />}
+            href={executiveCvFile}
+            download
+            className="print-btn"
+          >
+            {lang === "es" ? "CV ejecutivo" : "Executive CV"}
+          </Button>
+          <Button
+            component="a"
+            variant="outlined"
+            size="small"
+            startIcon={<DownloadIcon />}
+            href={cvFile}
+            download
+            className="print-btn"
+          >
+            {lang === "es" ? "CV detallado" : "Detailed CV"}
+          </Button>
           <Button
             variant="contained"
             size="small"
@@ -208,7 +240,7 @@ export default function CvModal({ open, onClose }: CvModalProps) {
             <div className="entry-institution">Innovación & Soluciones de Software</div>
             <ul className="entry-bullets">
               <li>
-                <strong>CuadreEnv:</strong> Ecosistema POS en Angular 21, API financiera .NET 8 Onion e idempotencia, y gobierno de usuarios en React 18 USM.
+                <strong>CuadreEnv:</strong> Ecosistema POS SaaS en Angular 21, API financiera .NET 10 Onion e idempotencia, e inventario y reservas multialmacén.
               </li>
               <li>
                 <strong>FilmRadar:</strong> Explorador de cine con Angular y FastAPI (Python). <strong>Games World:</strong> Catálogo gamer en React y Express.js.
@@ -295,6 +327,12 @@ export default function CvModal({ open, onClose }: CvModalProps) {
           </h3>
           <ul className="cv-cert-list">
             <li>
+              <strong>Full Stack Developer Certification Associate</strong> — Certiplus (ID: c508b040-e292-44c9-a2ec-b993dcd6b6dd)
+            </li>
+            <li>
+              <strong>{lang === "es" ? "Desarrollo Web Full Stack - Nivel Avanzado" : "Full Stack Web Development - Advanced"}</strong> — Talento Digital / INDOTEL / BID (80 horas · 13 Nov 2026)
+            </li>
+            <li>
               <strong>{lang === "es" ? "Desarrollo Web Full Stack - Intermedio" : "Full Stack Web Development - Intermediate"}</strong> — Instituto Dominicano de las Telecomunicaciones (INDOTEL) [Diseño UX/UI, Node.js, Frontend & Backend]
             </li>
             <li>
@@ -321,6 +359,24 @@ export default function CvModal({ open, onClose }: CvModalProps) {
       </DialogContent>
 
       <DialogActions className="cv-modal-footer">
+        <Button
+          component="a"
+          href={executiveCvFile}
+          download
+          variant="outlined"
+          startIcon={<DownloadIcon />}
+        >
+          {lang === "es" ? "CV ejecutivo" : "Executive CV"}
+        </Button>
+        <Button
+          component="a"
+          href={cvFile}
+          download
+          variant="outlined"
+          startIcon={<DownloadIcon />}
+        >
+          {lang === "es" ? "CV detallado" : "Detailed CV"}
+        </Button>
         <Button onClick={handlePrint} variant="outlined" startIcon={<PrintIcon />}>
           {t.printBtn}
         </Button>

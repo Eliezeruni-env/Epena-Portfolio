@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import LaunchIcon from "@mui/icons-material/Launch";
+import DownloadIcon from "@mui/icons-material/Download";
 import DescriptionIcon from "@mui/icons-material/Description";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -149,18 +150,25 @@ export default function Certificates() {
 
               {selectedCert.verifyUrl && (
                 <div className="cert-detail-field">
-                  <span className="field-label">LinkedIn Verificación</span>
+                  <span className="field-label">
+                    {selectedCert.verifyUrl.endsWith(".pdf")
+                      ? (lang === "es" ? "Documento verificado" : "Verified Document")
+                      : "LinkedIn Verificación"}
+                  </span>
                   <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "6px" }}>
                     <Button
                       variant="outlined"
                       size="small"
                       href={selectedCert.verifyUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      startIcon={<LaunchIcon />}
+                      target={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "_blank"}
+                      rel={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "noreferrer"}
+                      download={selectedCert.verifyUrl.endsWith(".pdf") ? true : undefined}
+                      startIcon={selectedCert.verifyUrl.endsWith(".pdf") ? <DownloadIcon /> : <LaunchIcon />}
                       style={{ textTransform: "none", color: "#38bdf8", borderColor: "rgba(56, 189, 248, 0.4)" }}
                     >
-                      {t.modalOfficialLink}
+                      {selectedCert.verifyUrl.endsWith(".pdf")
+                        ? (lang === "es" ? "Ver / Descargar PDF" : "View / Download PDF")
+                        : t.modalOfficialLink}
                     </Button>
                     {selectedCert.skillsUrl && (
                       <Button
@@ -184,12 +192,15 @@ export default function Certificates() {
               {selectedCert.verifyUrl && (
                 <Button
                   href={selectedCert.verifyUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  startIcon={<LaunchIcon />}
+                  target={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "_blank"}
+                  rel={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "noreferrer"}
+                  download={selectedCert.verifyUrl.endsWith(".pdf") ? true : undefined}
+                  startIcon={selectedCert.verifyUrl.endsWith(".pdf") ? <DownloadIcon /> : <LaunchIcon />}
                   style={{ textTransform: "none", color: "#38bdf8", marginRight: "auto" }}
                 >
-                  LinkedIn
+                  {selectedCert.verifyUrl.endsWith(".pdf")
+                    ? (lang === "es" ? "Descargar certificado" : "Download certificate")
+                    : "LinkedIn"}
                 </Button>
               )}
               <Button

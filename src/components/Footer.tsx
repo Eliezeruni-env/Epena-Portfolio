@@ -28,7 +28,7 @@ function Footer() {
           <EmailIcon />
         </a>
         <a
-          href="https://www.linkedin.com/in/eliezer-alberto-peña-zabala-ab4aa82b1"
+          href="https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/"
           target="_blank"
           rel="noreferrer"
           title="LinkedIn"

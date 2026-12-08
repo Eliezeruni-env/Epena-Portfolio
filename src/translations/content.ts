@@ -9,6 +9,7 @@ import portalGerencialImg from "../assets/images/portal_gerencial_app.jpg";
 import hrisSystemImg from "../assets/images/hris_system_app.jpg";
 import detpPlatformImg from "../assets/images/detp_platform_app.jpg";
 import franchelyzcmImg from "../assets/images/franchelyzcm_app.jpg";
+import screenshotImg from "../assets/images/screenshot.png";
 
 import {
   faLayerGroup,
@@ -87,15 +88,15 @@ export const navTranslations = {
 export const heroTranslations = {
   es: {
     title: "Eliezer Peña",
-    role: "Full Stack Engineer & Solution Architect",
-    bio: "Full Stack Developer en Precisa Group (Collecta Web, Portal Gerencial & HRIS) con experiencia previa en sistemas empresariales ERP y POS en Nurbansoft (.NET Onion Architecture, Angular, React, Express, PostgreSQL). Estudiante de Ingeniería de Software en la Universidad del Caribe (UNICARIBE) y egresado del Instituto Tecnológico Fabio Amable Mota.",
+    role: "Full-Stack Software Engineer · .NET · Node.js · TypeScript · React/Next.js · Angular",
+    bio: "Ingeniero Full-Stack especializado en sistemas SaaS multi-tenant, ERP/POS, APIs empresariales y seguridad. Experiencia en Precisa Group, Nurbansoft y DETP, con dominio de .NET, Node.js, TypeScript, React, Angular y PostgreSQL.",
     exploreBtn: "Explorar Proyectos",
     cvBtn: "Ver CV / Resumen",
   },
   en: {
     title: "Eliezer Peña",
-    role: "Full Stack Engineer & Solution Architect",
-    bio: "Full Stack Developer at Precisa Group (Collecta Web, Management Portal & HRIS) with previous enterprise experience building ERP and POS systems at Nurbansoft (.NET Onion Architecture, Angular, React, Express, PostgreSQL). Software Engineering student at Universidad del Caribe (UNICARIBE) and BTech graduate from Instituto Tecnológico Fabio Amable Mota.",
+    role: "Full-Stack Software Engineer · .NET · Node.js · TypeScript · React/Next.js · Angular",
+    bio: "Full-Stack engineer specialized in multi-tenant SaaS systems, ERP/POS platforms, enterprise APIs, and security. Experience across Precisa Group, Nurbansoft, and DETP with .NET, Node.js, TypeScript, React, Angular, and PostgreSQL.",
     exploreBtn: "Explore Projects",
     cvBtn: "View Resume / CV",
   },
@@ -249,6 +250,8 @@ export const projectTranslations = {
     filterNurbansoft: "Nurbansoft (ERP / POS)",
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
+    filterCuadreEnvUSM: "CuadreEnv USM",
+    filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
     filterFilmRadar: "FilmRadar",
     filterGamesWorld: "Games World",
@@ -279,6 +282,8 @@ export const projectTranslations = {
     filterNurbansoft: "Nurbansoft (ERP / POS)",
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
+    filterCuadreEnvUSM: "CuadreEnv USM",
+    filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
     filterFilmRadar: "FilmRadar",
     filterGamesWorld: "Games World",
@@ -468,6 +473,174 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     ],
   },
   {
+    id: "precisa-crm-carteras-caasd",
+    projectType: "work",
+    category: "backend",
+    image: portalGerencialImg,
+    tags: ["Odoo 19", "Python", "PostgreSQL", "OWL", "QWeb", "Docker", "SHA-256"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\odoo-carteras",
+    categoryLabel: { es: "Precisa Group • CRM de Cobranza CAASD", en: "Precisa Group • CAASD Collections CRM" },
+    title: {
+      es: "CRM de Gestión de Carteras y Cobranza — CAASD",
+      en: "Portfolio and Collections CRM — CAASD",
+    },
+    shortDesc: {
+      es: "Módulo empresarial Odoo 19 para importación masiva, conciliación multimoneda y seguridad transaccional de carteras de cobranza.",
+      en: "Enterprise Odoo 19 module for bulk imports, multcurrency reconciliation, and secure transaction management of collections portfolios.",
+    },
+    role: { es: "Backend & Odoo Developer", en: "Backend & Odoo Developer" },
+    overview: {
+      es: "Módulo empresarial desarrollado en Odoo 19 Community para importar, validar, conciliar y auditar carteras de cobranza. El motor soporta XLSX, TXT y CSV, protege contra inyección de fórmulas y realiza reimportaciones incrementales idempotentes mediante hashes SHA-256.",
+      en: "Enterprise module for Odoo 19 Community that imports, validates, reconciles, and audits debt collections portfolios. It supports XLSX, TXT, and CSV, protects against spreadsheet formula injection, and provides idempotent snapshot/delta reimports using SHA-256 hashes.",
+    },
+    architectureHighlights: {
+      es: [
+        "Motor transaccional Snapshot/Delta con SHA-256.",
+        "Conciliación financiera exacta con Decimal en DOP, USD y EUR.",
+        "Reversión automática ante descuadres y cargas parciales.",
+        "Seguridad servidor mediante ACL e ir.rule.",
+      ],
+      en: [
+        "Transactional Snapshot/Delta engine using SHA-256.",
+        "Exact Decimal reconciliation in DOP, USD, and EUR.",
+        "Automatic rollback for reconciliation mismatches and partial loads.",
+        "Server-side authorization through ACL and ir.rule.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Importación masiva XLSX, TXT y CSV.",
+        "Protección contra inyección de fórmulas.",
+        "Conciliación multimoneda sin errores de punto flotante.",
+        "Auditoría completa de cargas, cambios y reversiones.",
+      ],
+      en: [
+        "Bulk XLSX, TXT, and CSV import workflows.",
+        "Spreadsheet formula-injection protection.",
+        "Multicurrency reconciliation without floating-point drift.",
+        "Complete load, change, and rollback auditing.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Plataforma", en: "Platform" }, value: { es: "Odoo 19 Community", en: "Odoo 19 Community" } },
+      { label: { es: "Backend", en: "Backend" }, value: { es: "Python + PostgreSQL", en: "Python + PostgreSQL" } },
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "OWL + QWeb", en: "OWL + QWeb" } },
+      { label: { es: "Despliegue", en: "Deployment" }, value: { es: "Docker + GitLab CI", en: "Docker + GitLab CI" } },
+    ],
+  },
+  {
+    id: "precisa-contact-center-b2b",
+    projectType: "work",
+    category: "fullstack",
+    image: portalGerencialImg,
+    tags: ["Node.js", "Express 5", "TypeScript", "React 19", "PostgreSQL", "Odoo CRM", "Omnileads"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\contact-center-b2b",
+    categoryLabel: { es: "Precisa Group • Analítica y Facturación B2B", en: "Precisa Group • B2B Analytics and Billing" },
+    title: {
+      es: "Plataforma Analítica y Facturación B2B de Contact Center",
+      en: "Contact Center Analytics and B2B Billing Platform",
+    },
+    shortDesc: {
+      es: "API y portales gerencial/web que integran Odoo CRM y Omnileads, presencia en vivo, métricas materializadas y facturación mensual automatizada.",
+      en: "API and management/web portals integrating Odoo CRM and Omnileads, live presence, materialized metrics, and automated monthly billing.",
+    },
+    role: { es: "Full Stack Developer", en: "Full Stack Developer" },
+    overview: {
+      es: "Ecosistema de analítica y facturación para operaciones de contact center. Integra Odoo CRM y Omnileads, materializa métricas en PostgreSQL y expone portales gerenciales construidos en React 19 y Vite.",
+      en: "Analytics and billing ecosystem for contact center operations. It integrates Odoo CRM and Omnileads, materializes metrics in PostgreSQL, and exposes management portals built with React 19 and Vite.",
+    },
+    architectureHighlights: {
+      es: [
+        "Materialización periódica con node-cron: latencia reducida de más de 10 segundos a menos de 300 ms.",
+        "API Keys B2B con hash criptográfico y ConfigurationHub.",
+        "Presencia de agentes y normalización horaria GMT-4.",
+        "Exportaciones ExcelJS/Puppeteer y facturación mensual automatizada.",
+      ],
+      en: [
+        "node-cron materialization jobs reducing metric latency from 10+ seconds to under 300 ms.",
+        "Cryptographically hashed B2B API keys and ConfigurationHub.",
+        "Agent presence telemetry and GMT-4 time normalization.",
+        "ExcelJS/Puppeteer exports and automated monthly billing.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Portal Gerencial y Portal Web en React 19/Vite.",
+        "Integración en tiempo real con Odoo CRM y Omnileads.",
+        "Dashboards de presencia y operación.",
+        "API Keys B2B y facturación mensual.",
+      ],
+      en: [
+        "React 19/Vite management and customer portals.",
+        "Real-time Odoo CRM and Omnileads integration.",
+        "Presence and operational dashboards.",
+        "B2B API keys and monthly billing.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js 24 + Express 5 + TypeScript", en: "Node.js 24 + Express 5 + TypeScript" } },
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "React 19 + Vite", en: "React 19 + Vite" } },
+      { label: { es: "Datos", en: "Data" }, value: { es: "PostgreSQL + node-cron", en: "PostgreSQL + node-cron" } },
+      { label: { es: "Integraciones", en: "Integrations" }, value: { es: "Odoo CRM + Omnileads", en: "Odoo CRM + Omnileads" } },
+    ],
+  },
+  {
+    id: "precisa-aprobado-rd",
+    projectType: "work",
+    category: "fullstack",
+    image: screenshotImg,
+    tags: ["Next.js 15", "React", "Node.js", "PostgreSQL", "Supabase RLS", "MIO", "CardNET"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\aprobado-rd",
+    categoryLabel: { es: "Precisa Group • Fintech / PropTech", en: "Precisa Group • Fintech / PropTech" },
+    title: {
+      es: "AprobadoRD — Plataforma hipotecaria Mi Vivienda",
+      en: "AprobadoRD — Mi Vivienda Mortgage Platform",
+    },
+    shortDesc: {
+      es: "Flujo digital oficial de 7 pasos Mi Vivienda/FONVIVIENDA con checklist documental, backoffice, RLS, i18n y pagos MIO/CardNET.",
+      en: "Official seven-step Mi Vivienda/FONVIVIENDA digital workflow with document checklist, backoffice, RLS, i18n, and MIO/CardNET payments.",
+    },
+    role: { es: "Full Stack Developer", en: "Full Stack Developer" },
+    overview: {
+      es: "Plataforma Fintech/PropTech desarrollada para implementar el flujo oficial de solicitud Mi Vivienda. Incluye wizard documental, panel Backoffice, seguridad RLS y validaciones automatizadas.",
+      en: "Fintech/PropTech platform implementing the official Mi Vivienda mortgage application workflow. It includes a documentary wizard, Backoffice panel, RLS security, and automated validation.",
+    },
+    architectureHighlights: {
+      es: [
+        "Wizard oficial de siete pasos Mi Vivienda/FONVIVIENDA.",
+        "Pruebas automatizadas de Row-Level Security en Supabase.",
+        "Auditoría responsive para 390, 768 y 1440 px.",
+        "Paridad i18n español/inglés e integraciones de pago.",
+      ],
+      en: [
+        "Official seven-step Mi Vivienda/FONVIVIENDA wizard.",
+        "Automated Supabase Row-Level Security test suite.",
+        "Responsive audits at 390, 768, and 1440 px.",
+        "Spanish/English i18n parity and payment integrations.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Checklist documental y validación de solicitud.",
+        "Panel administrativo Backoffice.",
+        "Seguridad RLS y auditoría de datos.",
+        "Pagos MIO/CardNET.",
+      ],
+      en: [
+        "Document checklist and application validation.",
+        "Administrative Backoffice panel.",
+        "RLS security and data auditing.",
+        "MIO/CardNET payment gateways.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "Next.js 15 + React", en: "Next.js 15 + React" } },
+      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js", en: "Node.js" } },
+      { label: { es: "Datos", en: "Data" }, value: { es: "PostgreSQL + Supabase RLS", en: "PostgreSQL + Supabase RLS" } },
+      { label: { es: "Idiomas", en: "Languages" }, value: { es: "Español + Inglés", en: "Spanish + English" } },
+    ],
+  },
+  {
     id: "nurbansoft-erp-pos",
     projectType: "work",
     category: "backend",
@@ -583,11 +756,126 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   // PROYECTOS PERSONALES (LABS / INNOVATION)
   // ==========================================
   {
+    id: "cuadreenv-usm",
+    projectType: "personal",
+    category: "security",
+    image: cuadreenvEcoImg,
+    tags: ["React 18", "TypeScript", "Vite", "Node.js", "Express", ".NET", "PostgreSQL", "Supabase", "Playwright"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\CuadreEnvUSM",
+    categoryLabel: { es: "Proyecto Personal • Plano de Control SaaS", en: "Personal Project • SaaS Control Plane" },
+    title: {
+      es: "CuadreEnv USM — Identidad, RBAC y Suscripciones",
+      en: "CuadreEnv USM — Identity, RBAC and Subscriptions",
+    },
+    shortDesc: {
+      es: "Plano de control multi-tenant para identidad, licencias y suscripciones con RBAC granular sobre más de 56 módulos.",
+      en: "Multi-tenant control plane for identity, licensing, and subscriptions with granular RBAC across 56+ modules.",
+    },
+    role: { es: "Solution Architect & Full Stack Engineer", en: "Solution Architect & Full Stack Engineer" },
+    overview: {
+      es: "Centraliza licencias, tenants, usuarios, roles y permisos para coordinar el acceso al ecosistema SaaS. Implementa una matriz RBAC por módulo y acción sobre siete dominios.",
+      en: "Centralizes licenses, tenants, users, roles, and permissions for secure access across the SaaS ecosystem. It implements a module-and-action RBAC matrix across seven domains.",
+    },
+    architectureHighlights: {
+      es: [
+        "RBAC granular sobre Acceso, Ver, Crear, Editar, Eliminar y Exportar.",
+        "Cobertura sobre más de 56 módulos y siete dominios.",
+        "API Gateway Node.js/Express integrada con .NET y PostgreSQL.",
+        "Bloqueo automático por morosidad y bitácora forense.",
+      ],
+      en: [
+        "Granular RBAC for Access, View, Create, Edit, Delete, and Export.",
+        "Coverage across 56+ modules and seven business domains.",
+        "Node.js/Express API Gateway integrated with .NET and PostgreSQL.",
+        "Automatic delinquency lockout and forensic audit logging.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Gestión centralizada de tenants y licencias.",
+        "Matriz RBAC dinámica por módulo y acción.",
+        "Bloqueo anti-morosidad configurable.",
+        "Auditoría forense de cambios y accesos.",
+        "Pruebas E2E con Playwright.",
+      ],
+      en: [
+        "Centralized tenant and license management.",
+        "Dynamic RBAC matrix by module and action.",
+        "Configurable delinquency lockout.",
+        "Forensic audit trail for changes and access.",
+        "Playwright end-to-end coverage.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "React 18 + TypeScript + Vite", en: "React 18 + TypeScript + Vite" } },
+      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js + Express + .NET", en: "Node.js + Express + .NET" } },
+      { label: { es: "Datos", en: "Data" }, value: { es: "PostgreSQL + Supabase", en: "PostgreSQL + Supabase" } },
+      { label: { es: "Calidad", en: "Quality" }, value: { es: "Docker + Playwright", en: "Docker + Playwright" } },
+    ],
+  },
+  {
+    id: "ecoruta-rd",
+    projectType: "personal",
+    category: "fullstack",
+    image: screenshotImg,
+    tags: ["JavaScript ES6+", "HTML5", "CSS3", "Node.js", "LocalStorage", "Haversine"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\EcoRutaRD",
+    categoryLabel: { es: "Proyecto Personal • Gestión Inteligente de Residuos", en: "Personal Project • Smart Waste Management" },
+    title: {
+      es: "EcoRuta RD — Residuos sólidos e IoT",
+      en: "EcoRuta RD — Smart Waste and IoT",
+    },
+    shortDesc: {
+      es: "Prototipo para telemetría de contenedores, clasificación de materiales, optimización de rutas y exportación CSV.",
+      en: "Prototype for smart-container telemetry, material classification, route optimization, and CSV exports.",
+    },
+    role: { es: "Full Stack Developer", en: "Full Stack Developer" },
+    overview: {
+      es: "Prototipo web para la gestión inteligente de residuos sólidos en República Dominicana. Simula contenedores con sensores de llenado, peso, batería y conectividad.",
+      en: "Web prototype for intelligent solid-waste management in the Dominican Republic. It simulates containers with fill, weight, battery, and connectivity sensors.",
+    },
+    architectureHighlights: {
+      es: [
+        "Simulación de telemetría para contenedores IoT.",
+        "Optimización por el algoritmo del vecino más cercano.",
+        "Cálculo geográfico con la fórmula de Haversine.",
+        "Persistencia local con LocalStorage y exportación CSV.",
+      ],
+      en: [
+        "IoT container telemetry simulation.",
+        "Nearest-neighbor route optimization.",
+        "Geographic distance calculation using Haversine.",
+        "LocalStorage persistence and CSV export.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Panel de sensores y estado de contenedores.",
+        "Optimización de rutas de recolección.",
+        "Clasificación de materiales reciclables.",
+        "Exportación de operaciones a CSV.",
+      ],
+      en: [
+        "Sensor dashboard and container status.",
+        "Collection route optimization.",
+        "Recyclable material classification.",
+        "CSV operation exports.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "JavaScript ES6+ + HTML5 + CSS3", en: "JavaScript ES6+ + HTML5 + CSS3" } },
+      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js", en: "Node.js" } },
+      { label: { es: "Persistencia", en: "Persistence" }, value: { es: "LocalStorage", en: "LocalStorage" } },
+      { label: { es: "Algoritmos", en: "Algorithms" }, value: { es: "Vecino más cercano + Haversine", en: "Nearest Neighbor + Haversine" } },
+    ],
+  },
+  {
     id: "cuadreenv-ecosystem",
     projectType: "personal",
     category: "architecture",
     image: cuadreenvEcoImg,
-    tags: ["Enterprise Architecture", "Angular 21", ".NET 8 Onion", "React 18 USM", "SQL Server", "POS"],
+    liveUrl: "https://cuadreenv.epena.dev",
+    tags: ["Enterprise Architecture", "Angular 21", ".NET 10 Onion", "React 18 USM", "PostgreSQL", "PWA", "POS"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\cuadreEnv",
     categoryLabel: { es: "Proyecto Personal Destacado • Ecosistema CuadreEnv", en: "Flagship Personal Project • CuadreEnv Ecosystem" },
     title: {
@@ -595,13 +883,13 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       en: "CuadreEnv Ecosystem — ERP, POS & User Management",
     },
     shortDesc: {
-      es: "Ecosistema integral que unifica venta en mostrador (Angular 21), motor contable transaccional (.NET 8 Onion) y gobierno de usuarios con auditoría (React 18 + Express).",
-      en: "Unified enterprise ecosystem integrating retail checkout (Angular 21), transactional financial engine (.NET 8 Onion), and user access governance (React 18 + Express).",
+      es: "Ecosistema integral que unifica venta en mostrador (Angular 21/PWA), facturación DGII, inventario FEFO y motor contable transaccional (.NET 10 Onion) con gobierno de usuarios y suscripciones.",
+      en: "Unified ecosystem integrating retail checkout (Angular 21/PWA), DGII invoicing, FEFO inventory, and a transactional financial engine (.NET 10 Onion) with user and subscription governance.",
     },
     role: { es: "Solution Architect & Full Stack Engineer", en: "Solution Architect & Full Stack Engineer" },
     overview: {
-      es: "Plataforma concebida para resolver los desafíos operacionales y financieros del comercio. Unifica terminales de venta en mostrador con escaneo de código de barras y arqueo de caja en Angular 21, un motor financiero en .NET 8 con Arquitectura Onion e idempotencia estricta, y un sistema de gestión de usuarios en React 18 con microservicio Express y control de auditoría LastLoginAt.",
-      en: "Full-scale ecosystem solving retail operational challenges. Unifies counter checkouts with barcode scanning and cash drawer balancing in Angular 21, a .NET 8 Onion financial core with transaction idempotency, and a React 18 user governance platform with Express and LastLoginAt audit tracking.",
+      es: "Plataforma SaaS multi-tenant para POS web/móvil con lector de códigos de barras, facturación DGII (NCF, ITBIS, notas de crédito), inventario multialmacén con lotes/vencimientos FEFO, arqueo ciego de caja y agenda pública de citas. El backend usa .NET 10, ASP.NET Core, EF Core 10 y PostgreSQL; Angular 21 proporciona una PWA desplegada con CI/CD.",
+      en: "Multi-tenant SaaS platform for web/mobile POS with barcode scanning, DGII invoicing (NCF, ITBIS, credit notes), multi-warehouse FEFO inventory, blind cash reconciliation, and public appointment booking. The backend uses .NET 10, ASP.NET Core, EF Core 10, and PostgreSQL; Angular 21 delivers a deployable PWA.",
     },
     architectureHighlights: {
       es: [
@@ -962,23 +1250,42 @@ export const certificatesTranslations = {
 
 export const certificatesDataI18n: CertificateItemI18n[] = [
   {
-    id: "cert-indotel-fullstack",
+    id: "certiplus-full-stack-associate",
     title: {
-      es: "Desarrollo Web Full Stack - Intermedio",
-      en: "Full Stack Web Development - Intermediate",
+      es: "Full Stack Developer Certification Associate",
+      en: "Full Stack Developer Certification Associate",
     },
     issuer: {
-      es: "Instituto Dominicano de las Telecomunicaciones - INDOTEL",
-      en: "Dominican Institute of Telecommunications - INDOTEL",
+      es: "Certiplus",
+      en: "Certiplus",
     },
-    date: "2023",
-    credentialId: "INDOTEL-CERT-395967868",
-    verifyUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/Certifications/395967868/treasury/?profileId=ACoAAEsXLigB0xc0wQExZwEH10Vk86biepzEMyM",
-    skillsUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/395967868/skill-associations-details/",
+    date: "15 Nov 2026 – 14 Nov 2029",
+    credentialId: "c508b040-e292-44c9-a2ec-b993dcd6b6dd",
+    verifyUrl: "/documents/certiplus-full-stack-associate.pdf",
+    category: { es: "Certificación Asociada • Desarrollo Full Stack", en: "Associate Certification • Full Stack Development" },
+    description: {
+      es: "Certificación asociada de desarrollador Full Stack emitida por Certiplus, válida desde el 15 de noviembre de 2026 hasta el 14 de noviembre de 2029.",
+      en: "Full Stack Developer Associate certification issued by Certiplus, valid from November 15, 2026 through November 14, 2029.",
+    },
+    skills: ["Full Stack Development", "Frontend", "Backend", "Software Engineering"],
+  },
+  {
+    id: "cert-indotel-fullstack-avanzado",
+    title: {
+      es: "Desarrollo Web Full Stack - Nivel Avanzado",
+      en: "Full Stack Web Development - Advanced",
+    },
+    issuer: {
+      es: "Talento Digital / INDOTEL / BID / Cymetria",
+      en: "Talento Digital / INDOTEL / IDB / Cymetria",
+    },
+    date: "13 Nov 2026",
+    credentialId: "Talento Digital • 80 horas",
+    verifyUrl: "/documents/talento-digital-full-stack-avanzado.pdf",
     category: { es: "Certificación Oficial • Full Stack", en: "Official Certification • Full Stack" },
     description: {
-      es: "Certificación oficial en Desarrollo Web Full Stack avalada por el Instituto Dominicano de las Telecomunicaciones (INDOTEL). Capacitación exhaustiva en diseño UX/UI, Node.js, arquitectura web, integración de APIs RESTful y tecnologías web modernas.",
-      en: "Official Full Stack Web Development credential certified by the Dominican Institute of Telecommunications (INDOTEL). Comprehensive training in UX/UI design, Node.js backend development, web architecture, and RESTful API engineering.",
+      es: "Curso avanzado de Desarrollo Web Full Stack de 80 horas, emitido el 13 de noviembre de 2026 por Talento Digital con participación de INDOTEL, BID y Cymetria. Incluye diseño UX/UI, frontend, Node.js, backend y APIs RESTful.",
+      en: "Advanced 80-hour Full Stack Web Development course issued on November 13, 2026 through Talento Digital by INDOTEL, the Inter-American Development Bank, and Cymetria. Covers UX/UI, frontend, Node.js, backend, and RESTful APIs.",
     },
     skills: ["Diseño UX/UI", "Node.js", "JavaScript/TypeScript", "Frontend & Backend", "APIs REST"],
   },
@@ -1095,8 +1402,8 @@ export const timelineDataI18n: TimelineEntryI18n[] = [
       en: "Full Stack Developer",
     },
     subtitle: {
-      es: "Precisa Group · Collecta Web, Portal Gerencial & HRIS",
-      en: "Precisa Group · Collecta Web, Management Portal & HRIS",
+      es: "Precisa Group · Abr 2026 – Presente · Híbrido",
+      en: "Precisa Group · Apr 2026 – Present · Hybrid",
     },
     location: {
       es: "Santo Domingo, Rep. Dom.",
@@ -1133,8 +1440,8 @@ export const timelineDataI18n: TimelineEntryI18n[] = [
       en: "Junior Software Developer",
     },
     subtitle: {
-      es: "Nurbansoft · Tiempo Completo",
-      en: "Nurbansoft · Full-time",
+      es: "Nurbansoft · Jun 2023 – May 2025 · Tiempo Completo",
+      en: "Nurbansoft · Jun 2023 – May 2025 · Full-time",
     },
     location: {
       es: "Santo Domingo, Rep. Dom.",
@@ -1173,8 +1480,8 @@ export const timelineDataI18n: TimelineEntryI18n[] = [
       en: "Trainee Software Developer",
     },
     subtitle: {
-      es: "Dirección de Educación Técnico Profesional (DETP) · Medio Tiempo",
-      en: "Dirección de Educación Técnico Profesional (DETP) · Part-time",
+      es: "Dirección de Educación Técnico Profesional (DETP) · Ene 2023 – Jul 2023",
+      en: "Dirección de Educación Técnico Profesional (DETP) · Jan 2023 – Jul 2023",
     },
     location: {
       es: "Santo Domingo, Rep. Dom.",
@@ -1273,10 +1580,10 @@ export const contactTranslations = {
 
 export const footerTranslations = {
   es: {
-    text: "Desarrollado y diseñado por Eliezer Peña — Nurbansoft · Precisa Group · DETP 🚀",
+    text: "Diseñado y desarrollado por Eliezer Peña · Precisa Group · Nurbansoft · DETP",
   },
   en: {
-    text: "Engineered and designed by Eliezer Peña — Nurbansoft · Precisa Group · DETP 🚀",
+    text: "Designed and engineered by Eliezer Peña · Precisa Group · Nurbansoft · DETP",
   },
 };
 

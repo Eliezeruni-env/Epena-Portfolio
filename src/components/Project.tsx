@@ -39,6 +39,8 @@ function Project() {
       if (activeFilter === "nurbansoft") return p.id.includes("nurbansoft");
       if (activeFilter === "detp") return p.id.includes("detp");
       if (activeFilter === "cuadreenv") return p.id.includes("cuadreenv");
+      if (activeFilter === "cuadreenv-usm") return p.id === "cuadreenv-usm";
+      if (activeFilter === "ecoruta") return p.id === "ecoruta-rd";
       if (activeFilter === "filmradar") return p.id.includes("filmradar");
       if (activeFilter === "games-world") return p.id.includes("games-world");
       if (activeFilter === "mlb-stats") return p.id.includes("mlb-stats");
@@ -129,6 +131,18 @@ function Project() {
                 onClick={() => setActiveFilter("cuadreenv")}
               >
                 <StorageIcon fontSize="small" /> {t.filterCuadreEnv}
+              </button>
+              <button
+                className={`filter-tab ${activeFilter === "cuadreenv-usm" ? "active" : ""}`}
+                onClick={() => setActiveFilter("cuadreenv-usm")}
+              >
+                <StorageIcon fontSize="small" /> {t.filterCuadreEnvUSM}
+              </button>
+              <button
+                className={`filter-tab ${activeFilter === "ecoruta" ? "active" : ""}`}
+                onClick={() => setActiveFilter("ecoruta")}
+              >
+                <HubIcon fontSize="small" /> {t.filterEcoRuta}
               </button>
               <button
                 className={`filter-tab ${activeFilter === "franchelyzcm" ? "active" : ""}`}

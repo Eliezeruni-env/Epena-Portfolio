@@ -50,6 +50,22 @@ p, a, h1, h2, h3, h4, h5, label, button {
   }
 }
 
+.nav-brand {
+  border: 0;
+  background: transparent;
+  color: #f8fafc;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+
+  span {
+    color: #c77dff;
+  }
+}
+
 .navigation-bar-responsive {
   span, p {
     color: #0d1116;
@@ -95,6 +111,10 @@ p, a, h1, h2, h3, h4, h5, label, button {
 
 .light-mode {
   background-color: #f8f9fa;
+
+  .nav-brand {
+    color: #0d1116;
+  }
 
   .navigation-bar {
     background-color: #f8f9fa;

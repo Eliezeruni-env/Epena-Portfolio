@@ -17,40 +17,40 @@ import { expertiseTranslations } from "../translations/content";
 import "../assets/styles/Expertise.scss";
 
 const labelsFrontend = [
+  "React 19",
+  "Next.js 16",
   "Angular 21",
-  "React 18",
   "TypeScript",
   "JavaScript",
   "RxJS",
-  "CoreUI 5",
   "Vite",
+  "Tailwind CSS",
   "HTML5 / SCSS",
-  "Chart.js",
-  "Responsive UI",
+  "WCAG 2.2",
 ];
 
 const labelsBackend = [
-  "C# / .NET 8",
+  "C# / .NET 10",
   "Onion Architecture",
   "ASP.NET Core",
-  "EF Core 9",
-  "SQL Server",
-  "Node.js / Express",
+  "EF Core 10",
+  "Node.js / Express 5",
+  "Python / FastAPI",
+  "PHP / Laravel",
   "RESTful APIs",
   "Swagger / OpenAPI",
-  "Idempotency",
+  "SignalR",
 ];
 
 const labelsDevOpsSecurity = [
-  "JWT & RBAC",
+  "PostgreSQL / RLS",
+  "SQL Server / MySQL",
+  "JWT / MFA / RBAC",
   "Multi-Tenancy",
-  "Financial Auditing",
   "Docker",
-  "Git / GitHub Actions",
-  "Serilog",
-  "Postman",
-  "Clean Code",
-  "CI / CD",
+  "AWS S3",
+  "GitHub / GitLab CI",
+  "Vitest / Playwright",
 ];
 
 function Expertise() {
