@@ -9,6 +9,10 @@ import aprobadoRdImg from "../assets/images/aprobado_rd_app.jpg";
 import hrisSystemImg from "../assets/images/hris_system_app.jpg";
 import detpPlatformImg from "../assets/images/detp_platform_app.jpg";
 import franchelyzcmImg from "../assets/images/franchelyzcm_app.jpg";
+import certCertiplusImg from "../assets/images/cert_certiplus_associate.jpg";
+import projectflowLoginImg from "../assets/images/projectflow_login.jpg";
+import projectflowBoardImg from "../assets/images/projectflow_board.png";
+import projectflowDashboardImg from "../assets/images/projectflow_dashboard.png";
 
 import {
   faLayerGroup,
@@ -23,8 +27,10 @@ export interface ProjectItemI18n {
   status?: "active" | "queued" | "confidential" | "api-ready";
   category: "all" | "frontend" | "backend" | "security" | "architecture" | "fullstack";
   image: string;
+  gallery?: string[];
   tags: string[];
   repoPath: string;
+  repoUrls?: { label: string; url: string }[];
   liveUrl?: string;
   categoryLabel: { es: string; en: string };
   title: { es: string; en: string };
@@ -48,6 +54,7 @@ export interface CertificateItemI18n {
   category: { es: string; en: string };
   description: { es: string; en: string };
   skills: string[];
+  image?: string;
   verifyUrl?: string;
   pdfUrl?: string;
   skillsUrl?: string;
@@ -245,7 +252,7 @@ export const projectTranslations = {
     workTabMain: "Proyectos de Trabajo Real",
     workTabSub: "Sistemas empresariales en producción (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Proyectos Personales",
-    personalTabSub: "CreditFlow (.NET 10 API), Ecosistema CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    personalTabSub: "ProjectFlow (SaaS Multi-Tenant), CreditFlow (.NET 10 API), CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
     upcomingTabMain: "Próximos Proyectos",
     upcomingTabSub: "Proyectos personales en cola para crear pronto (TenantFlow, Games World, FilmRadar)",
     upcomingSectionBanner: "Apartado de Próximos Proyectos Personales: ideas y plataformas que aún no hemos iniciado y que están en nuestra cola de desarrollo para crear próximamente.",
@@ -255,6 +262,7 @@ export const projectTranslations = {
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
     filterCuadreEnvUSM: "CuadreEnv USM",
+    filterProjectFlow: "ProjectFlow (SaaS)",
     filterCreditFlow: "CreditFlow (.NET 10)",
     filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
@@ -290,7 +298,7 @@ export const projectTranslations = {
     workTabMain: "Real-World Projects",
     workTabSub: "Enterprise production platforms (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Personal Projects",
-    personalTabSub: "CreditFlow (.NET 10 API), CuadreEnv Ecosystem, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    personalTabSub: "ProjectFlow (Multi-Tenant SaaS), CreditFlow (.NET 10 API), CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
     upcomingTabMain: "Upcoming Projects",
     upcomingTabSub: "Personal projects queued to be built soon (TenantFlow, Games World, FilmRadar)",
     upcomingSectionBanner: "Upcoming Personal Projects Roadmap: personal project ideas that haven't been started yet and are queued to be built soon.",
@@ -300,6 +308,7 @@ export const projectTranslations = {
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
     filterCuadreEnvUSM: "CuadreEnv USM",
+    filterProjectFlow: "ProjectFlow (SaaS)",
     filterCreditFlow: "CreditFlow (.NET 10)",
     filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
@@ -892,6 +901,112 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     ],
   },
   {
+    id: "personal-projectflow",
+    projectType: "personal",
+    category: "architecture",
+    image: projectflowLoginImg,
+    gallery: [projectflowLoginImg, projectflowBoardImg, projectflowDashboardImg],
+    tags: [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "React 18",
+      "PostgreSQL",
+      "Supabase",
+      "Tailwind CSS",
+      "Multi-Tenant SaaS",
+      "RBAC",
+      "Swagger/OpenAPI",
+    ],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\projectflow",
+    repoUrls: [
+      { label: "API (Backend)", url: "https://github.com/mrZabala/projectflow-api" },
+      { label: "Web App (Frontend)", url: "https://github.com/mrZabala/projectflow-web" },
+    ],
+    categoryLabel: {
+      es: "Proyecto Personal Destacado • SaaS Multi-Tenant B2B",
+      en: "Flagship Personal Project • Multi-Tenant B2B SaaS",
+    },
+    title: {
+      es: "ProjectFlow (TamoEnWork) — SaaS Multi-Tenant de Gestión Ágil",
+      en: "ProjectFlow (TamoEnWork) — Multi-Tenant Agile Project SaaS",
+    },
+    shortDesc: {
+      es: "SaaS Multi-Tenant de gestión ágil de proyectos (inspirado en Azure DevOps y Linear) para agencias y equipos de desarrollo. Incluye aislamiento multi-empresa, RBAC granular (DENY > ALLOW), dependencias con bloqueo automático, auto-asignación inteligente por capacidad, Autopilot de riesgo de sprints, auditoría inmutable y webhooks Git multi-proveedor.",
+      en: "Multi-Tenant B2B Agile project management SaaS (inspired by Azure DevOps and Linear) for agencies and engineering teams. Features 3-layer multi-company isolation, granular RBAC (DENY > ALLOW), recursive dependency blocking, capacity-based Smart Auto-Assign, sprint risk Autopilot, immutable visual-diff auditing, and multi-provider Git webhooks.",
+    },
+    role: {
+      es: "Solution Architect & Full Stack Engineer",
+      en: "Solution Architect & Full Stack Engineer",
+    },
+    overview: {
+      es: "ProjectFlow es una plataforma SaaS B2B Multi-Tenant para gestionar múltiples organizaciones, equipos y proyectos ágiles desde una arquitectura desacoplada (API REST + SPA). A diferencia de gestores tradicionales, combina administración de cuotas desde un BackOffice aislado para SUPER_ADMIN con automatización real del flujo de entrega: RBAC granular (DENY > ALLOW), motor de dependencias BLOCKS con detección de ciclos mediante CTE recursivo en PostgreSQL, Smart Auto-Assign por capacidad, Autopilot de predicción de riesgo con Client Pulse Link, importador universal de Backlog (JSON, CSV, XLSX y PDF), auditoría inmutable con diff visual y receptor universal de webhooks Git (GitHub, GitLab, Bitbucket y Azure Repos).",
+      en: "ProjectFlow is a B2B Multi-Tenant SaaS platform built to manage multiple organizations, teams, and agile projects via a decoupled REST API + SPA architecture. It combines isolated SUPER_ADMIN BackOffice quota governance with real delivery automation: granular RBAC (DENY > ALLOW), recursive PostgreSQL CTE dependency blocking, capacity-driven Smart Auto-Assign, Sprint risk Autopilot with read-only Client Pulse Links, a universal Backlog importer (JSON, CSV, XLSX, PDF), immutable visual-diff audit logs, and multi-provider Git webhooks (GitHub, GitLab, Bitbucket, Azure Repos).",
+    },
+    architectureHighlights: {
+      es: [
+        "Arquitectura Multi-Tenant B2B de 3 capas: BackOffice privado para SUPER_ADMIN separado del portal de clientes (OWNER/EMPLOYEE) con aislamiento en JWT, middleware de tenant y filtrado por company_id.",
+        "RBAC Granular y Teams: Matriz de permisos por grupo y equipo con regla DENY > ALLOW y Not set = DENY, delegación de Project Administrators y techo de licencia global (BASIC / STAKEHOLDER).",
+        "Motor de Dependencias con Bloqueo Real: Relaciones BLOCKS con detección de ciclos vía CTE recursivo en PostgreSQL (409 Conflict con desbloqueo forzado auditado) y liberación automática al completar predecesoras.",
+        "Integraciones Git Multi-Proveedor (Adapter Pattern): Webhooks para GitHub, GitLab, Bitbucket y Azure Repos con validación HMAC-SHA256, secretos cifrados en AES-256-GCM, Smart Linking (#ID, PF-ID) y cierre automático en merge.",
+        "Autenticación robusta: JWT + Refresh Tokens en cookies HttpOnly, validación con Zod, Swagger UI (/api-docs) y Axios con cola de refresh automático en 401.",
+      ],
+      en: [
+        "3-Layer B2B Multi-Tenant Architecture: Isolated SUPER_ADMIN BackOffice separate from client portals (OWNER/EMPLOYEE) with JWT isolation, tenant middleware, and strict company_id scoping.",
+        "Granular RBAC & Teams: Permission matrix enforcing DENY > ALLOW and Not set = DENY, Project Administrator delegation, and global license ceilings (BASIC / STAKEHOLDER).",
+        "Real Blocking Dependency Engine: BLOCKS relationships with PostgreSQL recursive CTE cycle detection (409 Conflict with audited override) and automatic unblocking/notifications on completion.",
+        "Multi-Provider Git Webhooks (Adapter Pattern): Supports GitHub, GitLab, Bitbucket, and Azure Repos with HMAC-SHA256 verification, AES-256-GCM encrypted secrets, Smart Linking (#ID, PF-ID), and auto-close on merge.",
+        "Hardened Auth & DX: JWT + HttpOnly Refresh Tokens, Zod validation, Swagger UI (/api-docs), and Axios automatic 401 refresh queue.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Gestión Ágil Adaptativa: Plantillas Scrum, Kanban y Agile, Backlogs nombrados, Sprints, Area Paths jerárquicos, tablero Kanban con Drag & Drop y Work Items de 3 columnas con comentarios y @menciones.",
+        "Smart Auto-Assign por Capacidad: Motor parametrizable (OFF / SUGGEST / AUTO) por tareas activas u horas hábiles restantes, excluyendo tareas bloqueadas y priorizando desbloqueos.",
+        "Autopilot de Entregas & Client Pulse Link: Predicción de riesgo basada en Cycle Time real, rebalanceo en 1 clic, modo 'Esperando cliente' que pausa el reloj y enlaces públicos con token y expiración.",
+        "Importador Universal de Backlog: Flujo en 2 pasos (previsualización con validación por fila → inserción transaccional) compatible con JSON, CSV, Excel (.xlsx) y PDF.",
+        "Auditoría Inmutable y Analítica: Registro audit_logs con diff visual (Antes → Después), IP, User-Agent, severidades, Burndown Chart, Cycle/Lead Time y exportación CSV/Excel.",
+      ],
+      en: [
+        "Adaptive Agile Workflows: Scrum, Kanban, and Agile templates, named Backlogs, Sprints, hierarchical Area Paths, Drag & Drop Kanban boards, and 3-column Work Item details with @mentions.",
+        "Capacity-Based Smart Auto-Assign: Configurable modes (OFF / SUGGEST / AUTO) by active tasks or remaining sprint hours, skipping blocked tasks and prioritizing unblockers.",
+        "Delivery Autopilot & Client Pulse Link: Real Cycle Time sprint risk prediction, 1-click workload rebalancing, 'Waiting on Client' clock pause, and expiring read-only client tokens.",
+        "Universal Backlog Importer: 2-step flow (row-level preview validation → transactional insert) supporting JSON, CSV, Excel (.xlsx), and PDF.",
+        "Immutable Auditing & Analytics: audit_logs with visual Before → After diff, IP, User-Agent, severity levels, Burndown Charts, Cycle/Lead Time, and CSV/Excel exports.",
+      ],
+    },
+    technicalSpecs: [
+      {
+        label: { es: "Backend", en: "Backend" },
+        value: {
+          es: "Node.js + Express + TypeScript + PostgreSQL (Supabase) + Zod + Swagger UI",
+          en: "Node.js + Express + TypeScript + PostgreSQL (Supabase) + Zod + Swagger UI",
+        },
+      },
+      {
+        label: { es: "Frontend", en: "Frontend" },
+        value: {
+          es: "React 18 + TypeScript + Vite + Tailwind CSS + Recharts + Axios",
+          en: "React 18 + TypeScript + Vite + Tailwind CSS + Recharts + Axios",
+        },
+      },
+      {
+        label: { es: "Seguridad & Auth", en: "Security & Auth" },
+        value: {
+          es: "JWT + Refresh HttpOnly + RBAC (DENY > ALLOW) + HMAC-SHA256 / AES-256-GCM",
+          en: "JWT + HttpOnly Refresh + RBAC (DENY > ALLOW) + HMAC-SHA256 / AES-256-GCM",
+        },
+      },
+      {
+        label: { es: "Importación & Docs", en: "Import & Docs" },
+        value: {
+          es: "Multer + SheetJS (xlsx) + pdf-parse + OpenAPI (/api-docs)",
+          en: "Multer + SheetJS (xlsx) + pdf-parse + OpenAPI (/api-docs)",
+        },
+      },
+    ],
+  },
+  {
     id: "personal-creditflow",
     projectType: "personal",
     status: "api-ready",
@@ -1401,8 +1516,9 @@ export const certificatesDataI18n: CertificateItemI18n[] = [
       es: "Certiplus",
       en: "Certiplus",
     },
-    date: "Nov 2026 – Nov 2029",
+    date: "15 Nov 2026 – 14 Nov 2029",
     credentialId: "c508b040-e292-44c9-a2ec-b993dcd6b6dd",
+    image: certCertiplusImg,
     verifyUrl: "https://certiplus.io/certification/validation?id=c508b040-e292-44c9-a2ec-b993dcd6b6dd",
     pdfUrl: "/documents/certiplus-full-stack-associate.pdf",
     category: { es: "Certificación Asociada • Desarrollo Full Stack", en: "Associate Certification • Full Stack Development" },
@@ -1495,63 +1611,6 @@ export const certificatesDataI18n: CertificateItemI18n[] = [
       en: "Vocational Technical Degree in Computing, Web Design, and Digital Multimedia Resources. Hands-on education covering computer hardware installation, web layout engineering, multimedia assets, and network systems.",
     },
     skills: ["Equipos Informáticos", "Instalación de Equipos", "Diseño Web", "Multimedia", "Mantenimiento"],
-  },
-  {
-    id: "cert-onion-dotnet",
-    title: {
-      es: ".NET 8 Onion Architecture & Clean Architecture",
-      en: ".NET 8 Onion Architecture & Clean Architecture",
-    },
-    issuer: {
-      es: "Enterprise Software & Clean Architecture Specialization",
-      en: "Enterprise Software & Clean Architecture Specialization",
-    },
-    date: "2024",
-    credentialId: "NET-ONION-2024-8849",
-    category: { es: "Backend & Arquitectura", en: "Backend & Architecture" },
-    description: {
-      es: "Especialización avanzada en arquitectura concéntrica (Onion Architecture de 4 capas: Domain, Application, Infrastructure, API), desacoplamiento de capas, inversión de dependencias (IoC), Entity Framework Core y diseño de microservicios con ASP.NET Core.",
-      en: "Advanced specialization in 4-tier concentric Onion Architecture (Domain, Application, Infrastructure, API), domain decoupling, dependency inversion (IoC), Entity Framework Core, and ASP.NET Core microservices.",
-    },
-    skills: ["C#", ".NET 8", "Onion Architecture", "EF Core", "Domain-Driven Design"],
-  },
-  {
-    id: "cert-angular-enterprise",
-    title: {
-      es: "Angular Enterprise Applications & Feature-Based Architecture",
-      en: "Angular Enterprise Applications & Feature-Based Architecture",
-    },
-    issuer: {
-      es: "Frontend Masters & Angular Specialization",
-      en: "Frontend Masters & Angular Specialization",
-    },
-    date: "2024",
-    credentialId: "ANG-ENT-7732",
-    category: { es: "Frontend Engineering", en: "Frontend Engineering" },
-    description: {
-      es: "Desarrollo de aplicaciones de gran escala con componentes modulares, arquitectura basada en características (feature-based), manejo reactivo con RxJS y optimización de experiencia de usuario.",
-      en: "Large-scale application engineering with feature-based modular architectures, reactive state with RxJS streams, and UX optimization.",
-    },
-    skills: ["Angular", "TypeScript", "RxJS", "Feature-Based Architecture", "CoreUI"],
-  },
-  {
-    id: "cert-sql-server-ef",
-    title: {
-      es: "Bases de Datos Relacionales: PostgreSQL & Microsoft SQL Server",
-      en: "Relational Databases: PostgreSQL & Microsoft SQL Server",
-    },
-    issuer: {
-      es: "Database Systems & Architecture Institute",
-      en: "Database Systems & Architecture Institute",
-    },
-    date: "2023",
-    credentialId: "DB-DATA-9182",
-    category: { es: "Bases de Datos & Persistencia", en: "Database & Persistence" },
-    description: {
-      es: "Modelado de bases de datos relacionales, optimización de consultas complejas en PostgreSQL y SQL Server, transacciones ACID, índices y migraciones de datos con Supabase y Entity Framework Core.",
-      en: "Relational database schema modeling, complex query tuning in PostgreSQL and SQL Server, ACID transactions, indexing strategies, and data migrations using Supabase and EF Core.",
-    },
-    skills: ["PostgreSQL", "SQL Server", "Supabase", "T-SQL", "Transacciones ACID"],
   },
 ];
 

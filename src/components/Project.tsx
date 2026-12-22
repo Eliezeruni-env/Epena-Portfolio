@@ -18,6 +18,7 @@ import ScheduleIcon from "@mui/icons-material/Schedule";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
 import ApiIcon from "@mui/icons-material/Api";
+import GitHubIcon from "@mui/icons-material/GitHub";
 
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -34,6 +35,7 @@ function Project() {
   const [projectType, setProjectType] = useState<"work" | "personal" | "upcoming">("work");
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItemI18n | null>(null);
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState<number>(0);
 
   const filteredProjects = projectsDataI18n
     .filter((p) => p.projectType === projectType)
@@ -44,6 +46,7 @@ function Project() {
       if (activeFilter === "detp") return p.id.includes("detp");
       if (activeFilter === "cuadreenv") return p.id.includes("cuadreenv");
       if (activeFilter === "cuadreenv-usm") return p.id === "cuadreenv-usm";
+      if (activeFilter === "projectflow") return p.id.includes("projectflow");
       if (activeFilter === "creditflow") return p.id.includes("creditflow");
       if (activeFilter === "ecoruta") return p.id === "ecoruta-rd";
       if (activeFilter === "filmradar") return p.id.includes("filmradar");
@@ -56,6 +59,7 @@ function Project() {
 
   const handleOpenDetail = (project: ProjectItemI18n) => {
     setSelectedProject(project);
+    setActiveGalleryIdx(0);
   };
 
   const handleCloseDetail = () => {
@@ -158,6 +162,12 @@ function Project() {
             </>
           ) : projectType === "personal" ? (
             <>
+              <button
+                className={`filter-tab ${activeFilter === "projectflow" ? "active" : ""}`}
+                onClick={() => setActiveFilter("projectflow")}
+              >
+                <HubIcon fontSize="small" /> {t.filterProjectFlow}
+              </button>
               <button
                 className={`filter-tab ${activeFilter === "creditflow" ? "active" : ""}`}
                 onClick={() => setActiveFilter("creditflow")}
@@ -343,8 +353,49 @@ function Project() {
 
             <DialogContent dividers className="dialog-body-content">
               <div className="dialog-hero-image">
-                <img src={selectedProject.image} alt={selectedProject.title[lang]} />
+                <img
+                  src={
+                    selectedProject.gallery && selectedProject.gallery.length > 0
+                      ? selectedProject.gallery[activeGalleryIdx] || selectedProject.image
+                      : selectedProject.image
+                  }
+                  alt={selectedProject.title[lang]}
+                />
               </div>
+
+              {selectedProject.gallery && selectedProject.gallery.length > 1 && (
+                <div className="dialog-gallery-thumbs">
+                  {selectedProject.gallery.map((imgSrc, idx) => (
+                    <button
+                      type="button"
+                      key={idx}
+                      className={`gallery-thumb-btn ${activeGalleryIdx === idx ? "active" : ""}`}
+                      onClick={() => setActiveGalleryIdx(idx)}
+                      aria-label={`Screenshot ${idx + 1}`}
+                    >
+                      <img src={imgSrc} alt={`${selectedProject.title[lang]} - ${idx + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {selectedProject.repoUrls && selectedProject.repoUrls.length > 0 && (
+                <div className="dialog-repo-links">
+                  {selectedProject.repoUrls.map((repo, idx) => (
+                    <a
+                      key={idx}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="dialog-repo-btn"
+                    >
+                      <GitHubIcon fontSize="small" />
+                      <span>{repo.label}</span>
+                      <LaunchIcon fontSize="inherit" />
+                    </a>
+                  ))}
+                </div>
+              )}
 
               {selectedProject.status === "queued" && (
                 <div className="dialog-queued-notice">

@@ -45,7 +45,16 @@ export default function Certificates() {
             </div>
 
             <div className="cert-main">
-              <WorkspacePremiumIcon className="cert-medal-icon" />
+              {cert.image ? (
+                <div
+                  className="cert-image-preview"
+                  onClick={() => setSelectedCert(cert)}
+                >
+                  <img src={cert.image} alt={cert.title[lang]} />
+                </div>
+              ) : (
+                <WorkspacePremiumIcon className="cert-medal-icon" />
+              )}
               <h3>{cert.title[lang]}</h3>
               <p className="cert-issuer">{cert.issuer[lang]}</p>
               <p className="cert-desc">{cert.description[lang]}</p>
@@ -114,6 +123,12 @@ export default function Certificates() {
             </DialogTitle>
 
             <DialogContent dividers className="cert-modal-body">
+              {selectedCert.image && (
+                <div className="cert-modal-image">
+                  <img src={selectedCert.image} alt={selectedCert.title[lang]} />
+                </div>
+              )}
+
               <div className="cert-modal-seal">
                 <WorkspacePremiumIcon className="seal-icon" />
                 <span className="cert-verified">{t.modalVerified}</span>
