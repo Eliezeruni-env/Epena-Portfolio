@@ -15,7 +15,8 @@ import { contactTranslations } from "../translations/content";
 import "../assets/styles/Contact.scss";
 
 const CONTACT_EMAIL = "peliezer51@gmail.com";
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY = "fd0df845-f2e3-4a0b-af19-bcee55fe48b6";
 
 function isValidContactValue(value: string): boolean {
   const trimmed = value.trim();
@@ -89,25 +90,26 @@ function Contact() {
     setStatus("sending");
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.append("subject", `Nuevo contacto desde Portafolio - ${name.trim()}`);
+      formData.append("from_name", "Portafolio Eliezer Peña");
+      formData.append("name", name.trim());
+      formData.append("contact", contactInfo.trim());
+      if (contactInfo.includes("@")) {
+        formData.append("email", contactInfo.trim());
+      }
+      formData.append("message", message.trim());
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          contact: contactInfo.trim(),
-          email: contactInfo.includes("@") ? contactInfo.trim() : undefined,
-          message: message.trim(),
-          _subject: `Nuevo contacto en Portafolio - ${name.trim()}`,
-          _template: "table",
-          _captcha: "false",
-        }),
+        body: formData,
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || `HTTP ${response.status}`);
       }
 
       setStatus("success");
