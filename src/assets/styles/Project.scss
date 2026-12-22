@@ -290,6 +290,24 @@
           border-radius: 20px;
           letter-spacing: 0.4px;
         }
+
+        .badge-api-ready {
+          position: absolute;
+          bottom: 14px;
+          right: 14px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(16, 185, 129, 0.22);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(52, 211, 153, 0.6);
+          color: #a7f3d0;
+          font-size: 0.78rem;
+          font-weight: 700;
+          padding: 4px 12px;
+          border-radius: 20px;
+          letter-spacing: 0.4px;
+        }
       }
 
       .project-card-content {
@@ -558,6 +576,38 @@
       strong {
         display: block;
         color: #bae6fd;
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+      }
+
+      p {
+        margin: 0;
+        color: #e2e8f0;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+    }
+
+    .dialog-api-ready-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+
+      .api-ready-notice-icon {
+        color: #34d399;
+        font-size: 1.5rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      strong {
+        display: block;
+        color: #a7f3d0;
         font-size: 0.98rem;
         margin-bottom: 4px;
       }

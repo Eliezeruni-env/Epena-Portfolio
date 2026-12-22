@@ -8,6 +8,7 @@ import TranslateIcon from "@mui/icons-material/Translate";
 import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import Button from "@mui/material/Button";
 import CvModal from "./CvModal";
+import ExperienceCounter from "./ExperienceCounter";
 import { useLanguage } from "../context/LanguageContext";
 import { aboutTranslations } from "../translations/content";
 import "../assets/styles/About.scss";
@@ -38,6 +39,7 @@ export default function About() {
           <div className="card-content">
             <p>{t.bioP1}</p>
             <p>{t.bioP2}</p>
+            <ExperienceCounter />
             <div className="bio-highlights">
               <div className="highlight-box">
                 <span className="number">{t.stat1Number}</span>

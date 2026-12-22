@@ -2,13 +2,13 @@ import cuadreenvApiImg from "../assets/images/cuadreenv_api.jpg";
 import cuadreenvEcoImg from "../assets/images/cuadreenv_ecosystem.jpg";
 import projectQueuedImg from "../assets/images/project_queued_placeholder.svg";
 import projectConfidentialImg from "../assets/images/project_confidential_placeholder.svg";
-import mlbStatsImg from "../assets/images/mlb_stats_app.jpg";
+import projectApiReadyImg from "../assets/images/project_api_ready_placeholder.svg";
+import projectPersonalImg from "../assets/images/project_personal_placeholder.svg";
 import collectaWebImg from "../assets/images/collecta_web_app.jpg";
 import aprobadoRdImg from "../assets/images/aprobado_rd_app.jpg";
 import hrisSystemImg from "../assets/images/hris_system_app.jpg";
 import detpPlatformImg from "../assets/images/detp_platform_app.jpg";
 import franchelyzcmImg from "../assets/images/franchelyzcm_app.jpg";
-import screenshotImg from "../assets/images/screenshot.png";
 
 import {
   faLayerGroup,
@@ -20,7 +20,7 @@ import {
 export interface ProjectItemI18n {
   id: string;
   projectType: "work" | "personal" | "upcoming";
-  status?: "active" | "queued" | "confidential";
+  status?: "active" | "queued" | "confidential" | "api-ready";
   category: "all" | "frontend" | "backend" | "security" | "architecture" | "fullstack";
   image: string;
   tags: string[];
@@ -110,12 +110,12 @@ export const aboutTranslations = {
     description: "Conoce mi trayectoria profesional como desarrollador de software en Precisa Group, Nurbansoft y la DETP, mi formación académica universitaria y técnica, y cómo mis competencias multidisciplinarias aportan valor a cada proyecto.",
     bioTag: "Ingeniería & Experiencia",
     bioTitle: "Quién Soy",
-    bioP1: "Soy Eliezer Alberto Peña Zabala, desarrollador Full Stack radicado en República Dominicana. Actualmente me desempeño como Full Stack Developer en Precisa Group desarrollando plataformas corporativas como Collecta Web (React + Express), el Portal Web Gerencial para monitoreo en tiempo real de KPIs de call center (React, Express, Supabase, PostgreSQL) y el Sistema de Recursos Humanos (HRIS). Cuento además con más de 2 años de experiencia previa en Nurbansoft construyendo sistemas empresariales ERP y POS con arquitectura Onion de 4 capas (ASP.NET y Angular), y en la DETP desarrollando plataformas educativas (Laravel, Vue.js).",
+    bioP1: "Soy Eliezer Alberto Peña Zabala, desarrollador Full Stack radicado en República Dominicana. Actualmente me desempeño como Full Stack Developer en Precisa Group desarrollando plataformas corporativas como Collecta Web (React + Express), el Portal Web Gerencial para monitoreo en tiempo real de KPIs de call center (React, Express, Supabase, PostgreSQL) y el Sistema de Recursos Humanos (HRIS). Cuento con trayectoria activa en el área desde el 4 de agosto de 2025, además de experiencia previa en Nurbansoft construyendo sistemas empresariales ERP y POS con arquitectura Onion de 4 capas (ASP.NET y Angular), y en la DETP desarrollando plataformas educativas (Laravel, Vue.js).",
     bioP2: "Aplico principios rigurosos de Clean Architecture, código modular y reutilizable, evitando el 'hardcoding' y promoviendo soluciones altamente escalables, seguras y centradas en una excelente experiencia de usuario.",
     stat1Number: "Actual",
     stat1Label: "En Precisa Group desarrollando Collecta, Portal Gerencial & HRIS",
-    stat2Number: "2+ Años",
-    stat2Label: "En Nurbansoft desarrollando ERP & POS (.NET & Angular)",
+    stat2Number: "Ago 2025",
+    stat2Label: "Inicio continuo en el área de desarrollo (contador en vivo arriba)",
     stat3Number: "Multi",
     stat3Label: "Stack (.NET Onion, Angular, React, Express, PostgreSQL, Laravel, Vue)",
     uniTag: "Educación Superior",
@@ -164,12 +164,12 @@ export const aboutTranslations = {
     description: "Discover my engineering journey across Precisa Group, Nurbansoft, and the DETP, my higher university and technical degree background, language proficiencies, and how multidisciplinary experience drives quality across every system I build.",
     bioTag: "Engineering & Experience",
     bioTitle: "Who I Am",
-    bioP1: "I am Eliezer Alberto Peña Zabala, a Full Stack Developer based in the Dominican Republic. I currently work at Precisa Group engineering corporate platforms including Collecta Web (React + Express email API), the Executive Management Portal for real-time call center KPIs (React, Express, Supabase, PostgreSQL), and the Human Resources System (HRIS). My background also features over 2 years of experience at Nurbansoft building enterprise ERP and POS systems with 4-tier Onion Architecture (ASP.NET and Angular), and at the DETP building educational platforms (Laravel, Vue.js).",
+    bioP1: "I am Eliezer Alberto Peña Zabala, a Full Stack Developer based in the Dominican Republic. I currently work at Precisa Group engineering corporate platforms including Collecta Web (React + Express email API), the Executive Management Portal for real-time call center KPIs (React, Express, Supabase, PostgreSQL), and the Human Resources System (HRIS). Active in software engineering since August 4, 2025, with experience across Nurbansoft building enterprise ERP and POS systems with 4-tier Onion Architecture (ASP.NET and Angular), and at the DETP building educational platforms (Laravel, Vue.js).",
     bioP2: "I champion Clean Architecture principles, modular and maintainable codebases, zero hardcoding, and scalable designs that prioritize rock-solid security and user-centered ergonomics.",
     stat1Number: "Current",
     stat1Label: "At Precisa Group engineering Collecta, Management Portal & HRIS",
-    stat2Number: "2+ Yrs",
-    stat2Label: "At Nurbansoft developing ERP & POS (.NET & Angular)",
+    stat2Number: "Aug 2025",
+    stat2Label: "Active continuous engineering journey (live counter above)",
     stat3Number: "Multi",
     stat3Label: "Stack (.NET Onion, Angular, React, Express, PostgreSQL, Laravel, Vue)",
     uniTag: "Higher Education",
@@ -245,7 +245,7 @@ export const projectTranslations = {
     workTabMain: "Proyectos de Trabajo Real",
     workTabSub: "Sistemas empresariales en producción (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Proyectos Personales",
-    personalTabSub: "Ecosistema CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    personalTabSub: "CreditFlow (.NET 10 API), Ecosistema CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
     upcomingTabMain: "Próximos Proyectos",
     upcomingTabSub: "Proyectos personales en cola para crear pronto (TenantFlow, Games World, FilmRadar)",
     upcomingSectionBanner: "Apartado de Próximos Proyectos Personales: ideas y plataformas que aún no hemos iniciado y que están en nuestra cola de desarrollo para crear próximamente.",
@@ -255,6 +255,7 @@ export const projectTranslations = {
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
     filterCuadreEnvUSM: "CuadreEnv USM",
+    filterCreditFlow: "CreditFlow (.NET 10)",
     filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
     filterFilmRadar: "FilmRadar",
@@ -278,6 +279,9 @@ export const projectTranslations = {
     confidentialBadge: "Confidencial · Sin capturas",
     confidentialNoticeTitle: "Proyecto confidencial — Capturas omitidas",
     confidentialNoticeDesc: "Por motivos de confidencialidad y políticas de privacidad empresarial, no publicamos capturas de pantalla de esta plataforma.",
+    apiReadyBadge: "API 100% Lista · Solo Backend",
+    apiReadyNoticeTitle: "Estado actual: Solo API REST totalmente lista",
+    apiReadyNoticeDesc: "Por el momento únicamente tenemos la API REST completamente lista y operativa (.NET 10 / ASP.NET Core). La interfaz frontend aún no ha sido desarrollada.",
   },
   en: {
     subtitle: "Engineering Portfolio",
@@ -286,7 +290,7 @@ export const projectTranslations = {
     workTabMain: "Real-World Projects",
     workTabSub: "Enterprise production platforms (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Personal Projects",
-    personalTabSub: "CuadreEnv Ecosystem, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    personalTabSub: "CreditFlow (.NET 10 API), CuadreEnv Ecosystem, EcoRuta RD, Franchely Zabala Web & MLB Stats",
     upcomingTabMain: "Upcoming Projects",
     upcomingTabSub: "Personal projects queued to be built soon (TenantFlow, Games World, FilmRadar)",
     upcomingSectionBanner: "Upcoming Personal Projects Roadmap: personal project ideas that haven't been started yet and are queued to be built soon.",
@@ -296,6 +300,7 @@ export const projectTranslations = {
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
     filterCuadreEnvUSM: "CuadreEnv USM",
+    filterCreditFlow: "CreditFlow (.NET 10)",
     filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
     filterFilmRadar: "FilmRadar",
@@ -319,6 +324,9 @@ export const projectTranslations = {
     confidentialBadge: "Confidential · NDA",
     confidentialNoticeTitle: "Confidential Project — Screenshots Omitted",
     confidentialNoticeDesc: "Due to confidentiality and corporate privacy policies, public screenshots of this platform are not displayed.",
+    apiReadyBadge: "API 100% Ready · Backend Only",
+    apiReadyNoticeTitle: "Current Status: REST API Ready (Backend Only)",
+    apiReadyNoticeDesc: "At this stage, only the REST API (.NET 10 / ASP.NET Core) is fully ready and operational. The frontend UI is not built yet.",
   },
 };
 
@@ -884,10 +892,67 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     ],
   },
   {
+    id: "personal-creditflow",
+    projectType: "personal",
+    status: "api-ready",
+    category: "backend",
+    image: projectApiReadyImg,
+    tags: [".NET 10", "ASP.NET Core Web API", "C#", "Swagger/OpenAPI", "Arquitectura por Capas", "Git"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\CreditFlow",
+    categoryLabel: { es: "Proyecto Personal • API REST (.NET 10)", en: "Personal Project • REST API (.NET 10)" },
+    title: {
+      es: "CreditFlow — API REST de Gestión de Créditos (.NET 10)",
+      en: "CreditFlow — Credit & Financial Processes REST API (.NET 10)",
+    },
+    shortDesc: {
+      es: "API REST para la gestión de créditos y procesos financieros construida con ASP.NET Core sobre .NET 10 con arquitectura por capas y Swagger/OpenAPI. Actualmente solo tenemos la API totalmente lista.",
+      en: "REST API for credit and financial process management built with ASP.NET Core on .NET 10 using layered architecture and Swagger/OpenAPI. Currently only the backend API is fully ready.",
+    },
+    role: { es: "Backend Architect · API Ready", en: "Backend Architect · API Ready" },
+    overview: {
+      es: "Desarrollo de CreditFlow, una API REST para la gestión de créditos y procesos financieros, construida con ASP.NET Core sobre .NET 10. El proyecto utiliza una arquitectura por capas para separar responsabilidades entre la API, la lógica de negocio y el acceso a datos, facilitando su mantenimiento, escalabilidad y evolución. También se está configurando la documentación interactiva mediante Swagger/OpenAPI, aplicando buenas prácticas de diseño, organización del código y validación del proyecto mediante compilación y pruebas. Nota: Actualmente solo contamos con la API REST totalmente lista (sin interfaz frontend todavía).",
+      en: "CreditFlow is a REST API for managing credits and financial workflows, built with ASP.NET Core on .NET 10. It follows a clean layered architecture separating API controllers, business logic, and data access for maintainability, scalability, and evolution. Interactive Swagger/OpenAPI documentation is being configured alongside design best practices, clean code organization, and build/test validation. Note: Currently only the REST API is fully ready (no frontend UI yet).",
+    },
+    architectureHighlights: {
+      es: [
+        "Arquitectura por capas que separa limpiamente la API, la lógica de negocio y el acceso a datos.",
+        "Construida sobre .NET 10 y ASP.NET Core Web API en C#.",
+        "Documentación interactiva en configuración mediante Swagger / OpenAPI.",
+        "Validación continua del proyecto mediante compilación, pruebas y control de versiones con Git.",
+      ],
+      en: [
+        "Layered architecture cleanly separating API, business logic, and data access responsibilities.",
+        "Engineered on .NET 10 and ASP.NET Core Web API using C#.",
+        "Interactive endpoint documentation configured with Swagger / OpenAPI.",
+        "Validated via clean builds, automated tests, and structured Git workflows.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "API REST 100% Lista: Endpoints estructurados para gestión de créditos y procesos financieros.",
+        "Separación de Responsabilidades: Capas desacopladas listas para escalar e integrar clientes web o móviles.",
+        "Documentación Swagger/OpenAPI: Exploración y prueba interactiva de contratos REST.",
+        "Solo Backend (por ahora): Listo para conectar un futuro cliente frontend.",
+      ],
+      en: [
+        "100% Ready REST API: Structured endpoints for credit management and financial processes.",
+        "Separation of Concerns: Decoupled layers ready to scale and serve web or mobile clients.",
+        "Swagger/OpenAPI Documentation: Interactive exploration and testing of REST contracts.",
+        "Backend Only (for now): Ready to power a future frontend application.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Estado", en: "Status" }, value: { es: "Solo API REST totalmente lista", en: "REST API Ready (Backend Only)" } },
+      { label: { es: "Framework", en: "Framework" }, value: { es: ".NET 10 + ASP.NET Core Web API (C#)", en: ".NET 10 + ASP.NET Core Web API (C#)" } },
+      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Arquitectura por Capas", en: "Layered Architecture" } },
+      { label: { es: "Documentación", en: "Documentation" }, value: { es: "Swagger / OpenAPI + Git", en: "Swagger / OpenAPI + Git" } },
+    ],
+  },
+  {
     id: "ecoruta-rd",
     projectType: "personal",
     category: "fullstack",
-    image: screenshotImg,
+    image: projectPersonalImg,
     tags: ["JavaScript ES6+", "HTML5", "CSS3", "Node.js", "LocalStorage", "Haversine"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\EcoRutaRD",
     categoryLabel: { es: "Proyecto Personal • Gestión Inteligente de Residuos", en: "Personal Project • Smart Waste Management" },
@@ -1171,7 +1236,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     id: "personal-mlb-stats",
     projectType: "personal",
     category: "fullstack",
-    image: mlbStatsImg,
+    image: projectPersonalImg,
     tags: ["PHP", "MySQL", "Modelo-Vista-Controlador (MVC)", "Data Analytics", "Sabermetrics"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MlbStats",
     categoryLabel: { es: "Proyecto Personal • PHP & MySQL", en: "Personal Project • PHP & MySQL" },
@@ -1357,8 +1422,8 @@ export const certificatesDataI18n: CertificateItemI18n[] = [
       es: "Talento Digital",
       en: "Talento Digital",
     },
-    date: "Nov 2026",
-    credentialId: "Talento Digital • Avanzado",
+    date: "13 Nov 2026",
+    credentialId: "Talento Digital • 80 horas",
     verifyUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/Certifications/1562166910/treasury/?profileId=ACoAAEsXLigB0xc0wQExZwEH10Vk86biepzEMyM",
     skillsUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/1562166910/skill-associations-details/?associationType=certifications",
     pdfUrl: "/documents/talento-digital-full-stack-avanzado.pdf",
@@ -1379,14 +1444,15 @@ export const certificatesDataI18n: CertificateItemI18n[] = [
       es: "Talento Digital",
       en: "Talento Digital",
     },
-    date: "Talento Digital",
-    credentialId: "Talento Digital • Intermedio",
+    date: "19 Ene 2026",
+    credentialId: "Talento Digital • 80 horas",
     verifyUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/Certifications/395967868/treasury/?profileId=ACoAAEsXLigB0xc0wQExZwEH10Vk86biepzEMyM",
     skillsUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/395967868/skill-associations-details/?associationType=certifications",
+    pdfUrl: "/documents/talento-digital-full-stack-intermedio.pdf",
     category: { es: "Certificación Oficial • Full Stack Intermedio", en: "Official Certification • Intermediate Full Stack" },
     description: {
-      es: "Certificación de Desarrollo Web Full Stack - Nivel Intermedio otorgada por Talento Digital. Enfocada en diseño UX/UI, desarrollo backend con Node.js, integración de interfaces web modernas y construcción de APIs.",
-      en: "Intermediate Full Stack Web Development certification issued by Talento Digital. Focused on UX/UI design, Node.js backend development, modern web UI engineering, and API integration.",
+      es: "Certificación de Desarrollo Web Full Stack - Nivel Intermedio de 80 horas emitida el 19 de enero de 2026 por Talento Digital (INDOTEL / BID / Cymetria). Enfocada en diseño UX/UI, desarrollo backend con Node.js, integración de interfaces web modernas y construcción de APIs.",
+      en: "80-hour Intermediate Full Stack Web Development certification issued on January 19, 2026 by Talento Digital (INDOTEL / IDB / Cymetria). Focused on UX/UI design, Node.js backend development, modern web UI engineering, and API integration.",
     },
     skills: ["Diseño UX/UI", "Node.js", "Desarrollo Web", "APIs REST"],
   },
@@ -1727,7 +1793,7 @@ export const cvTranslations = {
     printBtn: "Imprimir / Guardar PDF",
     closeBtn: "Cerrar",
     profileTitle: "Perfil Profesional",
-    profileText: "Desarrollador de Software Full Stack. Actualmente me desempeño en Precisa Group desarrollando plataformas corporativas (Collecta Web, Portal Gerencial y HRIS). Cuento con más de 2 años de experiencia previa en Nurbansoft construyendo sistemas empresariales ERP y POS con ASP.NET Web API (Arquitectura Onion de 4 capas), Angular y Blazor, además de plataformas en la DETP con Laravel y Vue.js. Especialista en arquitecturas limpias, código modular y bases de datos relacionales (PostgreSQL, SQL Server, MySQL).",
+    profileText: "Desarrollador de Software Full Stack con trayectoria activa en el área desde el 4 de agosto de 2025. Actualmente me desempeño en Precisa Group desarrollando plataformas corporativas (Collecta Web, Portal Gerencial y HRIS), con experiencia previa en Nurbansoft construyendo sistemas empresariales ERP y POS con ASP.NET Web API (Arquitectura Onion de 4 capas), Angular y Blazor, además de plataformas en la DETP con Laravel y Vue.js. Especialista en arquitecturas limpias, código modular y bases de datos relacionales (PostgreSQL, SQL Server, MySQL).",
     eduTitle: "Educación Académica & Técnica",
     eduDegree: "Ingeniería de Software / Sistemas",
     eduStatus: "En curso",
@@ -1752,7 +1818,7 @@ export const cvTranslations = {
     printBtn: "Print / Save as PDF",
     closeBtn: "Close",
     profileTitle: "Professional Summary",
-    profileText: "Full Stack Software Developer currently working at Precisa Group engineering corporate platforms (Collecta Web, Management Portal, and HRIS). Features 2+ years of prior enterprise experience at Nurbansoft building ERP and POS systems with ASP.NET Web API (4-tier Onion Architecture), Angular, and Blazor, alongside educational platforms at DETP with Laravel and Vue.js. Specialist in Clean Architecture, modular services, and relational databases (PostgreSQL, SQL Server, MySQL).",
+    profileText: "Full Stack Software Developer active in the field since August 4, 2025. Currently working at Precisa Group engineering corporate platforms (Collecta Web, Management Portal, and HRIS), with experience at Nurbansoft building ERP and POS systems with ASP.NET Web API (4-tier Onion Architecture), Angular, and Blazor, alongside educational platforms at DETP with Laravel and Vue.js. Specialist in Clean Architecture, modular services, and relational databases (PostgreSQL, SQL Server, MySQL).",
     eduTitle: "Higher & Technical Education",
     eduDegree: "Software Systems Engineering",
     eduStatus: "In Progress",

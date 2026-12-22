@@ -17,6 +17,7 @@ import LaunchIcon from "@mui/icons-material/Launch";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
+import ApiIcon from "@mui/icons-material/Api";
 
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -43,6 +44,7 @@ function Project() {
       if (activeFilter === "detp") return p.id.includes("detp");
       if (activeFilter === "cuadreenv") return p.id.includes("cuadreenv");
       if (activeFilter === "cuadreenv-usm") return p.id === "cuadreenv-usm";
+      if (activeFilter === "creditflow") return p.id.includes("creditflow");
       if (activeFilter === "ecoruta") return p.id === "ecoruta-rd";
       if (activeFilter === "filmradar") return p.id.includes("filmradar");
       if (activeFilter === "games-world") return p.id.includes("games-world");
@@ -157,6 +159,12 @@ function Project() {
           ) : projectType === "personal" ? (
             <>
               <button
+                className={`filter-tab ${activeFilter === "creditflow" ? "active" : ""}`}
+                onClick={() => setActiveFilter("creditflow")}
+              >
+                <ApiIcon fontSize="small" /> {t.filterCreditFlow}
+              </button>
+              <button
                 className={`filter-tab ${activeFilter === "cuadreenv" ? "active" : ""}`}
                 onClick={() => setActiveFilter("cuadreenv")}
               >
@@ -239,6 +247,12 @@ function Project() {
                 <div className="badge-confidential">
                   <LockOutlinedIcon fontSize="inherit" />
                   <span>{t.confidentialBadge}</span>
+                </div>
+              )}
+              {project.status === "api-ready" && (
+                <div className="badge-api-ready">
+                  <ApiIcon fontSize="inherit" />
+                  <span>{t.apiReadyBadge}</span>
                 </div>
               )}
             </div>
@@ -348,6 +362,16 @@ function Project() {
                   <div>
                     <strong>{t.confidentialNoticeTitle}</strong>
                     <p>{t.confidentialNoticeDesc}</p>
+                  </div>
+                </div>
+              )}
+
+              {selectedProject.status === "api-ready" && (
+                <div className="dialog-api-ready-notice">
+                  <ApiIcon className="api-ready-notice-icon" />
+                  <div>
+                    <strong>{t.apiReadyNoticeTitle}</strong>
+                    <p>{t.apiReadyNoticeDesc}</p>
                   </div>
                 </div>
               )}
