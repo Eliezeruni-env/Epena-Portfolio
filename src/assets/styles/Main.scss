@@ -130,7 +130,7 @@
     }
 
     h1 {
-        font-size: 4.8em;
+        font-size: clamp(2.4rem, 5.5vw, 4.4rem);
         margin-block-start: 0px;
         margin-block-end: 0px;
         background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
@@ -194,12 +194,21 @@
 
 @media (max-width:768px) {
     .about-section h1 {
-        font-size: 4em !important;
+        font-size: clamp(2.1rem, 8vw, 3.2rem) !important;
         text-align: left;
     }
 
     .about-section p {
         text-align: left;
+    }
+
+    .about-section p.hero-subtitle {
+        font-size: 1.15rem;
+        line-height: 1.45;
+    }
+
+    .about-section p.hero-bio {
+        font-size: 0.98rem;
     }
 
     .container {
@@ -211,10 +220,10 @@
     }
 
     .mobile_social_icons {
-        padding-top: 10px;
+        padding-top: 16px;
         display: flex !important;
         flex-direction: row;
-        gap: 10px;
+        gap: 14px;
         color: white;
 
         svg {
@@ -223,21 +232,22 @@
     }
 
     .about-section {
-        padding-top: 150px;
+        padding: 110px 6% 48px;
         display: block;
-        padding-left: 0px;
-        padding-right: 0px;
+        min-height: auto;
     }
 
     .about-section .content {
-        width: 90%;
-        padding-left: 5%;
-        padding-right: 5%;
-        padding-bottom: 5%;
+        width: 100%;
+        padding: 16px 0 0 0;
     }
 
     .about-section .image-wrapper {
-        padding-left: 5%;
+        padding-left: 0;
         width: 100%;
+
+        img {
+            width: 120px;
+        }
     }
 }

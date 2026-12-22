@@ -11,6 +11,7 @@ import SchoolIcon from "@mui/icons-material/School";
 import WorkIcon from "@mui/icons-material/Work";
 import CodeIcon from "@mui/icons-material/Code";
 import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
@@ -108,6 +109,12 @@ export default function CvModal({ open, onClose }: CvModalProps) {
               <EmailIcon fontSize="small" />{" "}
               <a href="mailto:peliezer51@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>
                 peliezer51@gmail.com
+              </a>
+            </div>
+            <div className="contact-item">
+              <PhoneIcon fontSize="small" />{" "}
+              <a href="tel:+18498818637" style={{ color: "inherit", textDecoration: "none" }}>
+                +1 (849) 881-8637
               </a>
             </div>
             <div className="contact-item">

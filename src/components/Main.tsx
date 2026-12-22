@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import DescriptionIcon from "@mui/icons-material/Description";
 import portfolioImg from "../assets/images/portfolioImg.jpg";
@@ -52,6 +53,12 @@ function Main() {
               <EmailIcon />
             </a>
             <a
+              href="tel:+18498818637"
+              title="Teléfono (+1 849-881-8637)"
+            >
+              <PhoneIcon />
+            </a>
+            <a
               href="https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/"
               target="_blank"
               rel="noreferrer"
@@ -90,6 +97,12 @@ function Main() {
               href="mailto:peliezer51@gmail.com"
             >
               <EmailIcon />
+            </a>
+            <a
+              href="tel:+18498818637"
+              title="Teléfono (+1 849-881-8637)"
+            >
+              <PhoneIcon />
             </a>
             <a
               href="https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/"

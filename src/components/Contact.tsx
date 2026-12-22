@@ -6,6 +6,8 @@ import CircularProgress from "@mui/material/CircularProgress";
 import TextField from "@mui/material/TextField";
 import SendIcon from "@mui/icons-material/Send";
 import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
@@ -15,6 +17,8 @@ import { contactTranslations } from "../translations/content";
 import "../assets/styles/Contact.scss";
 
 const CONTACT_EMAIL = "peliezer51@gmail.com";
+const CONTACT_PHONE_DISPLAY = "(849) 881-8637";
+const CONTACT_PHONE_E164 = "+18498818637";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY = "fd0df845-f2e3-4a0b-af19-bcee55fe48b6";
 
@@ -89,24 +93,40 @@ function Contact() {
 
     setStatus("sending");
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
     try {
-      const formData = new FormData();
-      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-      formData.append("subject", `Nuevo contacto desde Portafolio - ${name.trim()}`);
-      formData.append("from_name", "Portafolio Eliezer Peña");
-      formData.append("name", name.trim());
-      formData.append("contact", contactInfo.trim());
+      const payload: Record<string, string> = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Nuevo contacto desde Portafolio - ${name.trim()}`,
+        from_name: "Portafolio Eliezer Peña",
+        name: name.trim(),
+        contact: contactInfo.trim(),
+        message: message.trim(),
+      };
+
       if (contactInfo.includes("@")) {
-        formData.append("email", contactInfo.trim());
+        payload.email = contactInfo.trim();
       }
-      formData.append("message", message.trim());
 
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
-      const data = await response.json();
+      const rawText = await response.text();
+      let data: { success?: boolean; message?: string } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = { success: response.ok };
+      }
 
       if (!response.ok || !data.success) {
         throw new Error(data.message || `HTTP ${response.status}`);
@@ -116,8 +136,11 @@ function Contact() {
       setName("");
       setContactInfo("");
       setMessage("");
-    } catch {
+    } catch (err) {
+      console.error("Contact form submission error:", err);
       setStatus("error");
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -134,6 +157,19 @@ function Contact() {
               <a href={`mailto:${CONTACT_EMAIL}`} className="direct-pill">
                 <EmailIcon fontSize="small" />
                 <span>{CONTACT_EMAIL}</span>
+              </a>
+              <a href={`tel:${CONTACT_PHONE_E164}`} className="direct-pill">
+                <PhoneIcon fontSize="small" />
+                <span>{CONTACT_PHONE_DISPLAY}</span>
+              </a>
+              <a
+                href="https://wa.me/18498818637"
+                target="_blank"
+                rel="noreferrer"
+                className="direct-pill"
+              >
+                <WhatsAppIcon fontSize="small" />
+                <span>WhatsApp</span>
               </a>
               <button
                 type="button"

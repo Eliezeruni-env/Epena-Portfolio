@@ -449,6 +449,38 @@ function Project() {
                 <p>{selectedProject.overview[lang]}</p>
               </div>
 
+              {selectedProject.demoAccess && (
+                <div className="dialog-demo-box">
+                  <div className="demo-box-header">
+                    <strong>
+                      {lang === "es"
+                        ? "Entorno Demo Interactivo (Pruebas en Vivo)"
+                        : "Interactive Live Demo Access"}
+                    </strong>
+                    <span className="demo-rnc">
+                      {lang === "es" ? "Empresa / RNC:" : "Company / RNC:"}{" "}
+                      <code>{selectedProject.demoAccess.companyRnc}</code>
+                    </span>
+                  </div>
+                  <div className="demo-accounts-grid">
+                    {selectedProject.demoAccess.accounts.map((acc, idx) => (
+                      <div key={idx} className="demo-account-card">
+                        <span className="demo-role">{acc.role[lang]}</span>
+                        <div className="demo-cred">
+                          <span>{lang === "es" ? "Correo:" : "Email:"}</span>{" "}
+                          <code>{acc.email}</code>
+                        </div>
+                        <div className="demo-cred">
+                          <span>{lang === "es" ? "Clave:" : "Pass:"}</span>{" "}
+                          <code>{acc.password}</code>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="demo-quick-tip">{selectedProject.demoAccess.quickTip[lang]}</p>
+                </div>
+              )}
+
               {/* Technical Specifications Grid */}
               <div className="dialog-specs-grid">
                 {selectedProject.technicalSpecs.map((spec, i) => (

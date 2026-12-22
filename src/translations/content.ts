@@ -45,6 +45,12 @@ export interface ProjectItemI18n {
   repoPath: string;
   repoUrls?: { label: string; url: string }[];
   liveUrl?: string;
+  demoAccess?: {
+    url: string;
+    companyRnc: string;
+    accounts: { role: { es: string; en: string }; email: string; password: string }[];
+    quickTip: { es: string; en: string };
+  };
   categoryLabel: { es: string; en: string };
   title: { es: string; en: string };
   shortDesc: { es: string; en: string };
@@ -1216,7 +1222,27 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     projectType: "personal",
     category: "architecture",
     image: cuadreenvEcoImg,
-    liveUrl: "https://cuadreenv.epena.dev",
+    liveUrl: "https://cuadreenv.epena.dev/#/login",
+    demoAccess: {
+      url: "https://cuadreenv.epena.dev/#/login",
+      companyRnc: "1-01-77777-7",
+      accounts: [
+        {
+          role: { es: "Administrador (acceso completo)", en: "Admin (full access)" },
+          email: "admin.demo@colmadoelexito.com",
+          password: "DemoAdmin2026!",
+        },
+        {
+          role: { es: "Cajero (roles / RBAC)", en: "Cashier (RBAC roles)" },
+          email: "cajero.demo@colmadoelexito.com",
+          password: "DemoCajero2026!",
+        },
+      ],
+      quickTip: {
+        es: "Catálogo precargado en Almacén Principal. Para facturar en POS (NCF B01/B02 o sin comprobante), abre primero una sesión en Caja y prueba el cierre/arqueo.",
+        en: "Catalog preloaded in Main Warehouse. To test POS invoicing (NCF B01/B02 or receipt), open a Cash Register session first and try drawer closing.",
+      },
+    },
     repoUrls: [
       { label: "API (Backend)", url: "https://github.com/Eliezeruni-env/CuadreEnv-Api" },
       { label: "Web App (Frontend)", url: "https://github.com/Eliezeruni-env/CuadreEnv-Web" },
