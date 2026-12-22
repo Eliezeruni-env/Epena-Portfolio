@@ -13,6 +13,19 @@ import certCertiplusImg from "../assets/images/cert_certiplus_associate.jpg";
 import projectflowLoginImg from "../assets/images/projectflow_login.jpg";
 import projectflowBoardImg from "../assets/images/projectflow_board.png";
 import projectflowDashboardImg from "../assets/images/projectflow_dashboard.png";
+import ecoruta1Img from "../assets/images/ecoruta_1.png";
+import ecoruta2Img from "../assets/images/ecoruta_2.png";
+import ecoruta3Img from "../assets/images/ecoruta_3.png";
+import ecoruta4Img from "../assets/images/ecoruta_4.png";
+import ecoruta5Img from "../assets/images/ecoruta_5.png";
+import ecoruta6Img from "../assets/images/ecoruta_6.png";
+import ecoruta7Img from "../assets/images/ecoruta_7.png";
+import ecoruta8Img from "../assets/images/ecoruta_8.png";
+import usmAnalyticsImg from "../assets/images/cuadreenv_usm_analytics.png";
+import usmRbacImg from "../assets/images/cuadreenv_usm_rbac.png";
+import usmUsersImg from "../assets/images/cuadreenv_usm_users.png";
+import usmGeoImg from "../assets/images/cuadreenv_usm_geo.jpg";
+import cuadreenvLandingImg from "../assets/images/cuadreenv_landing.jpg";
 
 import {
   faLayerGroup,
@@ -55,6 +68,7 @@ export interface CertificateItemI18n {
   description: { es: string; en: string };
   skills: string[];
   image?: string;
+  inProgress?: boolean;
   verifyUrl?: string;
   pdfUrl?: string;
   skillsUrl?: string;
@@ -846,58 +860,119 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     id: "cuadreenv-usm",
     projectType: "personal",
     category: "security",
-    image: cuadreenvEcoImg,
-    tags: ["React 18", "TypeScript", "Vite", "Node.js", "Express", ".NET", "PostgreSQL", "Supabase", "Playwright"],
+    image: usmAnalyticsImg,
+    gallery: [usmAnalyticsImg, usmRbacImg, usmUsersImg, usmGeoImg],
+    tags: ["React", "TypeScript", "Vite", "Node.js", "Express", "PostgreSQL", "JWT", "2FA (TOTP)", "SSE", "Docker"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\CuadreEnvUSM",
     categoryLabel: { es: "Proyecto Personal • Plano de Control SaaS", en: "Personal Project • SaaS Control Plane" },
     title: {
-      es: "CuadreEnv USM — Identidad, RBAC y Suscripciones",
-      en: "CuadreEnv USM — Identity, RBAC and Subscriptions",
+      es: "USM — Plataforma de Control Multi-Tenant, Identidad y Suscripciones",
+      en: "USM — Multi-Tenant Control Plane, Identity & Subscriptions",
     },
     shortDesc: {
-      es: "Plano de control multi-tenant para identidad, licencias y suscripciones con RBAC granular sobre más de 56 módulos.",
-      en: "Multi-tenant control plane for identity, licensing, and subscriptions with granular RBAC across 56+ modules.",
+      es: "Panel de control administrativo multi-tenant para el ecosistema SaaS CuadreEnv. Centraliza la gestión de empresas, usuarios, permisos granulares por módulo (RBAC), sesiones en tiempo real, auditoría y planes de suscripción.",
+      en: "Multi-tenant SaaS control plane built from scratch for the CuadreEnv ecosystem. Centralizes tenant provisioning, granular module-level RBAC, real-time session governance (JWT, 2FA/TOTP, kill-switch, impersonation), audit logging, and subscription/billing administration.",
     },
     role: { es: "Solution Architect & Full Stack Engineer", en: "Solution Architect & Full Stack Engineer" },
     overview: {
-      es: "Centraliza licencias, tenants, usuarios, roles y permisos para coordinar el acceso al ecosistema SaaS. Implementa una matriz RBAC por módulo y acción sobre siete dominios.",
-      en: "Centralizes licenses, tenants, users, roles, and permissions for secure access across the SaaS ecosystem. It implements a module-and-action RBAC matrix across seven domains.",
+      es: "Sistema administrativo interno (control plane) diseñado desde cero para gobernar todo el ecosistema SaaS de CuadreEnv, permitiendo administrar empresas (tenants), licenciamiento por módulos, seguridad de sesiones y facturación de planes desde una sola consola. Incluye analítica global y recaudación en tiempo real, geolocalización de clientes y terminales activas, matriz masiva RBAC con claims JWT, autenticación 2FA/TOTP (RFC 6238), kill switch de sesiones, impersonación segura para soporte técnico y gestión comercial de suscripciones y prospectos.",
+      en: "Internal administrative control plane engineered from scratch to govern the entire CuadreEnv SaaS ecosystem. Centralizes tenant provisioning, module-level licensing, real-time session security, and subscription billing from a unified console. Features live global analytics and revenue metrics, real-time terminal geolocation, a dynamic RBAC matrix with JWT claims inspection, 2FA/TOTP (RFC 6238), remote session kill-switch, safe support impersonation, and automated delinquency tracking.",
     },
     architectureHighlights: {
       es: [
-        "RBAC granular sobre Acceso, Ver, Crear, Editar, Eliminar y Exportar.",
-        "Cobertura sobre más de 56 módulos y siete dominios.",
-        "API Gateway Node.js/Express integrada con .NET y PostgreSQL.",
-        "Bloqueo automático por morosidad y bitácora forense.",
+        "Gestión Multi-Tenant y Membresías (UserCompanies) con aislamiento estricto de datos por organización.",
+        "RBAC y Permisos Granulares por Módulo: activación y desactivación dinámica de módulos, submódulos y acciones en tiempo real sin necesidad de redeploys.",
+        "Seguridad de Sesiones Avanzada: JWT, 2FA/TOTP (RFC 6238) con códigos de recuperación, revocación remota (kill switch), límite de terminales simultáneas por plan e impersonación segura.",
+        "Eventos en tiempo real (SSE), analítica global, geolocalización de terminales y despliegue containerizado con Docker.",
       ],
       en: [
-        "Granular RBAC for Access, View, Create, Edit, Delete, and Export.",
-        "Coverage across 56+ modules and seven business domains.",
-        "Node.js/Express API Gateway integrated with .NET and PostgreSQL.",
-        "Automatic delinquency lockout and forensic audit logging.",
+        "Multi-Tenant & Membership Governance (UserCompanies) with strict per-organization data isolation.",
+        "Dynamic Module-Level RBAC: real-time activation/deactivation of modules, submodules, and actions with zero redeploys.",
+        "Hardened Session Security: JWT, 2FA/TOTP (RFC 6238) with recovery codes, remote session kill-switch, per-plan terminal caps, and secure support impersonation.",
+        "Real-time Server-Sent Events (SSE), live global analytics, terminal geolocation, and Dockerized deployment.",
       ],
     },
     keyFeatures: {
       es: [
-        "Gestión centralizada de tenants y licencias.",
-        "Matriz RBAC dinámica por módulo y acción.",
-        "Bloqueo anti-morosidad configurable.",
-        "Auditoría forense de cambios y accesos.",
-        "Pruebas E2E con Playwright.",
+        "Gestión Multi-Tenant y Membresías: Administración centralizada de empresas, usuarios y cuentas (activos, desactivados y eliminados).",
+        "Matriz RBAC Dinámica: Control de permisos por rol y presets operativos con inspección de Claims JWT.",
+        "Seguridad y Control de Sesiones: 2FA/TOTP, revocación remota de sesiones y control de terminales simultáneas.",
+        "Auditoría y Trazabilidad: Registro detallado de cambios de permisos, accesos y gestión de organizaciones.",
+        "Gestión Comercial y Suscripciones: Control de planes, registro de pagos, verificación automática de morosidad y seguimiento de prospectos.",
       ],
       en: [
-        "Centralized tenant and license management.",
-        "Dynamic RBAC matrix by module and action.",
-        "Configurable delinquency lockout.",
-        "Forensic audit trail for changes and access.",
-        "Playwright end-to-end coverage.",
+        "Multi-Tenant & User Governance: Centralized administration of companies, accounts, and memberships.",
+        "Dynamic RBAC Matrix: Role presets and granular module/action toggles with JWT claims viewer.",
+        "Session Security: 2FA/TOTP (RFC 6238), remote session kill-switch, and concurrent terminal limits.",
+        "Audit & Traceability: Detailed event logs covering permission changes, account lifecycle, and logins.",
+        "Billing & Subscriptions: Plan management, payment tracking, automated delinquency checks, and lead pipeline.",
       ],
     },
     technicalSpecs: [
-      { label: { es: "Frontend", en: "Frontend" }, value: { es: "React 18 + TypeScript + Vite", en: "React 18 + TypeScript + Vite" } },
-      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js + Express + .NET", en: "Node.js + Express + .NET" } },
-      { label: { es: "Datos", en: "Data" }, value: { es: "PostgreSQL + Supabase", en: "PostgreSQL + Supabase" } },
-      { label: { es: "Calidad", en: "Quality" }, value: { es: "Docker + Playwright", en: "Docker + Playwright" } },
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "React + TypeScript + Vite", en: "React + TypeScript + Vite" } },
+      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js + Express + SSE", en: "Node.js + Express + SSE" } },
+      { label: { es: "Seguridad", en: "Security" }, value: { es: "JWT + 2FA/TOTP (RFC 6238) + RBAC", en: "JWT + 2FA/TOTP (RFC 6238) + RBAC" } },
+      { label: { es: "Datos & DevOps", en: "Data & DevOps" }, value: { es: "PostgreSQL + Docker", en: "PostgreSQL + Docker" } },
+    ],
+  },
+  {
+    id: "cuadreenv-landing",
+    projectType: "personal",
+    category: "frontend",
+    image: cuadreenvLandingImg,
+    liveUrl: "https://cuadreenv-landing.pages.dev/",
+    repoUrls: [
+      { label: "GitHub Repo", url: "https://github.com/Eliezeruni-env/CuadreEnv-Landing" },
+    ],
+    tags: ["Vite", "JavaScript", "HTML5", "CSS3", "REST API", "Supabase", "PostgreSQL", "Cloudflare Pages"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\cuadreenv-landing",
+    categoryLabel: { es: "Proyecto Personal • Landing Page & Embudo SaaS", en: "Personal Project • SaaS Marketing & Lead Funnel" },
+    title: {
+      es: "CuadreEnv Landing — Sitio Comercial y Embudo de Captación SaaS",
+      en: "CuadreEnv Landing — Commercial Site & SaaS Lead Funnel",
+    },
+    shortDesc: {
+      es: "Sitio web comercial y plataforma de captación de prospectos para el ecosistema SaaS CuadreEnv. Diseño moderno y 100% responsive, con modo claro/oscuro, vistas interactivas del producto y formulario multipaso conectado a API en producción.",
+      en: "Commercial marketing site and lead-capture funnel built from scratch for the CuadreEnv SaaS ecosystem. Features interactive product showcases (mini-POS & dashboard previews), light/dark theme switching, full mobile responsiveness, and a multi-step prospect form integrated with the production API and PostgreSQL/Supabase.",
+    },
+    role: { es: "Frontend Designer & Full Stack Developer", en: "Frontend Designer & Full Stack Developer" },
+    overview: {
+      es: "Landing page comercial diseñada y desarrollada desde cero para presentar la propuesta de valor de CuadreEnv, demostrar sus módulos de forma interactiva y convertir visitantes en prospectos calificados integrados directamente con el ecosistema backend. Incluye mockups visuales interactivos del punto de venta (mini-POS) y dashboard, comparativas antes/después, modo claro/oscuro y un formulario multipaso conectado a la API en producción y PostgreSQL/Supabase, desplegado en Cloudflare Pages.",
+      en: "Commercial landing page engineered from scratch to showcase CuadreEnv's value proposition, demonstrate product modules interactively, and convert visitors into qualified leads directly inside the production backend. Features interactive mini-POS and dashboard previews, before/after workflow comparisons, light/dark themes, and a multi-step prospect form synced with PostgreSQL/Supabase, deployed on Cloudflare Pages.",
+    },
+    architectureHighlights: {
+      es: [
+        "Compilación ultrarrápida con Vite y publicación estática de alto rendimiento en Cloudflare Pages.",
+        "Integración directa del formulario multipaso con la API REST en producción y PostgreSQL/Supabase.",
+        "Soporte completo para tema dual (modo claro y modo oscuro) con contraste consistente y diseño 100% responsive.",
+        "Mockups interactivos construidos en frontend sin dependencias pesadas.",
+      ],
+      en: [
+        "Fast Vite bundling with high-performance edge deployment on Cloudflare Pages.",
+        "Direct multi-step lead form integration with the production REST API and PostgreSQL/Supabase.",
+        "Full dual-theme support (light & dark mode) with consistent contrast across desktop, tablet, and mobile.",
+        "Interactive frontend product previews built with clean, lightweight code.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Presentación Interactiva del Producto: Mockups visuales del mini-POS y dashboard, pestañas por funcionalidad y comparativas antes/después.",
+        "Formulario Multipaso de Captación de Leads: Flujo guiado por pasos con validación en cliente y registro en tiempo real.",
+        "Experiencia Visual y Tema Dual: Modo claro y oscuro con micro-animaciones y adaptabilidad móvil completa.",
+        "Despliegue en Producción: Disponible en vivo en https://cuadreenv-landing.pages.dev/.",
+      ],
+      en: [
+        "Interactive Product Showcase: Visual mini-POS and dashboard mockups, feature tabs, and before/after comparisons.",
+        "Multi-Step Lead Capture Funnel: Guided flow with client-side validation and real-time backend persistence.",
+        "Dual Theme & Micro-Animations: Polished light/dark switching and responsive layout across devices.",
+        "Live Production Deployment: Hosted on Cloudflare Pages at https://cuadreenv-landing.pages.dev/.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "Vite + JavaScript + HTML5 + CSS3", en: "Vite + JavaScript + HTML5 + CSS3" } },
+      { label: { es: "Integración", en: "Integration" }, value: { es: "REST API + Supabase / PostgreSQL", en: "REST API + Supabase / PostgreSQL" } },
+      { label: { es: "Despliegue", en: "Deployment" }, value: { es: "Cloudflare Pages", en: "Cloudflare Pages" } },
+      { label: { es: "UX / UI", en: "UX / UI" }, value: { es: "Modo Claro/Oscuro + Formulario Multipaso", en: "Light/Dark Theme + Multi-Step Form" } },
     ],
   },
   {
@@ -1014,6 +1089,9 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     image: projectApiReadyImg,
     tags: [".NET 10", "ASP.NET Core Web API", "C#", "Swagger/OpenAPI", "Arquitectura por Capas", "Git"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\CreditFlow",
+    repoUrls: [
+      { label: "API (.NET 10)", url: "https://github.com/mrZabala/CreditFlow" },
+    ],
     categoryLabel: { es: "Proyecto Personal • API REST (.NET 10)", en: "Personal Project • REST API (.NET 10)" },
     title: {
       es: "CreditFlow — API REST de Gestión de Créditos (.NET 10)",
@@ -1067,56 +1145,70 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     id: "ecoruta-rd",
     projectType: "personal",
     category: "fullstack",
-    image: projectPersonalImg,
-    tags: ["JavaScript ES6+", "HTML5", "CSS3", "Node.js", "LocalStorage", "Haversine"],
+    image: ecoruta1Img,
+    gallery: [
+      ecoruta1Img,
+      ecoruta2Img,
+      ecoruta3Img,
+      ecoruta4Img,
+      ecoruta5Img,
+      ecoruta6Img,
+      ecoruta7Img,
+      ecoruta8Img,
+    ],
+    liveUrl: "https://ecoruta-rd.pages.dev/",
+    repoUrls: [
+      { label: "GitHub Repo", url: "https://github.com/Eliezeruni-env/EcoRuta-RD" },
+    ],
+    tags: ["HTML5", "CSS3", "JavaScript ES Modules", "LocalStorage", "IoT Simulator", "Haversine", "CSV Export"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\EcoRutaRD",
     categoryLabel: { es: "Proyecto Personal • Gestión Inteligente de Residuos", en: "Personal Project • Smart Waste Management" },
     title: {
-      es: "EcoRuta RD — Residuos sólidos e IoT",
-      en: "EcoRuta RD — Smart Waste and IoT",
+      es: "EcoRuta RD — Plataforma interactiva para la gestión inteligente de residuos",
+      en: "EcoRuta RD — Interactive Smart Waste Management Platform",
     },
     shortDesc: {
-      es: "Prototipo para telemetría de contenedores, clasificación de materiales, optimización de rutas y exportación CSV.",
-      en: "Prototype for smart-container telemetry, material classification, route optimization, and CSV exports.",
+      es: "Plataforma web interactiva orientada a la gestión inteligente de residuos plásticos en República Dominicana. Simula contenedores inteligentes, monitoreo IoT, clasificación de materiales, mapa interactivo y optimización de rutas sin dependencias externas.",
+      en: "Interactive web platform for smart plastic waste management in the Dominican Republic. Simulates smart containers, IoT monitoring, material classification, interactive territorial map, and route optimization with zero external dependencies.",
     },
-    role: { es: "Full Stack Developer", en: "Full Stack Developer" },
+    role: { es: "Frontend Designer & Simulator Architect", en: "Frontend Designer & Simulator Architect" },
     overview: {
-      es: "Prototipo web para la gestión inteligente de residuos sólidos en República Dominicana. Simula contenedores con sensores de llenado, peso, batería y conectividad.",
-      en: "Web prototype for intelligent solid-waste management in the Dominican Republic. It simulates containers with fill, weight, battery, and connectivity sensors.",
+      es: "Desarrollé EcoRuta RD, una plataforma web interactiva orientada a la gestión inteligente de residuos plásticos en República Dominicana. El proyecto simula un ecosistema de contenedores inteligentes, monitoreo IoT, clasificación de materiales y optimización de rutas de recolección. Utilicé HTML, CSS y JavaScript ES Modules para crear una interfaz responsive sin dependencias externas, implementando persistencia con LocalStorage, cálculo de rutas, gestión de contenedores, alertas, indicadores ambientales y exportación de reportes en CSV. Aunque los sensores, el reconocimiento de materiales y las rutas son simulados, la aplicación reproduce fielmente el flujo operativo real: detectar, analizar, optimizar, recolectar y clasificar. Mi aporte principal: diseño de la interfaz, programación de la lógica del simulador, arquitectura modular y desarrollo de una experiencia completa y demostrable desde el navegador.",
+      en: "Built EcoRuta RD, an interactive web platform for smart plastic waste management in the Dominican Republic. It simulates an ecosystem of smart containers, IoT monitoring, material classification, and collection route optimization. Engineered using pure HTML, CSS, and JavaScript ES Modules with zero external dependencies, featuring LocalStorage persistence, route calculation, container management, alerts, environmental KPIs, and CSV report exports. While sensors, material recognition, and routes are simulated, it faithfully reproduces the real operational lifecycle: detect, analyze, optimize, collect, and classify.",
     },
     architectureHighlights: {
       es: [
-        "Simulación de telemetría para contenedores IoT.",
-        "Optimización por el algoritmo del vecino más cercano.",
-        "Cálculo geográfico con la fórmula de Haversine.",
-        "Persistencia local con LocalStorage y exportación CSV.",
+        "Interfaz responsive construida con HTML5, CSS3 y JavaScript ES Modules sin dependencias externas.",
+        "Arquitectura modular de lógica de simulación y estado persistente en LocalStorage.",
+        "Optimización de rutas mediante algoritmo del vecino más cercano y cálculo geográfico con la fórmula de Haversine.",
+        "Experiencia interactiva 100% demostrable desde el navegador, desplegada en Cloudflare Pages (ecoruta-rd.pages.dev).",
       ],
       en: [
-        "IoT container telemetry simulation.",
-        "Nearest-neighbor route optimization.",
-        "Geographic distance calculation using Haversine.",
-        "LocalStorage persistence and CSV export.",
+        "Responsive UI built with pure HTML5, CSS3, and JavaScript ES Modules with zero external dependencies.",
+        "Modular simulator logic architecture with browser LocalStorage state persistence.",
+        "Route optimization powered by nearest-neighbor heuristics and Haversine geographic distance calculation.",
+        "Fully demonstrable in-browser experience deployed live on Cloudflare Pages (ecoruta-rd.pages.dev).",
       ],
     },
     keyFeatures: {
       es: [
-        "Panel de sensores y estado de contenedores.",
-        "Optimización de rutas de recolección.",
-        "Clasificación de materiales reciclables.",
-        "Exportación de operaciones a CSV.",
+        "Dashboard Territorial & Mapa Interactivo: Visualización de niveles de llenado, contenedores prioritarios y demostraciones guiadas.",
+        "Monitoreo IoT & Contenedores Inteligentes: Gestión de contenedores, lectura simulada de sensores ultrasónicos y celdas de carga.",
+        "Rutas Inteligentes & Alertas: Comparación entre ruta tradicional vs. optimizada, tiempos estimados y control de recolecciones.",
+        "Indicadores Ambientales & Reportes CSV: Clasificación de residuos plásticos y exportación directa de reportes operativos.",
       ],
       en: [
-        "Sensor dashboard and container status.",
-        "Collection route optimization.",
-        "Recyclable material classification.",
-        "CSV operation exports.",
+        "Territorial Dashboard & Interactive Map: Fill-level visualization, priority bins, and guided interactive demos.",
+        "IoT Monitoring & Smart Bins: Container management with simulated ultrasonic fill sensors and load cells.",
+        "Smart Routes & Alerts: Traditional vs. optimized route comparison, ETA estimation, and collection completion controls.",
+        "Environmental KPIs & CSV Exports: Plastic material classification and direct operational CSV report downloads.",
       ],
     },
     technicalSpecs: [
-      { label: { es: "Frontend", en: "Frontend" }, value: { es: "JavaScript ES6+ + HTML5 + CSS3", en: "JavaScript ES6+ + HTML5 + CSS3" } },
-      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js", en: "Node.js" } },
-      { label: { es: "Persistencia", en: "Persistence" }, value: { es: "LocalStorage", en: "LocalStorage" } },
-      { label: { es: "Algoritmos", en: "Algorithms" }, value: { es: "Vecino más cercano + Haversine", en: "Nearest Neighbor + Haversine" } },
+      { label: { es: "Frontend", en: "Frontend" }, value: { es: "HTML5 + CSS3 + JavaScript ES Modules (Zero Dependencies)", en: "HTML5 + CSS3 + JavaScript ES Modules (Zero Dependencies)" } },
+      { label: { es: "Persistencia", en: "Persistence" }, value: { es: "Browser LocalStorage + Exportación CSV", en: "Browser LocalStorage + CSV Export" } },
+      { label: { es: "Algoritmos", en: "Algorithms" }, value: { es: "Vecino más cercano + Fórmula de Haversine", en: "Nearest Neighbor + Haversine Formula" } },
+      { label: { es: "Aporte Principal", en: "Core Contribution" }, value: { es: "Diseño UI, lógica del simulador y arquitectura modular", en: "UI design, simulator logic & modular architecture" } },
     ],
   },
   {
@@ -1125,6 +1217,10 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     category: "architecture",
     image: cuadreenvEcoImg,
     liveUrl: "https://cuadreenv.epena.dev",
+    repoUrls: [
+      { label: "API (Backend)", url: "https://github.com/Eliezeruni-env/CuadreEnv-Api" },
+      { label: "Web App (Frontend)", url: "https://github.com/Eliezeruni-env/CuadreEnv-Web" },
+    ],
     tags: ["Enterprise Architecture", "Angular 21", ".NET 10 Onion", "React 18 USM", "PostgreSQL", "PWA", "POS"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\cuadreEnv",
     categoryLabel: { es: "Proyecto Personal Destacado • Ecosistema CuadreEnv", en: "Flagship Personal Project • CuadreEnv Ecosystem" },
@@ -1172,6 +1268,60 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     ],
   },
   {
+    id: "personal-micualtoenv",
+    projectType: "personal",
+    category: "fullstack",
+    image: projectPersonalImg,
+    tags: ["Full Stack", "REST API", "Web App", "Finanzas Personales", "Clean Architecture"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\MiCualtoEnv",
+    repoUrls: [
+      { label: "API (Backend)", url: "https://github.com/Eliezeruni-env/MiCualtoEnv-Api" },
+      { label: "Web App (Frontend)", url: "https://github.com/Eliezeruni-env/MiCualtoEnv-Web" },
+    ],
+    categoryLabel: { es: "Proyecto Personal • Finanzas & Control Financiero", en: "Personal Project • Personal Finance & Budgeting" },
+    title: {
+      es: "MiCualtoEnv — Plataforma de Control Financiero Personal",
+      en: "MiCualtoEnv — Personal Finance & Expense Control Platform",
+    },
+    shortDesc: {
+      es: "Aplicación Full Stack desacoplada (API + Web App) diseñada para el control financiero personal, registro de ingresos/gastos y seguimiento de presupuestos.",
+      en: "Decoupled Full Stack application (API + Web App) engineered for personal finance management, income/expense tracking, and budgeting.",
+    },
+    role: { es: "Full Stack Creator", en: "Full Stack Creator" },
+    overview: {
+      es: "MiCualtoEnv es un proyecto personal dividido en dos repositorios desacoplados (MiCualtoEnv-Api y MiCualtoEnv-Web) orientado a la gestión financiera personal, permitiendo organizar ingresos, gastos, categorías y balances desde una interfaz web moderna conectada a su propia API REST.",
+      en: "MiCualtoEnv is a personal Full Stack platform split into two decoupled repositories (MiCualtoEnv-Api and MiCualtoEnv-Web) focused on personal finance management—tracking income, expenses, categories, and balances via a dedicated REST API.",
+    },
+    architectureHighlights: {
+      es: [
+        "Arquitectura Full Stack desacoplada en dos repositorios independientes (API + Web).",
+        "Separación limpia entre presentación web y lógica de negocio / persistencia.",
+        "Control de versiones estructurado y código público disponible en GitHub.",
+      ],
+      en: [
+        "Decoupled Full Stack architecture split across two repositories (API + Web).",
+        "Clean separation between web UI presentation and backend business logic/persistence.",
+        "Structured version control with public source code available on GitHub.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Gestión de Ingresos y Gastos: Registro estructurado de movimientos financieros personales.",
+        "Arquitectura API + Web: Comunicación vía endpoints REST desacoplados.",
+        "Repositorios Públicos: Código fuente disponible para Backend y Frontend en GitHub.",
+      ],
+      en: [
+        "Income & Expense Tracking: Structured logging of personal financial movements.",
+        "API + Web Architecture: Communication via decoupled REST endpoints.",
+        "Public Repositories: Source code available for both Backend and Frontend on GitHub.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Full Stack Desacoplado (API + Web)", en: "Decoupled Full Stack (API + Web)" } },
+      { label: { es: "Repositorios", en: "Repositories" }, value: { es: "MiCualtoEnv-Api + MiCualtoEnv-Web", en: "MiCualtoEnv-Api + MiCualtoEnv-Web" } },
+    ],
+  },
+  {
     id: "personal-franchelyzcm",
     projectType: "personal",
     category: "fullstack",
@@ -1179,6 +1329,9 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     tags: ["Landing Page", "JavaScript", "HTML5", "SCSS / CSS3", "i18n Multi-Idioma", "WhatsApp API", "Responsive Web"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\franchelyzcm",
     liveUrl: "https://franchelyzcm.epena.dev/#portafolio",
+    repoUrls: [
+      { label: "GitHub Repo", url: "https://github.com/Eliezeruni-env/franchelyZcm" },
+    ],
     categoryLabel: { es: "Proyecto Personal • Landing Page & Portafolio Web", en: "Personal Project • Landing Page & Web Portfolio" },
     title: {
       es: "Franchely Zabala — Portafolio Profesional & Sitio Web",
@@ -1472,6 +1625,8 @@ export const certificatesTranslations = {
     bannerDesc: "Revisa mi expediente profesional completo con detalles de formación académica, experiencia laboral y proyectos.",
     bannerBtn: "Visualizar & Descargar CV",
     modalVerified: "Credencial Verificada",
+    modalInProgress: "En Curso · Cursando Actualmente",
+    inProgressBadge: "En Curso",
     modalIssuer: "Institución Emisora",
     modalDate: "Fecha de Emisión",
     modalCode: "Código de Identificación",
@@ -1492,6 +1647,8 @@ export const certificatesTranslations = {
     bannerDesc: "Review my full professional profile with detailed educational background, work experience, and production systems.",
     bannerBtn: "View & Download CV",
     modalVerified: "Verified Credential",
+    modalInProgress: "In Progress · Currently Studying",
+    inProgressBadge: "In Progress",
     modalIssuer: "Issuing Organization",
     modalDate: "Issue Date",
     modalCode: "Credential ID",
@@ -1506,6 +1663,35 @@ export const certificatesTranslations = {
 };
 
 export const certificatesDataI18n: CertificateItemI18n[] = [
+  {
+    id: "cert-talento-digital-nube-avanzado",
+    title: {
+      es: "Computación en la Nube — Nivel Avanzado",
+      en: "Cloud Computing — Advanced Level",
+    },
+    issuer: {
+      es: "Talento Digital",
+      en: "Talento Digital",
+    },
+    date: "En curso · 2026",
+    credentialId: "Talento Digital • En Curso (10 módulos / 38 lecciones)",
+    inProgress: true,
+    category: { es: "Formación en Curso • Cloud Computing", en: "In Progress • Cloud Computing" },
+    description: {
+      es: "Actualmente cursando la especialización avanzada en Computación en la Nube de Talento Digital (10 módulos, 38 lecciones). Incluye fundamentos de arquitectura cloud, redes avanzadas y conectividad a escala, patrones de diseño para microservicios, arquitectura de datos Big Data en tiempo real, orquestación de contenedores en producción, flujos Serverless y coreografía de eventos (AWS), y DevSecOps.",
+      en: "Currently enrolled in the Advanced Cloud Computing specialization by Talento Digital (10 modules, 38 lessons). Covers cloud architecture fundamentals, advanced networking at scale, microservices design patterns, real-time Big Data architecture, production container orchestration, Serverless & event choreography (AWS), and DevSecOps.",
+    },
+    skills: [
+      "Cloud Architecture",
+      "AWS",
+      "Microservicios",
+      "Serverless",
+      "Contenedores",
+      "Big Data en Tiempo Real",
+      "DevSecOps",
+      "Redes a Escala",
+    ],
+  },
   {
     id: "certiplus-full-stack-associate",
     title: {

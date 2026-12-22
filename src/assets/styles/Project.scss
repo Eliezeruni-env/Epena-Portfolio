@@ -420,6 +420,32 @@
             }
           }
 
+          .project-repo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+
+            svg {
+              font-size: 1rem;
+            }
+
+            &:hover {
+              background: rgba(123, 44, 191, 0.3);
+              border-color: #9d4edd;
+              color: #ffffff;
+              transform: translateY(-2px);
+            }
+          }
+
           .role-tag {
             font-size: 0.82rem;
             color: #64748b;

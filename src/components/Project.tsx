@@ -306,6 +306,23 @@ function Project() {
                       <span>{t.visitSite}</span>
                     </a>
                   )}
+                  {project.repoUrls && project.repoUrls.length > 0 && (
+                    <a
+                      href={project.repoUrls[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-repo-btn"
+                      title={project.repoUrls.map((r) => r.label).join(" · ")}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <GitHubIcon fontSize="small" />
+                      <span>
+                        {project.repoUrls.length > 1
+                          ? `GitHub (${project.repoUrls.length})`
+                          : "GitHub"}
+                      </span>
+                    </a>
+                  )}
                 </div>
                 <span className="role-tag">{project.role[lang]}</span>
               </div>

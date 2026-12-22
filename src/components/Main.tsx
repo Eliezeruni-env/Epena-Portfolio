@@ -5,7 +5,6 @@ import EmailIcon from "@mui/icons-material/Email";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import DescriptionIcon from "@mui/icons-material/Description";
 import portfolioImg from "../assets/images/portfolioImg.jpg";
-import heroBannerImg from "../assets/images/hero_banner.jpg";
 import CvModal from "./CvModal";
 import { useLanguage } from "../context/LanguageContext";
 import { heroTranslations } from "../translations/content";
@@ -33,18 +32,10 @@ function Main() {
   return (
     <div className="container" id="main">
       <div className="about-section">
-        <div className="hero-banner-wrapper">
-          <img
-            src={heroBannerImg}
-            alt="Eliezer Peña — Fullstack Developer"
-            className="hero-banner-img"
-          />
+        <div className="image-wrapper">
+          <img src={portfolioImg} alt="Eliezer Peña" />
         </div>
-        <div className="hero-main-row">
-          <div className="image-wrapper">
-            <img src={portfolioImg} alt="Eliezer Peña" />
-          </div>
-          <div className="content">
+        <div className="content">
           <div className="social_icons">
             <a
               href="https://github.com/mrZabala"
@@ -108,7 +99,6 @@ function Main() {
               <LinkedInIcon />
             </a>
           </div>
-        </div>
         </div>
       </div>
 

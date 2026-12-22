@@ -4,6 +4,7 @@ import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import LaunchIcon from "@mui/icons-material/Launch";
 import DownloadIcon from "@mui/icons-material/Download";
 import DescriptionIcon from "@mui/icons-material/Description";
+import AutoStoriesIcon from "@mui/icons-material/AutoStories";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -38,10 +39,17 @@ export default function Certificates() {
 
       <div className="certificates-grid">
         {certificatesDataI18n.map((cert) => (
-          <div className="certificate-card" key={cert.id}>
+          <div className={`certificate-card ${cert.inProgress ? "in-progress-card" : ""}`} key={cert.id}>
             <div className="cert-top-bar">
               <span className="cert-category">{cert.category[lang]}</span>
-              <span className="cert-date">{cert.date}</span>
+              {cert.inProgress ? (
+                <span className="cert-in-progress-badge">
+                  <span className="pulse-dot" />
+                  {t.inProgressBadge}
+                </span>
+              ) : (
+                <span className="cert-date">{cert.date}</span>
+              )}
             </div>
 
             <div className="cert-main">
@@ -52,6 +60,8 @@ export default function Certificates() {
                 >
                   <img src={cert.image} alt={cert.title[lang]} />
                 </div>
+              ) : cert.inProgress ? (
+                <AutoStoriesIcon className="cert-medal-icon in-progress-icon" />
               ) : (
                 <WorkspacePremiumIcon className="cert-medal-icon" />
               )}
@@ -129,9 +139,15 @@ export default function Certificates() {
                 </div>
               )}
 
-              <div className="cert-modal-seal">
-                <WorkspacePremiumIcon className="seal-icon" />
-                <span className="cert-verified">{t.modalVerified}</span>
+              <div className={`cert-modal-seal ${selectedCert.inProgress ? "in-progress-seal" : ""}`}>
+                {selectedCert.inProgress ? (
+                  <AutoStoriesIcon className="seal-icon" />
+                ) : (
+                  <WorkspacePremiumIcon className="seal-icon" />
+                )}
+                <span className="cert-verified">
+                  {selectedCert.inProgress ? t.modalInProgress : t.modalVerified}
+                </span>
               </div>
 
               <div className="cert-detail-field">
