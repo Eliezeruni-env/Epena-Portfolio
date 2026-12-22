@@ -15,6 +15,8 @@ import StorageIcon from "@mui/icons-material/Storage";
 import HubIcon from "@mui/icons-material/Hub";
 import LaunchIcon from "@mui/icons-material/Launch";
 import ScheduleIcon from "@mui/icons-material/Schedule";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
 
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -28,7 +30,7 @@ function Project() {
   const { lang } = useLanguage();
   const t = projectTranslations[lang];
 
-  const [projectType, setProjectType] = useState<"work" | "personal">("work");
+  const [projectType, setProjectType] = useState<"work" | "personal" | "upcoming">("work");
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [selectedProject, setSelectedProject] = useState<ProjectItemI18n | null>(null);
 
@@ -94,7 +96,28 @@ function Project() {
               <span className="btn-subtitle">{t.personalTabSub}</span>
             </div>
           </button>
+
+          <button
+            className={`type-btn type-btn-upcoming ${projectType === "upcoming" ? "active" : ""}`}
+            onClick={() => {
+              setProjectType("upcoming");
+              setActiveFilter("all");
+            }}
+          >
+            <RocketLaunchIcon />
+            <div>
+              <span className="btn-main-title">{t.upcomingTabMain}</span>
+              <span className="btn-subtitle">{t.upcomingTabSub}</span>
+            </div>
+          </button>
         </div>
+
+        {projectType === "upcoming" && (
+          <div className="upcoming-roadmap-banner">
+            <ScheduleIcon className="roadmap-icon" />
+            <p>{t.upcomingSectionBanner}</p>
+          </div>
+        )}
 
         {/* Category Filter Tabs */}
         <div className="project-filter-tabs">
@@ -102,7 +125,13 @@ function Project() {
             className={`filter-tab ${activeFilter === "all" ? "active" : ""}`}
             onClick={() => setActiveFilter("all")}
           >
-            <HubIcon fontSize="small" /> {t.filterAll} ({projectType === "work" ? t.workTabMain : t.personalTabMain})
+            <HubIcon fontSize="small" /> {t.filterAll} (
+            {projectType === "work"
+              ? t.workTabMain
+              : projectType === "personal"
+              ? t.personalTabMain
+              : t.upcomingTabMain}
+            )
           </button>
           {projectType === "work" ? (
             <>
@@ -125,7 +154,7 @@ function Project() {
                 <CodeIcon fontSize="small" /> {t.filterDetp}
               </button>
             </>
-          ) : (
+          ) : projectType === "personal" ? (
             <>
               <button
                 className={`filter-tab ${activeFilter === "cuadreenv" ? "active" : ""}`}
@@ -152,10 +181,19 @@ function Project() {
                 <CodeIcon fontSize="small" /> {t.filterFranchelyZcm}
               </button>
               <button
-                className={`filter-tab ${activeFilter === "filmradar" ? "active" : ""}`}
-                onClick={() => setActiveFilter("filmradar")}
+                className={`filter-tab ${activeFilter === "mlb-stats" ? "active" : ""}`}
+                onClick={() => setActiveFilter("mlb-stats")}
               >
-                <CodeIcon fontSize="small" /> {t.filterFilmRadar}
+                <CodeIcon fontSize="small" /> {t.filterMlbStats}
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                className={`filter-tab ${activeFilter === "tenantflow" ? "active" : ""}`}
+                onClick={() => setActiveFilter("tenantflow")}
+              >
+                <BusinessCenterIcon fontSize="small" /> {t.filterTenantFlow}
               </button>
               <button
                 className={`filter-tab ${activeFilter === "games-world" ? "active" : ""}`}
@@ -164,16 +202,10 @@ function Project() {
                 <HubIcon fontSize="small" /> {t.filterGamesWorld}
               </button>
               <button
-                className={`filter-tab ${activeFilter === "mlb-stats" ? "active" : ""}`}
-                onClick={() => setActiveFilter("mlb-stats")}
+                className={`filter-tab ${activeFilter === "filmradar" ? "active" : ""}`}
+                onClick={() => setActiveFilter("filmradar")}
               >
-                <CodeIcon fontSize="small" /> {t.filterMlbStats}
-              </button>
-              <button
-                className={`filter-tab ${activeFilter === "tenantflow" ? "active" : ""}`}
-                onClick={() => setActiveFilter("tenantflow")}
-              >
-                <BusinessCenterIcon fontSize="small" /> {t.filterTenantFlow}
+                <CodeIcon fontSize="small" /> {t.filterFilmRadar}
               </button>
             </>
           )}
@@ -201,6 +233,12 @@ function Project() {
                 <div className="badge-queued">
                   <ScheduleIcon fontSize="inherit" />
                   <span>{t.queuedBadge}</span>
+                </div>
+              )}
+              {project.status === "confidential" && (
+                <div className="badge-confidential">
+                  <LockOutlinedIcon fontSize="inherit" />
+                  <span>{t.confidentialBadge}</span>
                 </div>
               )}
             </div>
@@ -300,6 +338,16 @@ function Project() {
                   <div>
                     <strong>{t.queuedNoticeTitle}</strong>
                     <p>{t.queuedNoticeDesc}</p>
+                  </div>
+                </div>
+              )}
+
+              {selectedProject.status === "confidential" && (
+                <div className="dialog-confidential-notice">
+                  <LockOutlinedIcon className="confidential-notice-icon" />
+                  <div>
+                    <strong>{t.confidentialNoticeTitle}</strong>
+                    <p>{t.confidentialNoticeDesc}</p>
                   </div>
                 </div>
               )}

@@ -37,7 +37,7 @@
 
     .project-type-selector {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       margin-bottom: 24px;
 
@@ -102,6 +102,30 @@
             color: #d8b4fe;
           }
         }
+      }
+    }
+
+    .upcoming-roadmap-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+
+      .roadmap-icon {
+        color: #f59e0b;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
       }
     }
 
@@ -242,6 +266,24 @@
           backdrop-filter: blur(8px);
           border: 1px solid rgba(245, 158, 11, 0.55);
           color: #fcd34d;
+          font-size: 0.78rem;
+          font-weight: 700;
+          padding: 4px 12px;
+          border-radius: 20px;
+          letter-spacing: 0.4px;
+        }
+
+        .badge-confidential {
+          position: absolute;
+          bottom: 14px;
+          right: 14px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(2, 132, 199, 0.22);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(56, 189, 248, 0.55);
+          color: #bae6fd;
           font-size: 0.78rem;
           font-weight: 700;
           padding: 4px 12px;
@@ -496,6 +538,38 @@
       }
     }
 
+    .dialog-confidential-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+
+      .confidential-notice-icon {
+        color: #38bdf8;
+        font-size: 1.5rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      strong {
+        display: block;
+        color: #bae6fd;
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+      }
+
+      p {
+        margin: 0;
+        color: #e2e8f0;
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+    }
+
     .dialog-section {
       margin-bottom: 24px;
 
@@ -666,7 +740,31 @@
         color: #64748b;
       }
 
-      .project-filter-tabs {
+      .upcoming-roadmap-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+
+      .roadmap-icon {
+        color: #f59e0b;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+    }
+
+    .project-filter-tabs {
         .filter-tab {
           border-color: rgba(0, 0, 0, 0.12);
           background: rgba(0, 0, 0, 0.04);
@@ -873,6 +971,10 @@
     }
 
     .projects-header-wrapper {
+      .project-type-selector {
+        grid-template-columns: 1fr;
+      }
+
       h1 {
         font-size: 2.2rem;
       }

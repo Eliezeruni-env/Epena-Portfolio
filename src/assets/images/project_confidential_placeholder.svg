@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Proyecto Confidencial - Sin capturas públicas">
+  <defs>
+    <linearGradient id="confBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="55%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#172033" />
+    </linearGradient>
+    <linearGradient id="confAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <radialGradient id="confGlow" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="confGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56, 189, 248, 0.07)" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#confBg)" />
+  <rect width="800" height="450" fill="url(#confGrid)" />
+  <rect width="800" height="450" fill="url(#confGlow)" />
+
+  <!-- Corner brackets -->
+  <path d="M 28 60 L 28 28 L 60 28" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+  <path d="M 740 28 L 772 28 L 772 60" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+  <path d="M 28 390 L 28 422 L 60 422" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+  <path d="M 740 422 L 772 422 L 772 390" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round" />
+
+  <!-- Shield / Lock Icon -->
+  <g transform="translate(400, 146)">
+    <circle r="46" fill="rgba(56, 189, 248, 0.1)" stroke="rgba(56, 189, 248, 0.42)" stroke-width="1.5" />
+    <circle r="36" fill="none" stroke="rgba(129, 140, 248, 0.25)" stroke-width="1" stroke-dasharray="4 4" />
+    <!-- Padlock -->
+    <rect x="-13" y="-2" width="26" height="20" rx="4" fill="none" stroke="#38bdf8" stroke-width="2.4" />
+    <path d="M -8 -2 L -8 -10 A 8 8 0 0 1 8 -10 L 8 -2" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="0" cy="7" r="2.5" fill="#38bdf8" />
+    <line x1="0" y1="9.5" x2="0" y2="13" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Pill badge -->
+  <g transform="translate(400, 232)">
+    <rect x="-134" y="-15" width="268" height="30" rx="15" fill="rgba(2, 132, 199, 0.22)" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1" />
+    <circle cx="-110" cy="0" r="4" fill="#38bdf8" />
+    <text x="6" y="5" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">
+      CONFIDENCIAL · USO INTERNO
+    </text>
+  </g>
+
+  <!-- Main message -->
+  <text x="400" y="290" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="700">
+    Capturas protegidas por confidencialidad
+  </text>
+
+  <!-- Subtitle -->
+  <text x="400" y="322" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15">
+    No se muestran imágenes públicas por políticas de privacidad empresarial
+  </text>
+
+  <!-- English secondary caption -->
+  <text x="400" y="348" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" letter-spacing="0.4">
+    Screenshots omitted due to corporate confidentiality &amp; NDA
+  </text>
+
+  <!-- Accent line -->
+  <rect x="300" y="376" width="200" height="3" rx="1.5" fill="url(#confAccent)" opacity="0.85" />
+</svg>

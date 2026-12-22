@@ -1,9 +1,10 @@
 import cuadreenvApiImg from "../assets/images/cuadreenv_api.jpg";
 import cuadreenvEcoImg from "../assets/images/cuadreenv_ecosystem.jpg";
 import projectQueuedImg from "../assets/images/project_queued_placeholder.svg";
+import projectConfidentialImg from "../assets/images/project_confidential_placeholder.svg";
 import mlbStatsImg from "../assets/images/mlb_stats_app.jpg";
 import collectaWebImg from "../assets/images/collecta_web_app.jpg";
-import portalGerencialImg from "../assets/images/portal_gerencial_app.jpg";
+import aprobadoRdImg from "../assets/images/aprobado_rd_app.jpg";
 import hrisSystemImg from "../assets/images/hris_system_app.jpg";
 import detpPlatformImg from "../assets/images/detp_platform_app.jpg";
 import franchelyzcmImg from "../assets/images/franchelyzcm_app.jpg";
@@ -18,8 +19,8 @@ import {
 
 export interface ProjectItemI18n {
   id: string;
-  projectType: "work" | "personal";
-  status?: "active" | "queued";
+  projectType: "work" | "personal" | "upcoming";
+  status?: "active" | "queued" | "confidential";
   category: "all" | "frontend" | "backend" | "security" | "architecture" | "fullstack";
   image: string;
   tags: string[];
@@ -244,7 +245,10 @@ export const projectTranslations = {
     workTabMain: "Proyectos de Trabajo Real",
     workTabSub: "Sistemas empresariales en producción (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Proyectos Personales",
-    personalTabSub: "Ecosistema CuadreEnv, Franchely Zabala Web, FilmRadar, Games World, MLB Stats & TenantFlow",
+    personalTabSub: "Ecosistema CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    upcomingTabMain: "Próximos Proyectos",
+    upcomingTabSub: "Proyectos personales en cola para crear pronto (TenantFlow, Games World, FilmRadar)",
+    upcomingSectionBanner: "Apartado de Próximos Proyectos Personales: ideas y plataformas que aún no hemos iniciado y que están en nuestra cola de desarrollo para crear próximamente.",
     filterAll: "Todos",
     filterPrecisa: "Precisa Group",
     filterNurbansoft: "Nurbansoft (ERP / POS)",
@@ -271,6 +275,9 @@ export const projectTranslations = {
     queuedBadge: "En Cola · Aún no iniciado",
     queuedNoticeTitle: "Proyecto en cola de trabajos personales",
     queuedNoticeDesc: "Este proyecto aún no lo hemos empezado. Forma parte de nuestra cola de trabajos personales planificados para desarrollar próximamente.",
+    confidentialBadge: "Confidencial · Sin capturas",
+    confidentialNoticeTitle: "Proyecto confidencial — Capturas omitidas",
+    confidentialNoticeDesc: "Por motivos de confidencialidad y políticas de privacidad empresarial, no publicamos capturas de pantalla de esta plataforma.",
   },
   en: {
     subtitle: "Engineering Portfolio",
@@ -279,7 +286,10 @@ export const projectTranslations = {
     workTabMain: "Real-World Projects",
     workTabSub: "Enterprise production platforms (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Personal Projects",
-    personalTabSub: "CuadreEnv Ecosystem, Franchely Zabala Web, FilmRadar, Games World, MLB Stats & TenantFlow",
+    personalTabSub: "CuadreEnv Ecosystem, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    upcomingTabMain: "Upcoming Projects",
+    upcomingTabSub: "Personal projects queued to be built soon (TenantFlow, Games World, FilmRadar)",
+    upcomingSectionBanner: "Upcoming Personal Projects Roadmap: personal project ideas that haven't been started yet and are queued to be built soon.",
     filterAll: "All",
     filterPrecisa: "Precisa Group",
     filterNurbansoft: "Nurbansoft (ERP / POS)",
@@ -306,6 +316,9 @@ export const projectTranslations = {
     queuedBadge: "Queued · Not started yet",
     queuedNoticeTitle: "Queued Personal Project",
     queuedNoticeDesc: "We haven't started this project yet. It is currently in our personal projects queue scheduled to be built in the future.",
+    confidentialBadge: "Confidential · NDA",
+    confidentialNoticeTitle: "Confidential Project — Screenshots Omitted",
+    confidentialNoticeDesc: "Due to confidentiality and corporate privacy policies, public screenshots of this platform are not displayed.",
   },
 };
 
@@ -316,8 +329,9 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   {
     id: "precisa-portal-gerencial",
     projectType: "work",
+    status: "confidential",
     category: "fullstack",
-    image: portalGerencialImg,
+    image: projectConfidentialImg,
     tags: ["React", "Express.js", "Supabase", "PostgreSQL", "APIs REST", "Data Processing"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\portal-gerencial",
     categoryLabel: { es: "Precisa Group • Dashboard de Gestión & Métricas", en: "Precisa Group • Management & KPI Dashboard" },
@@ -326,8 +340,8 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       en: "Executive Management Portal — Precisa Group",
     },
     shortDesc: {
-      es: "Dashboard de gestión y métricas orientado a la administración de usuarios y monitoreo de indicadores operativos (KPIs) del call center (agentes activos, volumen de llamadas, ventas).",
-      en: "Executive dashboard for user management and operational KPI monitoring (call center agents active status, call volume, and sales conversion analytics).",
+      es: "Dashboard interno de gestión y métricas (KPIs) del call center (agentes activos, volumen de llamadas, ventas). Sin capturas públicas por motivos de confidencialidad.",
+      en: "Internal executive dashboard for call center KPI monitoring (active agents, call volume, sales). Screenshots omitted due to confidentiality.",
     },
     role: { es: "Full Stack Developer", en: "Full Stack Developer" },
     overview: {
@@ -430,6 +444,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     projectType: "work",
     category: "frontend",
     image: collectaWebImg,
+    liveUrl: "https://collecta.do/",
     tags: ["React", "Express.js", "JavaScript/TypeScript", "APIs REST", "Email Gateway"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\collecta",
     categoryLabel: { es: "Precisa Group • Aplicación Web Corporativa", en: "Precisa Group • Corporate Web Application" },
@@ -481,8 +496,9 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   {
     id: "precisa-crm-carteras-caasd",
     projectType: "work",
+    status: "confidential",
     category: "backend",
-    image: portalGerencialImg,
+    image: projectConfidentialImg,
     tags: ["Odoo 19", "Python", "PostgreSQL", "OWL", "QWeb", "Docker", "SHA-256"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\odoo-carteras",
     categoryLabel: { es: "Precisa Group • CRM de Cobranza CAASD", en: "Precisa Group • CAASD Collections CRM" },
@@ -491,13 +507,13 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       en: "Portfolio and Collections CRM — CAASD",
     },
     shortDesc: {
-      es: "Módulo empresarial Odoo 19 para importación masiva, conciliación multimoneda y seguridad transaccional de carteras de cobranza.",
-      en: "Enterprise Odoo 19 module for bulk imports, multcurrency reconciliation, and secure transaction management of collections portfolios.",
+      es: "Módulo empresarial Odoo 19 para importación masiva, conciliación multimoneda y seguridad transaccional de carteras de cobranza. Sin capturas públicas por motivos de confidencialidad.",
+      en: "Enterprise Odoo 19 module for bulk imports, multicurrency reconciliation, and secure transaction management of collections portfolios. Screenshots omitted due to confidentiality.",
     },
     role: { es: "Backend & Odoo Developer", en: "Backend & Odoo Developer" },
     overview: {
-      es: "Módulo empresarial desarrollado en Odoo 19 Community para importar, validar, conciliar y auditar carteras de cobranza. El motor soporta XLSX, TXT y CSV, protege contra inyección de fórmulas y realiza reimportaciones incrementales idempotentes mediante hashes SHA-256.",
-      en: "Enterprise module for Odoo 19 Community that imports, validates, reconciles, and audits debt collections portfolios. It supports XLSX, TXT, and CSV, protects against spreadsheet formula injection, and provides idempotent snapshot/delta reimports using SHA-256 hashes.",
+      es: "Módulo empresarial desarrollado en Odoo 19 Community para importar, validar, conciliar y auditar carteras de cobranza. El motor soporta XLSX, TXT y CSV, protege contra inyección de fórmulas y realiza reimportaciones incrementales idempotentes mediante hashes SHA-256. Por motivos de confidencialidad y resguardo de datos sensibles del cliente, no se muestran capturas de pantalla de este sistema.",
+      en: "Enterprise module for Odoo 19 Community that imports, validates, reconciles, and audits debt collections portfolios. It supports XLSX, TXT, and CSV, protects against spreadsheet formula injection, and provides idempotent snapshot/delta reimports using SHA-256 hashes. Due to client confidentiality and sensitive data protection, no screenshots of this system are publicly displayed.",
     },
     architectureHighlights: {
       es: [
@@ -535,10 +551,58 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     ],
   },
   {
+    id: "precisa-legal-app",
+    projectType: "work",
+    status: "confidential",
+    category: "fullstack",
+    image: projectConfidentialImg,
+    tags: ["LegalTech", "Full Stack", "Confidencial", "Enterprise"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\legal-app",
+    categoryLabel: { es: "Precisa Group • Gestión Legal (Confidencial)", en: "Precisa Group • Legal Management (Confidential)" },
+    title: {
+      es: "Legal-App — Plataforma de Gestión Legal",
+      en: "Legal-App — Legal Management Platform",
+    },
+    shortDesc: {
+      es: "Plataforma empresarial para la gestión de procesos legales y expedientes. No se muestran capturas públicas por motivos de confidencialidad (descripción técnica detallada en actualización).",
+      en: "Enterprise platform for legal workflow and case management. Screenshots are omitted due to confidentiality (full technical overview coming soon).",
+    },
+    role: { es: "Full Stack Developer", en: "Full Stack Developer" },
+    overview: {
+      es: "Sistema empresarial privado orientado a la gestión de procesos y expedientes legales. Por políticas de confidencialidad corporativa no se publican capturas de pantalla de la interfaz. La descripción técnica completa se agregará próximamente.",
+      en: "Private enterprise system dedicated to legal case and workflow management. Due to corporate confidentiality policies, interface screenshots are not publicly shown. Full technical details will be added shortly.",
+    },
+    architectureHighlights: {
+      es: [
+        "Sistema empresarial de acceso restringido bajo políticas de confidencialidad.",
+        "Arquitectura modular orientada a trazabilidad y seguridad de la información.",
+      ],
+      en: [
+        "Restricted-access enterprise platform governed by confidentiality policies.",
+        "Modular architecture focused on auditability and data security.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Gestión centralizada de procesos y documentación legal.",
+        "Control de acceso seguro y auditoría interna.",
+      ],
+      en: [
+        "Centralized management of legal workflows and documentation.",
+        "Secure access control and internal auditing.",
+      ],
+    },
+    technicalSpecs: [
+      { label: { es: "Visibilidad", en: "Visibility" }, value: { es: "Confidencial — Sin capturas públicas", en: "Confidential — No public screenshots" } },
+      { label: { es: "Rol", en: "Role" }, value: { es: "Full Stack Developer", en: "Full Stack Developer" } },
+    ],
+  },
+  {
     id: "precisa-contact-center-b2b",
     projectType: "work",
+    status: "confidential",
     category: "fullstack",
-    image: portalGerencialImg,
+    image: projectConfidentialImg,
     tags: ["Node.js", "Express 5", "TypeScript", "React 19", "PostgreSQL", "Odoo CRM", "Omnileads"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\contact-center-b2b",
     categoryLabel: { es: "Precisa Group • Analítica y Facturación B2B", en: "Precisa Group • B2B Analytics and Billing" },
@@ -594,7 +658,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     id: "precisa-aprobado-rd",
     projectType: "work",
     category: "fullstack",
-    image: screenshotImg,
+    image: aprobadoRdImg,
     tags: ["Next.js 15", "React", "Node.js", "PostgreSQL", "Supabase RLS", "MIO", "CardNET"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\Precisa\\aprobado-rd",
     categoryLabel: { es: "Precisa Group • Fintech / PropTech", en: "Precisa Group • Fintech / PropTech" },
@@ -991,7 +1055,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   },
   {
     id: "personal-filmradar",
-    projectType: "personal",
+    projectType: "upcoming",
     status: "queued",
     category: "fullstack",
     image: projectQueuedImg,
@@ -1048,7 +1112,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   },
   {
     id: "personal-games-world",
-    projectType: "personal",
+    projectType: "upcoming",
     status: "queued",
     category: "fullstack",
     image: projectQueuedImg,
@@ -1161,7 +1225,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   },
   {
     id: "personal-tenantflow",
-    projectType: "personal",
+    projectType: "upcoming",
     status: "queued",
     category: "fullstack",
     image: projectQueuedImg,
