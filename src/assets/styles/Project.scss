@@ -230,6 +230,24 @@
           border-radius: 20px;
           letter-spacing: 0.5px;
         }
+
+        .badge-queued {
+          position: absolute;
+          bottom: 14px;
+          right: 14px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(245, 158, 11, 0.18);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(245, 158, 11, 0.55);
+          color: #fcd34d;
+          font-size: 0.78rem;
+          font-weight: 700;
+          padding: 4px 12px;
+          border-radius: 20px;
+          letter-spacing: 0.4px;
+        }
       }
 
       .project-card-content {
@@ -443,6 +461,38 @@
         height: 100%;
         object-fit: cover;
         display: block;
+      }
+    }
+
+    .dialog-queued-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+
+      .queued-notice-icon {
+        color: #f59e0b;
+        font-size: 1.5rem;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      strong {
+        display: block;
+        color: #fde68a;
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+      }
+
+      p {
+        margin: 0;
+        color: #e2e8f0;
+        font-size: 0.92rem;
+        line-height: 1.5;
       }
     }
 

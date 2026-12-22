@@ -1,48 +1,256 @@
-.contact_wrapper svg {
-  font-size: 1em;
-  vertical-align: middle;
-  margin-right: 5px;
+.contact_wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+
+  svg {
+    font-size: 1.05em;
+    vertical-align: middle;
+  }
+
+  .contact-subtitle {
+    margin-bottom: 20px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+  }
+
+  .direct-contact-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(22, 27, 34, 0.72);
+    border: 1px solid rgba(157, 78, 221, 0.25);
+
+    .direct-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #c77dff;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .direct-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .direct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: rgba(123, 44, 191, 0.28);
+        border-color: #9d4edd;
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      &.copied {
+        background: rgba(16, 185, 129, 0.2);
+        border-color: #10b981;
+        color: #6ee7b7;
+      }
+    }
+  }
+
+  .contact-alert {
+    margin-bottom: 18px;
+    border-radius: 10px;
+  }
 }
 
 .contact-form {
-  padding-top: 20px;
+  padding-top: 8px;
+  width: 100%;
 
-  button {
-    float: right;
-    background-color: white;
-    color: #050f0b;
+  .MuiOutlinedInput-root {
+    background-color: rgba(22, 27, 34, 0.85);
+    color: #f8fafc;
+    border-radius: 10px;
+
+    fieldset {
+      border-color: rgba(255, 255, 255, 0.18);
+      transition: border-color 0.2s ease;
+    }
+
+    &:hover fieldset {
+      border-color: rgba(157, 78, 221, 0.65);
+    }
+
+    &.Mui-focused fieldset {
+      border-color: #9d4edd;
+      border-width: 2px;
+    }
   }
 
-  button:hover {
-    background-color: #5000ca;
-    color: white;
+  .MuiInputBase-input,
+  .MuiInputBase-inputMultiline {
+    color: #f8fafc !important;
+    font-size: 1rem;
+
+    &::placeholder {
+      color: #94a3b8;
+      opacity: 1;
+    }
   }
 
-  fieldset {
-    background-color: white;
-  }
-}
+  .MuiInputLabel-root {
+    color: #cbd5e1;
+    font-size: 1rem;
+    font-family: inherit;
 
-label {
-  font-size: 1.2rem;
-  font-family: 'DomaineDispNar-Medium', sans-serif;
+    &.Mui-focused {
+      color: #c77dff;
+    }
+  }
+
+  .MuiFormHelperText-root {
+    font-size: 0.82rem;
+    margin-left: 4px;
+  }
+
+  .form-submit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  .contact-submit-btn {
+    background: linear-gradient(135deg, #7b2cbf 0%, #5000ca 100%);
+    color: #ffffff;
+    padding: 10px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(123, 44, 191, 0.35);
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+      box-shadow: 0 6px 20px rgba(123, 44, 191, 0.5);
+      transform: translateY(-1px);
+    }
+
+    &.Mui-disabled {
+      background: rgba(123, 44, 191, 0.4);
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
 }
 
 .form-flex {
   display: flex;
-  gap: 15px;
-  padding-bottom: 15px;
-}
+  gap: 16px;
+  padding-bottom: 16px;
 
-.form-flex .MuiFormControl-root {
-  width: 100%;
-}
-
-form {
-  width: 100% !important;
+  .MuiFormControl-root {
+    width: 100%;
+  }
 }
 
 .body-form {
   width: 100% !important;
-  margin-bottom: 15px !important;
+  margin-bottom: 16px !important;
+}
+
+/* Light Mode Overrides */
+.light-mode {
+  .contact_wrapper {
+    .contact-subtitle {
+      color: #475569;
+    }
+
+    .direct-contact-bar {
+      background: #f8fafc;
+      border-color: rgba(123, 44, 191, 0.2);
+
+      .direct-label {
+        color: #7b2cbf;
+      }
+
+      .direct-pill {
+        color: #1e293b;
+        background: #ffffff;
+        border-color: rgba(0, 0, 0, 0.12);
+
+        &:hover {
+          background: rgba(123, 44, 191, 0.1);
+          border-color: #7b2cbf;
+          color: #5000ca;
+        }
+
+        &.copied {
+          background: rgba(16, 185, 129, 0.12);
+          border-color: #059669;
+          color: #047857;
+        }
+      }
+    }
+  }
+
+  .contact-form {
+    .MuiOutlinedInput-root {
+      background-color: #ffffff;
+      color: #0f172a;
+
+      fieldset {
+        border-color: rgba(15, 23, 42, 0.2);
+      }
+
+      &:hover fieldset {
+        border-color: #7b2cbf;
+      }
+
+      &.Mui-focused fieldset {
+        border-color: #5000ca;
+      }
+    }
+
+    .MuiInputBase-input,
+    .MuiInputBase-inputMultiline {
+      color: #0f172a !important;
+
+      &::placeholder {
+        color: #64748b;
+      }
+    }
+
+    .MuiInputLabel-root {
+      color: #475569;
+
+      &.Mui-focused {
+        color: #5000ca;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .form-flex {
+    flex-direction: column;
+  }
+
+  .contact-form .form-submit-row {
+    justify-content: stretch;
+
+    .contact-submit-btn {
+      width: 100%;
+    }
+  }
 }

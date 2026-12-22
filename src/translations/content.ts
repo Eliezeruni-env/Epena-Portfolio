@@ -1,9 +1,7 @@
 import cuadreenvApiImg from "../assets/images/cuadreenv_api.jpg";
 import cuadreenvEcoImg from "../assets/images/cuadreenv_ecosystem.jpg";
-import filmradarImg from "../assets/images/filmradar_app.jpg";
-import gamesWorldImg from "../assets/images/games_world_app.jpg";
+import projectQueuedImg from "../assets/images/project_queued_placeholder.svg";
 import mlbStatsImg from "../assets/images/mlb_stats_app.jpg";
-import tenantflowImg from "../assets/images/tenantflow_app.jpg";
 import collectaWebImg from "../assets/images/collecta_web_app.jpg";
 import portalGerencialImg from "../assets/images/portal_gerencial_app.jpg";
 import hrisSystemImg from "../assets/images/hris_system_app.jpg";
@@ -21,6 +19,7 @@ import {
 export interface ProjectItemI18n {
   id: string;
   projectType: "work" | "personal";
+  status?: "active" | "queued";
   category: "all" | "frontend" | "backend" | "security" | "architecture" | "fullstack";
   image: string;
   tags: string[];
@@ -49,6 +48,7 @@ export interface CertificateItemI18n {
   description: { es: string; en: string };
   skills: string[];
   verifyUrl?: string;
+  pdfUrl?: string;
   skillsUrl?: string;
 }
 
@@ -268,6 +268,9 @@ export const projectTranslations = {
     modalFeatures: "Módulos y Funcionalidades Principales",
     modalTech: "Tecnologías & Herramientas Empleadas",
     modalClose: "Cerrar",
+    queuedBadge: "En Cola · Aún no iniciado",
+    queuedNoticeTitle: "Proyecto en cola de trabajos personales",
+    queuedNoticeDesc: "Este proyecto aún no lo hemos empezado. Forma parte de nuestra cola de trabajos personales planificados para desarrollar próximamente.",
   },
   en: {
     subtitle: "Engineering Portfolio",
@@ -300,6 +303,9 @@ export const projectTranslations = {
     modalFeatures: "Core Modules & Features",
     modalTech: "Technologies & Tools Used",
     modalClose: "Close",
+    queuedBadge: "Queued · Not started yet",
+    queuedNoticeTitle: "Queued Personal Project",
+    queuedNoticeDesc: "We haven't started this project yet. It is currently in our personal projects queue scheduled to be built in the future.",
   },
 };
 
@@ -986,36 +992,37 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   {
     id: "personal-filmradar",
     projectType: "personal",
+    status: "queued",
     category: "fullstack",
-    image: filmradarImg,
-    tags: ["FastAPI", "Angular", "Python", "TypeScript", "REST API", "Reactive UI"],
+    image: projectQueuedImg,
+    tags: ["En Cola", "FastAPI", "Angular", "Python", "TypeScript", "REST API"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\FilmRadar",
-    categoryLabel: { es: "Proyecto Personal • FastAPI & Angular", en: "Personal Project • FastAPI & Angular" },
+    categoryLabel: { es: "En Cola • Proyecto Personal Futuro", en: "Queued • Upcoming Personal Project" },
     title: {
       es: "FilmRadar — Explorador Cinematográfico & Recomendaciones",
       en: "FilmRadar — Movie Discovery & Recommendation Hub",
     },
     shortDesc: {
-      es: "Plataforma interactiva de descubrimiento y recomendación cinematográfica con frontend reactivo en Angular y microservicio backend en Python con FastAPI.",
-      en: "Movie discovery platform featuring a reactive Angular frontend and a high-performance Python FastAPI backend microservice.",
+      es: "Aún no iniciado — En nuestra cola de proyectos personales para desarrollar en el futuro. Concebido como una plataforma interactiva de descubrimiento cinematográfico con Angular y FastAPI.",
+      en: "Not started yet — Currently in our personal projects queue for future development. Planned as an interactive movie discovery platform powered by Angular and FastAPI.",
     },
-    role: { es: "Full Stack Creator", en: "Full Stack Creator" },
+    role: { es: "En Cola · Próximamente", en: "Queued · Coming Soon" },
     overview: {
-      es: "Plataforma cinematográfica interactiva que combina una interfaz moderna en Angular con un microservicio backend en FastAPI (Python). El sistema permite buscar y filtrar películas en tiempo real, consultar fichas técnicas completas (sinopsis, directores, reparto estelar, calificaciones de la crítica y trailers), además de organizar listas de títulos favoritos con respuesta en milisegundos.",
-      en: "Modern movie exploration web application integrating an Angular SPA with a Python FastAPI asynchronous backend. Enables users to search, explore, and filter films by genres, release dates, and ratings, featuring detailed director and cast filmographies with trailer integration.",
+      es: "Este proyecto aún no ha sido iniciado; actualmente se encuentra en nuestra cola de trabajos personales para comenzarlo en el futuro. Está proyectado como una plataforma cinematográfica interactiva que combinará una interfaz moderna en Angular con un microservicio backend en FastAPI (Python) para buscar y filtrar películas, consultar fichas técnicas y organizar listas de favoritos.",
+      en: "This project has not been started yet; it is currently in our personal projects queue to be kicked off in the future. It is envisioned as an interactive movie exploration web app combining an Angular SPA with a Python FastAPI backend microservice to search films, view full cast/director details, and curate favorite watchlists.",
     },
     architectureHighlights: {
       es: [
-        "Microservicio asíncrono en FastAPI (ASGI) con validación estricta de esquemas mediante Pydantic.",
-        "Frontend modular en Angular con arquitectura basada en componentes y tipado estricto.",
-        "Consumo optimizado de APIs externas de cine con debounce dinámico y caché de respuestas.",
-        "Documentación interactiva de endpoints generada automáticamente con Swagger / OpenAPI.",
+        "Arquitectura planificada: microservicio asíncrono en FastAPI (ASGI) con validación de esquemas mediante Pydantic.",
+        "Frontend modular proyectado en Angular con arquitectura basada en componentes y tipado estricto.",
+        "Consumo planificado de APIs externas de cine con debounce dinámico y caché de respuestas.",
+        "Documentación interactiva de endpoints con Swagger / OpenAPI.",
       ],
       en: [
-        "Asynchronous FastAPI (ASGI) backend with strict Pydantic data contract validation.",
-        "Modular Angular SPA with reactive RxJS state and strong typing.",
-        "External movie API integration with input debouncing and response caching.",
-        "Interactive auto-generated Swagger / OpenAPI endpoint documentation.",
+        "Planned asynchronous FastAPI (ASGI) backend with strict Pydantic data contract validation.",
+        "Planned modular Angular SPA with reactive RxJS state and strong typing.",
+        "Planned external movie API integration with input debouncing and response caching.",
+        "Auto-generated Swagger / OpenAPI endpoint documentation.",
       ],
     },
     keyFeatures: {
@@ -1023,7 +1030,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
         "Catálogo Cinematográfico Dinámico: Exploración por géneros, populares, estrenos y tendencias.",
         "Ficha Técnica Exhaustiva: Reparto, sinopsis, duración, calificación y enlaces a trailers.",
         "Búsqueda Reactiva Instantánea: Filtros combinados por título, año y actor.",
-        "Diseño Adaptable y Fluido: Interfaz moderna con animaciones y modo oscuro cinematográfico.",
+        "Diseño Adaptable y Fluido: Interfaz moderna con modo oscuro cinematográfico.",
       ],
       en: [
         "Dynamic Movie Catalog: Browse by genre, trending releases, and top-rated classics.",
@@ -1033,42 +1040,43 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       ],
     },
     technicalSpecs: [
-      { label: { es: "Backend", en: "Backend" }, value: { es: "FastAPI (Python) + Pydantic", en: "FastAPI (Python) + Pydantic" } },
-      { label: { es: "Frontend", en: "Frontend" }, value: { es: "Angular + TypeScript", en: "Angular + TypeScript" } },
-      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Microservicio RESTful Asíncrono", en: "Asynchronous RESTful Microservice" } },
+      { label: { es: "Estado", en: "Status" }, value: { es: "En cola — Aún no iniciado", en: "Queued — Not started yet" } },
+      { label: { es: "Backend Planificado", en: "Planned Backend" }, value: { es: "FastAPI (Python) + Pydantic", en: "FastAPI (Python) + Pydantic" } },
+      { label: { es: "Frontend Planificado", en: "Planned Frontend" }, value: { es: "Angular + TypeScript", en: "Angular + TypeScript" } },
       { label: { es: "Datos", en: "Data" }, value: { es: "The Movie Database (TMDB) API", en: "The Movie Database (TMDB) API" } },
     ],
   },
   {
     id: "personal-games-world",
     projectType: "personal",
+    status: "queued",
     category: "fullstack",
-    image: gamesWorldImg,
-    tags: ["React.js", "Express.js", "Node.js", "REST API", "Gaming Database", "Custom Hooks"],
+    image: projectQueuedImg,
+    tags: ["En Cola", "React.js", "Express.js", "Node.js", "REST API", "Gaming Database"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\GamesWorld",
-    categoryLabel: { es: "Proyecto Personal • React & Express", en: "Personal Project • React & Express" },
+    categoryLabel: { es: "En Cola • Proyecto Personal Futuro", en: "Queued • Upcoming Personal Project" },
     title: {
       es: "Games World — Portal de Videojuegos & Catálogo Gamer",
       en: "Games World — Gaming Database & Explorer",
     },
     shortDesc: {
-      es: "Portal web interactivo para gamers con catálogo de videojuegos por plataforma, requisitos técnicos y API REST en Express.js con React.",
-      en: "Interactive gaming portal featuring cross-platform video game catalog, system specs, and a Node/Express REST API powering a React frontend.",
+      es: "Aún no iniciado — En nuestra cola de proyectos personales para desarrollar en el futuro. Concebido como un portal web gamer con catálogo multiplataforma en React y Express.js.",
+      en: "Not started yet — Currently in our personal projects queue for future development. Planned as an interactive multi-platform gaming portal with React and Express.js.",
     },
-    role: { es: "Full Stack Creator", en: "Full Stack Creator" },
+    role: { es: "En Cola · Próximamente", en: "Queued · Coming Soon" },
     overview: {
-      es: "Plataforma concebida para la comunidad gamer que recopila miles de títulos de múltiples plataformas (PC, PlayStation, Xbox, Nintendo Switch). La aplicación cuenta con una interfaz fluida construida en React y un servidor backend desacoplado en Express.js que gestiona las peticiones a bases de datos de juegos, previene abusos de cuota mediante caché y sirve información enriquecida como requisitos mínimos/recomendados, capturas en 4K y tiendas oficiales.",
-      en: "Full-stack gaming hub designed to catalog thousands of video games across major platforms (PC, PlayStation, Xbox, Switch). Built with a fluid React frontend and an Express.js API that enriches, caches, and serves title specifications, system requirements, high-res screenshots, and store links.",
+      es: "Este proyecto aún no ha sido iniciado; se encuentra en nuestra cola de trabajos personales para comenzarlo en el futuro. Está pensado como una plataforma para la comunidad gamer que recopilará títulos de múltiples plataformas (PC, PlayStation, Xbox, Nintendo Switch) con frontend en React y backend en Express.js con caché de respuestas, requisitos de PC y biblioteca de favoritos.",
+      en: "This project has not been started yet; it sits in our personal projects queue for future development. It is designed as a full-stack gaming hub cataloging video games across PC, PlayStation, Xbox, and Switch, powered by a React frontend and an Express.js caching API gateway.",
     },
     architectureHighlights: {
       es: [
-        "Desacoplamiento total entre frontend React y API Gateway en Express.js.",
+        "Arquitectura desacoplada planificada entre frontend React y API Gateway en Express.js.",
         "Manejo de estado reactivo con Custom Hooks y persistencia en LocalStorage.",
-        "Estrategia de caching en el backend para minimizar peticiones a APIs externas de videojuegos.",
-        "Renderizado condicional optimizado con skeleton loaders durante la carga de imágenes pesadas.",
+        "Estrategia de caching en el backend para optimizar peticiones a APIs externas de videojuegos.",
+        "Renderizado optimizado con skeleton loaders para galerías de imágenes.",
       ],
       en: [
-        "Decoupled architecture: React client consuming dedicated Express.js API gateway.",
+        "Planned decoupled architecture: React client consuming a dedicated Express.js API gateway.",
         "Reactive state management via custom hooks with LocalStorage persistence.",
         "Server-side caching layer reducing third-party gaming API rate limit usage.",
         "Optimized conditional rendering with skeleton placeholders for high-resolution graphics.",
@@ -1078,21 +1086,21 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       es: [
         "Explorador de Videojuegos Multiplataforma: Filtro por PC, consolas, géneros y fechas de lanzamiento.",
         "Fichas Técnicas para PC: Requisitos de hardware mínimos y recomendados.",
-        "Galería de Capturas de Pantalla: Visor interactivo en pantalla completa con capturas HD.",
-        "Biblioteca de Favoritos: Guardado de listas personalizadas de juegos pendientes y completados.",
+        "Galería de Capturas de Pantalla: Visor interactivo en pantalla completa.",
+        "Biblioteca de Favoritos: Listas personalizadas de juegos pendientes y completados.",
       ],
       en: [
         "Cross-Platform Game Catalog: Filter by PC, console families, genres, and launch years.",
         "PC Specs Inspector: Minimum and recommended hardware requirement tables.",
-        "Screenshot Gallery: Interactive full-screen media showcase with HD captures.",
+        "Screenshot Gallery: Interactive full-screen media showcase.",
         "Favorites Wishlist: Saved personal lists of games to play and completed titles.",
       ],
     },
     technicalSpecs: [
-      { label: { es: "Frontend", en: "Frontend" }, value: { es: "React 18 + Modern CSS", en: "React 18 + Modern CSS" } },
-      { label: { es: "Backend", en: "Backend" }, value: { es: "Node.js + Express.js REST API", en: "Node.js + Express.js REST API" } },
+      { label: { es: "Estado", en: "Status" }, value: { es: "En cola — Aún no iniciado", en: "Queued — Not started yet" } },
+      { label: { es: "Frontend Planificado", en: "Planned Frontend" }, value: { es: "React 18 + Modern CSS", en: "React 18 + Modern CSS" } },
+      { label: { es: "Backend Planificado", en: "Planned Backend" }, value: { es: "Node.js + Express.js REST API", en: "Node.js + Express.js REST API" } },
       { label: { es: "Datos", en: "Data" }, value: { es: "RAWG Video Games Database API", en: "RAWG Video Games Database API" } },
-      { label: { es: "Patrón", en: "Pattern" }, value: { es: "SPA + API Gateway", en: "SPA + API Gateway" } },
     ],
   },
   {
@@ -1154,35 +1162,36 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   {
     id: "personal-tenantflow",
     projectType: "personal",
+    status: "queued",
     category: "fullstack",
-    image: tenantflowImg,
-    tags: ["Laravel", "Vue.js", "MySQL", "PropTech", "Multi-tenant", "Clean Architecture"],
+    image: projectQueuedImg,
+    tags: ["En Cola", "Laravel", "Vue.js", "MySQL", "PropTech", "Multi-tenant"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\TenantFlow",
-    categoryLabel: { es: "Proyecto Personal • Laravel & Vue", en: "Personal Project • Laravel & Vue" },
+    categoryLabel: { es: "En Cola • Proyecto Personal Futuro", en: "Queued • Upcoming Personal Project" },
     title: {
       es: "TenantFlow — Plataforma SaaS de Gestión Inmobiliaria",
       en: "TenantFlow — Property & Rental Management SaaS",
     },
     shortDesc: {
-      es: "Solución PropTech para la administración integral de propiedades en alquiler, contratos de arrendamiento, control de cobros e incidencias.",
-      en: "PropTech SaaS platform for complete rental property administration, lease agreements, tenant billing, and maintenance tracking.",
+      es: "Aún no iniciado — En nuestra cola de proyectos personales para desarrollar en el futuro. Solución PropTech proyectada para administrar alquileres, contratos, cobros e incidencias.",
+      en: "Not started yet — Currently in our personal projects queue for future development. Planned PropTech SaaS platform for rental properties, lease agreements, billing, and maintenance.",
     },
-    role: { es: "Full Stack Creator", en: "Full Stack Creator" },
+    role: { es: "En Cola · Próximamente", en: "Queued · Coming Soon" },
     overview: {
-      es: "Plataforma de gestión de propiedades y alquileres (PropTech) diseñada para propietarios y administradores de condominios. Desarrollada con Laravel en el backend y Vue.js en el frontend, TenantFlow automatiza el ciclo de vida de los arrendamientos: registro de propiedades y unidades residenciales, asignación de inquilinos, generación automática de cuotas mensuales de renta, registro de pagos y seguimiento de reportes de mantenimiento.",
-      en: "Comprehensive PropTech platform designed for landlords and property management agencies. Engineered with Laravel on the backend and Vue.js on the frontend, TenantFlow automates the entire leasing lifecycle: property and unit inventory, tenant profiling, recurring rent billing, payment receipt generation, and maintenance ticketing.",
+      es: "Este proyecto aún no ha sido iniciado; actualmente forma parte de nuestra cola de trabajos personales planificados para el futuro. TenantFlow está proyectado como una plataforma SaaS de gestión inmobiliaria (PropTech) con Laravel y Vue.js orientada a propietarios y administradores para automatizar inventario de propiedades, contratos, facturación de alquileres y reportes de mantenimiento.",
+      en: "This project has not been started yet; it is currently in our personal projects queue scheduled for future development. TenantFlow is planned as a PropTech SaaS platform built with Laravel and Vue.js to automate property inventory, leasing lifecycles, recurring rent billing, and maintenance ticketing.",
     },
     architectureHighlights: {
       es: [
-        "Desarrollo full stack desacoplado: API REST robusta en Laravel y frontend reactivo en Vue.js.",
-        "Modelado de base de datos con Eloquent ORM, migraciones automáticas y claves foráneas en MySQL.",
-        "Manejo de reglas de negocio para cálculo de mora, fechas de corte y depósitos de garantía.",
+        "Arquitectura full stack desacoplada planificada: API REST en Laravel y frontend reactivo en Vue.js.",
+        "Modelado de base de datos proyectado con Eloquent ORM, migraciones y claves foráneas en MySQL.",
+        "Reglas de negocio planificadas para cálculo de mora, fechas de corte y depósitos de garantía.",
         "Módulo de reportes financieros con exportación de balances de ingresos y egresos.",
       ],
       en: [
-        "Decoupled full stack architecture: robust Laravel REST API powering a reactive Vue.js SPA.",
-        "Relational schema using Eloquent ORM, database migrations, and strict referential integrity in MySQL.",
-        "Automated business rules calculating late payment fees, billing cycles, and security deposits.",
+        "Planned decoupled full stack architecture: Laravel REST API powering a reactive Vue.js SPA.",
+        "Planned relational schema using Eloquent ORM, migrations, and referential integrity in MySQL.",
+        "Planned automated business rules for late fees, billing cycles, and security deposits.",
         "Financial ledger and operational reporting module exporting revenue and maintenance balances.",
       ],
     },
@@ -1201,10 +1210,10 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       ],
     },
     technicalSpecs: [
-      { label: { es: "Backend", en: "Backend" }, value: { es: "Laravel (PHP)", en: "Laravel (PHP)" } },
-      { label: { es: "Frontend", en: "Frontend" }, value: { es: "Vue.js", en: "Vue.js" } },
+      { label: { es: "Estado", en: "Status" }, value: { es: "En cola — Aún no iniciado", en: "Queued — Not started yet" } },
+      { label: { es: "Backend Planificado", en: "Planned Backend" }, value: { es: "Laravel (PHP)", en: "Laravel (PHP)" } },
+      { label: { es: "Frontend Planificado", en: "Planned Frontend" }, value: { es: "Vue.js", en: "Vue.js" } },
       { label: { es: "Base de Datos", en: "Database" }, value: { es: "MySQL", en: "MySQL" } },
-      { label: { es: "Sector", en: "Domain" }, value: { es: "PropTech / Real Estate SaaS", en: "PropTech / Real Estate SaaS" } },
     ],
   },
 ];
@@ -1224,8 +1233,10 @@ export const certificatesTranslations = {
     modalCode: "Código de Identificación",
     modalScope: "Alcance & Contenido",
     modalSkills: "Competencias Acreditadas",
-    modalOfficialLink: "Ver Certificado Oficial en LinkedIn",
+    modalOfficialLink: "Ver Credencial Oficial",
     modalSkillsLink: "Ver Habilidades Asociadas",
+    modalPdfLink: "Ver / Descargar PDF",
+    modalVerificationLabel: "Verificación & Documento",
     modalDone: "Listo",
   },
   en: {
@@ -1242,8 +1253,10 @@ export const certificatesTranslations = {
     modalCode: "Credential ID",
     modalScope: "Scope & Syllabus",
     modalSkills: "Accredited Competencies",
-    modalOfficialLink: "View Official Certificate on LinkedIn",
+    modalOfficialLink: "Verify Official Credential",
     modalSkillsLink: "View Associated Skills",
+    modalPdfLink: "View / Download PDF",
+    modalVerificationLabel: "Verification & Document",
     modalDone: "Done",
   },
 };
@@ -1259,35 +1272,78 @@ export const certificatesDataI18n: CertificateItemI18n[] = [
       es: "Certiplus",
       en: "Certiplus",
     },
-    date: "15 Nov 2026 – 14 Nov 2029",
+    date: "Nov 2026 – Nov 2029",
     credentialId: "c508b040-e292-44c9-a2ec-b993dcd6b6dd",
-    verifyUrl: "/documents/certiplus-full-stack-associate.pdf",
+    verifyUrl: "https://certiplus.io/certification/validation?id=c508b040-e292-44c9-a2ec-b993dcd6b6dd",
+    pdfUrl: "/documents/certiplus-full-stack-associate.pdf",
     category: { es: "Certificación Asociada • Desarrollo Full Stack", en: "Associate Certification • Full Stack Development" },
     description: {
-      es: "Certificación asociada de desarrollador Full Stack emitida por Certiplus, válida desde el 15 de noviembre de 2026 hasta el 14 de noviembre de 2029.",
-      en: "Full Stack Developer Associate certification issued by Certiplus, valid from November 15, 2026 through November 14, 2029.",
+      es: "Obtuve la certificación Full Stack Developer Certification Associate de CertiPlus. Durante el curso estudié desarrollo de APIs REST con Express y Fastify, consultas con PostgreSQL y MongoDB, despliegue con Docker e integración continua con GitHub Actions. También trabajé temas de seguridad web y pruebas de APIs y componentes React.",
+      en: "Earned the Full Stack Developer Certification Associate from CertiPlus. Covered REST API development with Express and Fastify, querying PostgreSQL and MongoDB, container deployment with Docker, continuous integration with GitHub Actions, web security, and testing APIs and React components.",
     },
-    skills: ["Full Stack Development", "Frontend", "Backend", "Software Engineering"],
+    skills: ["Express", "Fastify", "PostgreSQL", "MongoDB", "Docker", "GitHub Actions", "Seguridad Web", "React Testing"],
   },
   {
     id: "cert-indotel-fullstack-avanzado",
     title: {
-      es: "Desarrollo Web Full Stack - Nivel Avanzado",
+      es: "Desarrollo Web Full Stack - Avanzado",
       en: "Full Stack Web Development - Advanced",
     },
     issuer: {
-      es: "Talento Digital / INDOTEL / BID / Cymetria",
-      en: "Talento Digital / INDOTEL / IDB / Cymetria",
+      es: "Talento Digital",
+      en: "Talento Digital",
     },
-    date: "13 Nov 2026",
-    credentialId: "Talento Digital • 80 horas",
-    verifyUrl: "/documents/talento-digital-full-stack-avanzado.pdf",
-    category: { es: "Certificación Oficial • Full Stack", en: "Official Certification • Full Stack" },
+    date: "Nov 2026",
+    credentialId: "Talento Digital • Avanzado",
+    verifyUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/Certifications/1562166910/treasury/?profileId=ACoAAEsXLigB0xc0wQExZwEH10Vk86biepzEMyM",
+    skillsUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/1562166910/skill-associations-details/?associationType=certifications",
+    pdfUrl: "/documents/talento-digital-full-stack-avanzado.pdf",
+    category: { es: "Certificación Oficial • Full Stack Avanzado", en: "Official Certification • Advanced Full Stack" },
     description: {
-      es: "Curso avanzado de Desarrollo Web Full Stack de 80 horas, emitido el 13 de noviembre de 2026 por Talento Digital con participación de INDOTEL, BID y Cymetria. Incluye diseño UX/UI, frontend, Node.js, backend y APIs RESTful.",
-      en: "Advanced 80-hour Full Stack Web Development course issued on November 13, 2026 through Talento Digital by INDOTEL, the Inter-American Development Bank, and Cymetria. Covers UX/UI, frontend, Node.js, backend, and RESTful APIs.",
+      es: "Certificación de Desarrollo Web Full Stack - Nivel Avanzado emitida por Talento Digital (INDOTEL / BID / Cymetria). Formación avanzada en arquitectura de aplicaciones web, contenedores con Docker, orquestación con Kubernetes, APIs REST, bases de datos y despliegue continuo.",
+      en: "Advanced Full Stack Web Development certification issued by Talento Digital (INDOTEL / IDB / Cymetria). Covers advanced web architecture, Docker containerization, Kubernetes orchestration, REST APIs, databases, and CI/CD workflows.",
     },
-    skills: ["Diseño UX/UI", "Node.js", "JavaScript/TypeScript", "Frontend & Backend", "APIs REST"],
+    skills: ["Docker", "Kubernetes", "Node.js", "React", "PostgreSQL", "MongoDB", "APIs REST", "CI/CD", "GitHub Actions", "Seguridad Web"],
+  },
+  {
+    id: "cert-talento-digital-fullstack-intermedio",
+    title: {
+      es: "Desarrollo Web Full Stack - Intermedio",
+      en: "Full Stack Web Development - Intermediate",
+    },
+    issuer: {
+      es: "Talento Digital",
+      en: "Talento Digital",
+    },
+    date: "Talento Digital",
+    credentialId: "Talento Digital • Intermedio",
+    verifyUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/Certifications/395967868/treasury/?profileId=ACoAAEsXLigB0xc0wQExZwEH10Vk86biepzEMyM",
+    skillsUrl: "https://www.linkedin.com/in/eliezer-alberto-pena-zabala-ab4aa82b1/overlay/395967868/skill-associations-details/?associationType=certifications",
+    category: { es: "Certificación Oficial • Full Stack Intermedio", en: "Official Certification • Intermediate Full Stack" },
+    description: {
+      es: "Certificación de Desarrollo Web Full Stack - Nivel Intermedio otorgada por Talento Digital. Enfocada en diseño UX/UI, desarrollo backend con Node.js, integración de interfaces web modernas y construcción de APIs.",
+      en: "Intermediate Full Stack Web Development certification issued by Talento Digital. Focused on UX/UI design, Node.js backend development, modern web UI engineering, and API integration.",
+    },
+    skills: ["Diseño UX/UI", "Node.js", "Desarrollo Web", "APIs REST"],
+  },
+  {
+    id: "cert-ingles-inmersion",
+    title: {
+      es: "Programa de Inglés por Inmersión — Completado",
+      en: "English Immersion Program — Completed",
+    },
+    issuer: {
+      es: "Ministerio de Educación Superior, Ciencia y Tecnología (MESCYT)",
+      en: "Ministry of Higher Education, Science and Technology (MESCYT)",
+    },
+    date: "Completado",
+    credentialId: "MESCYT • Inglés por Inmersión",
+    category: { es: "Idiomas • Programa Completado", en: "Languages • Completed Program" },
+    description: {
+      es: "Programa de Inglés por Inmersión culminado satisfactoriamente. Formación intensiva en fluidez verbal, comprensión auditiva, redacción técnica y comunicación profesional y corporativa en idioma inglés.",
+      en: "Successfully completed the English Immersion Program. Intensive training focused on spoken fluency, listening comprehension, technical reading and writing, and professional English communication.",
+    },
+    skills: ["Inglés Profesional", "Comunicación Oral", "Redacción Técnica", "Comprensión Auditiva", "Nivel B1 / C1"],
   },
   {
     id: "cert-fabio-amable-mota",
@@ -1556,11 +1612,18 @@ export const contactTranslations = {
     nameError: "Por favor ingresa tu nombre",
     emailLabel: "Correo / Teléfono",
     emailPlaceholder: "¿Cómo puedo contactarte?",
-    emailError: "Por favor ingresa tu correo electrónico o teléfono",
+    emailError: "Por favor ingresa un correo electrónico o teléfono válido",
     msgLabel: "Mensaje",
     msgPlaceholder: "Escribe tu consulta o propuesta...",
     msgError: "Por favor ingresa tu mensaje",
     sendBtn: "Enviar Mensaje",
+    sendingBtn: "Enviando...",
+    successMsg: "¡Mensaje enviado correctamente! Gracias por escribirme, te responderé muy pronto.",
+    errorMsg: "No se pudo enviar automáticamente en este momento. Puedes abrir tu cliente de correo o copiar mi correo directo.",
+    openMailClientBtn: "Abrir en mi correo",
+    copyEmailBtn: "Copiar correo",
+    copiedEmailBtn: "¡Correo copiado!",
+    directContactLabel: "Contacto directo:",
   },
   en: {
     heading: "Contact Me",
@@ -1570,11 +1633,18 @@ export const contactTranslations = {
     nameError: "Please enter your name",
     emailLabel: "Email / Phone",
     emailPlaceholder: "How can I reach you?",
-    emailError: "Please enter your email or phone number",
+    emailError: "Please enter a valid email address or phone number",
     msgLabel: "Message",
     msgPlaceholder: "Send me any inquiries, proposals, or questions...",
     msgError: "Please enter your message",
     sendBtn: "Send Message",
+    sendingBtn: "Sending...",
+    successMsg: "Message sent successfully! Thank you for reaching out — I'll get back to you soon.",
+    errorMsg: "Could not send automatically right now. You can open your email app or copy my direct email below.",
+    openMailClientBtn: "Open Email App",
+    copyEmailBtn: "Copy Email",
+    copiedEmailBtn: "Email Copied!",
+    directContactLabel: "Direct contact:",
   },
 };
 

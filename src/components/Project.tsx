@@ -14,6 +14,7 @@ import CodeIcon from "@mui/icons-material/Code";
 import StorageIcon from "@mui/icons-material/Storage";
 import HubIcon from "@mui/icons-material/Hub";
 import LaunchIcon from "@mui/icons-material/Launch";
+import ScheduleIcon from "@mui/icons-material/Schedule";
 
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -196,6 +197,12 @@ function Project() {
                 <span className="view-detail-btn">{t.viewDetailBtn}</span>
               </div>
               <div className="badge-category">{project.categoryLabel[lang]}</div>
+              {project.status === "queued" && (
+                <div className="badge-queued">
+                  <ScheduleIcon fontSize="inherit" />
+                  <span>{t.queuedBadge}</span>
+                </div>
+              )}
             </div>
 
             <div className="project-card-content">
@@ -286,6 +293,16 @@ function Project() {
               <div className="dialog-hero-image">
                 <img src={selectedProject.image} alt={selectedProject.title[lang]} />
               </div>
+
+              {selectedProject.status === "queued" && (
+                <div className="dialog-queued-notice">
+                  <ScheduleIcon className="queued-notice-icon" />
+                  <div>
+                    <strong>{t.queuedNoticeTitle}</strong>
+                    <p>{t.queuedNoticeDesc}</p>
+                  </div>
+                </div>
+              )}
 
               <div className="dialog-section">
                 <h4>{t.modalOverview}</h4>

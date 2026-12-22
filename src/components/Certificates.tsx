@@ -148,28 +148,36 @@ export default function Certificates() {
                 </div>
               </div>
 
-              {selectedCert.verifyUrl && (
+              {(selectedCert.verifyUrl || selectedCert.pdfUrl || selectedCert.skillsUrl) && (
                 <div className="cert-detail-field">
-                  <span className="field-label">
-                    {selectedCert.verifyUrl.endsWith(".pdf")
-                      ? (lang === "es" ? "Documento verificado" : "Verified Document")
-                      : "LinkedIn Verificación"}
-                  </span>
+                  <span className="field-label">{t.modalVerificationLabel}</span>
                   <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "6px" }}>
-                    <Button
-                      variant="outlined"
-                      size="small"
-                      href={selectedCert.verifyUrl}
-                      target={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "_blank"}
-                      rel={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "noreferrer"}
-                      download={selectedCert.verifyUrl.endsWith(".pdf") ? true : undefined}
-                      startIcon={selectedCert.verifyUrl.endsWith(".pdf") ? <DownloadIcon /> : <LaunchIcon />}
-                      style={{ textTransform: "none", color: "#38bdf8", borderColor: "rgba(56, 189, 248, 0.4)" }}
-                    >
-                      {selectedCert.verifyUrl.endsWith(".pdf")
-                        ? (lang === "es" ? "Ver / Descargar PDF" : "View / Download PDF")
-                        : t.modalOfficialLink}
-                    </Button>
+                    {selectedCert.verifyUrl && (
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        href={selectedCert.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        startIcon={<LaunchIcon />}
+                        style={{ textTransform: "none", color: "#38bdf8", borderColor: "rgba(56, 189, 248, 0.4)" }}
+                      >
+                        {t.modalOfficialLink}
+                      </Button>
+                    )}
+                    {selectedCert.pdfUrl && (
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        href={selectedCert.pdfUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        startIcon={<DownloadIcon />}
+                        style={{ textTransform: "none", color: "#34d399", borderColor: "rgba(52, 211, 153, 0.4)" }}
+                      >
+                        {t.modalPdfLink}
+                      </Button>
+                    )}
                     {selectedCert.skillsUrl && (
                       <Button
                         variant="outlined"
@@ -189,20 +197,26 @@ export default function Certificates() {
             </DialogContent>
 
             <DialogActions className="cert-modal-actions">
-              {selectedCert.verifyUrl && (
+              {selectedCert.pdfUrl ? (
+                <Button
+                  href={selectedCert.pdfUrl}
+                  download
+                  startIcon={<DownloadIcon />}
+                  style={{ textTransform: "none", color: "#34d399", marginRight: "auto" }}
+                >
+                  {t.modalPdfLink}
+                </Button>
+              ) : selectedCert.verifyUrl ? (
                 <Button
                   href={selectedCert.verifyUrl}
-                  target={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "_blank"}
-                  rel={selectedCert.verifyUrl.endsWith(".pdf") ? undefined : "noreferrer"}
-                  download={selectedCert.verifyUrl.endsWith(".pdf") ? true : undefined}
-                  startIcon={selectedCert.verifyUrl.endsWith(".pdf") ? <DownloadIcon /> : <LaunchIcon />}
+                  target="_blank"
+                  rel="noreferrer"
+                  startIcon={<LaunchIcon />}
                   style={{ textTransform: "none", color: "#38bdf8", marginRight: "auto" }}
                 >
-                  {selectedCert.verifyUrl.endsWith(".pdf")
-                    ? (lang === "es" ? "Descargar certificado" : "Download certificate")
-                    : "LinkedIn"}
+                  {t.modalOfficialLink}
                 </Button>
-              )}
+              ) : null}
               <Button
                 onClick={() => setSelectedCert(null)}
                 className="cert-done-btn"
