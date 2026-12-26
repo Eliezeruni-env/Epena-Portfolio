@@ -2,7 +2,7 @@ import cuadreenvApiImg from "../assets/images/cuadreenv_api.jpg";
 import cuadreenvEcoImg from "../assets/images/cuadreenv_ecosystem.jpg";
 import projectQueuedImg from "../assets/images/project_queued_placeholder.svg";
 import projectConfidentialImg from "../assets/images/project_confidential_placeholder.svg";
-import projectApiReadyImg from "../assets/images/project_api_ready_placeholder.svg";
+import projectSelfHostedApiImg from "../assets/images/project_selfhosted_api_placeholder.svg";
 import projectPersonalImg from "../assets/images/project_personal_placeholder.svg";
 import collectaWebImg from "../assets/images/collecta_web_app.jpg";
 import aprobadoRdImg from "../assets/images/aprobado_rd_app.jpg";
@@ -272,7 +272,7 @@ export const projectTranslations = {
     workTabMain: "Proyectos de Trabajo Real",
     workTabSub: "Sistemas empresariales en producción (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Proyectos Personales",
-    personalTabSub: "ProjectFlow (SaaS Multi-Tenant), CreditFlow (.NET 10 API), CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    personalTabSub: "Quincena, MiCualto, TamoEnWork (ProjectFlow), CreditFlow, fastApi-Learn, CuadreEnv, EcoRuta RD & más",
     upcomingTabMain: "Próximos Proyectos",
     upcomingTabSub: "Proyectos personales en cola para crear pronto (TenantFlow, Games World, FilmRadar)",
     upcomingSectionBanner: "Apartado de Próximos Proyectos Personales: ideas y plataformas que aún no hemos iniciado y que están en nuestra cola de desarrollo para crear próximamente.",
@@ -282,8 +282,12 @@ export const projectTranslations = {
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
     filterCuadreEnvUSM: "CuadreEnv USM",
-    filterProjectFlow: "ProjectFlow (SaaS)",
-    filterCreditFlow: "CreditFlow (.NET 10)",
+    filterQuincena: "Quincena",
+    filterMiCualto: "MiCualto",
+    filterProjectFlow: "TamoEnWork (ProjectFlow)",
+    filterCreditFlow: "CreditFlow",
+    filterFastApiLearn: "fastApi-Learn (API)",
+    filterLabDatos: "LabDatos-Devops",
     filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
     filterFilmRadar: "FilmRadar",
@@ -307,9 +311,9 @@ export const projectTranslations = {
     confidentialBadge: "Confidencial · Sin capturas",
     confidentialNoticeTitle: "Proyecto confidencial — Capturas omitidas",
     confidentialNoticeDesc: "Por motivos de confidencialidad y políticas de privacidad empresarial, no publicamos capturas de pantalla de esta plataforma.",
-    apiReadyBadge: "API 100% Lista · Solo Backend",
-    apiReadyNoticeTitle: "Estado actual: Solo API REST totalmente lista",
-    apiReadyNoticeDesc: "Por el momento únicamente tenemos la API REST completamente lista y operativa (.NET 10 / ASP.NET Core). La interfaz frontend aún no ha sido desarrollada.",
+    apiReadyBadge: "Self-Hosted API · Solo Backend",
+    apiReadyNoticeTitle: "Estado actual: API REST Self-Hosted (Solo Backend)",
+    apiReadyNoticeDesc: "Este proyecto corresponde a una API REST desplegada en infraestructura propia (self-hosted), sin dominio público web ni interfaz frontend asociada.",
   },
   en: {
     subtitle: "Engineering Portfolio",
@@ -318,7 +322,7 @@ export const projectTranslations = {
     workTabMain: "Real-World Projects",
     workTabSub: "Enterprise production platforms (Precisa Group, Nurbansoft, DETP)",
     personalTabMain: "Personal Projects",
-    personalTabSub: "ProjectFlow (Multi-Tenant SaaS), CreditFlow (.NET 10 API), CuadreEnv, EcoRuta RD, Franchely Zabala Web & MLB Stats",
+    personalTabSub: "Quincena, MiCualto, TamoEnWork (ProjectFlow), CreditFlow, fastApi-Learn, CuadreEnv, EcoRuta RD & more",
     upcomingTabMain: "Upcoming Projects",
     upcomingTabSub: "Personal projects queued to be built soon (TenantFlow, Games World, FilmRadar)",
     upcomingSectionBanner: "Upcoming Personal Projects Roadmap: personal project ideas that haven't been started yet and are queued to be built soon.",
@@ -328,8 +332,12 @@ export const projectTranslations = {
     filterDetp: "DETP (Laravel / Vue)",
     filterCuadreEnv: "CuadreEnv Ecosystem",
     filterCuadreEnvUSM: "CuadreEnv USM",
-    filterProjectFlow: "ProjectFlow (SaaS)",
-    filterCreditFlow: "CreditFlow (.NET 10)",
+    filterQuincena: "Quincena",
+    filterMiCualto: "MiCualto",
+    filterProjectFlow: "TamoEnWork (ProjectFlow)",
+    filterCreditFlow: "CreditFlow",
+    filterFastApiLearn: "fastApi-Learn (API)",
+    filterLabDatos: "LabDatos-Devops",
     filterEcoRuta: "EcoRuta RD",
     filterFranchelyZcm: "Franchely Zabala Web",
     filterFilmRadar: "FilmRadar",
@@ -353,9 +361,9 @@ export const projectTranslations = {
     confidentialBadge: "Confidential · NDA",
     confidentialNoticeTitle: "Confidential Project — Screenshots Omitted",
     confidentialNoticeDesc: "Due to confidentiality and corporate privacy policies, public screenshots of this platform are not displayed.",
-    apiReadyBadge: "API 100% Ready · Backend Only",
-    apiReadyNoticeTitle: "Current Status: REST API Ready (Backend Only)",
-    apiReadyNoticeDesc: "At this stage, only the REST API (.NET 10 / ASP.NET Core) is fully ready and operational. The frontend UI is not built yet.",
+    apiReadyBadge: "Self-Hosted API · Backend Only",
+    apiReadyNoticeTitle: "Current Status: Self-Hosted REST API (Backend Only)",
+    apiReadyNoticeDesc: "This project is a REST API deployed on self-hosted infrastructure without a public web domain or frontend UI.",
   },
 };
 
@@ -863,11 +871,101 @@ export const projectsDataI18n: ProjectItemI18n[] = [
   // PROYECTOS PERSONALES (LABS / INNOVATION)
   // ==========================================
   {
+    id: "personal-quincena",
+    projectType: "personal",
+    category: "fullstack",
+    image: projectPersonalImg,
+    liveUrl: "https://quincena.epena.dev",
+    repoUrls: [
+      { label: "GitHub Repo", url: "https://github.com/Eliezeruni-env/quincena" },
+    ],
+    tags: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "SQLite",
+      "Electron",
+      "Docker",
+      "Cloudflare Tunnel",
+    ],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\Quincena",
+    categoryLabel: {
+      es: "Proyecto Personal • Full-Stack / Finanzas Personales",
+      en: "Personal Project • Full-Stack / Personal Finance",
+    },
+    title: {
+      es: "Quincena — Finanzas Personales por Períodos Quincenales",
+      en: "Quincena — Biweekly Personal Finance Platform",
+    },
+    shortDesc: {
+      es: "Aplicación de finanzas personales diseñada para organizar el dinero por períodos quincenales (1–15 y 16–fin de mes) para República Dominicana (RD$). Incluye control de cuentas, presupuestos, metas de ahorro, deudas, pagos recurrentes, lista de deseos, exportación CSV y calculadora de prestaciones laborales (RD y EE. UU.).",
+      en: "Personal finance application designed around biweekly pay periods (1–15 and 16–end of month) for the Dominican Republic (RD$). Features account management, budgets, savings goals, debts, recurring bills, wishlist, CSV reporting, SQLite backups, and a labor severance calculator (DR & US).",
+    },
+    role: {
+      es: "Full Stack Engineer & Creator",
+      en: "Full Stack Engineer & Creator",
+    },
+    overview: {
+      es: "Quincena es una aplicación de finanzas personales orientada a períodos quincenales (1–15 y 16–fin de mes) para República Dominicana (RD$). Centraliza el control de ingresos, gastos, transferencias entre cuentas, presupuestos, metas de ahorro, deudas, pagos recurrentes y lista de deseos, incorporando además reportes con exportación CSV, respaldos directos en SQLite y una calculadora de prestaciones laborales (RD y EE. UU.). Está construida garantizando precisión contable en centavos enteros y atomicidad en base de datos, desplegada en infraestructura self-hosted con Docker y Cloudflare Tunnel.",
+      en: "Quincena is a personal finance application built around biweekly pay cycles (1–15 and 16–end of month) for the Dominican Republic (RD$). It unifies income/expense tracking, account transfers, budgets, savings goals, debt monitoring, recurring payments, and wishlists, alongside CSV report exports, SQLite backups, and a labor benefits/severance calculator (DR & US). Engineered for exact integer-cent accounting precision and database atomicity, deployed on self-hosted infrastructure via Docker and Cloudflare Tunnel.",
+    },
+    architectureHighlights: {
+      es: [
+        "Precisión contable en centavos enteros evitando errores de redondeo de punto flotante en balances y transferencias.",
+        "Persistencia transaccional con atomicidad en base de datos mediante node:sqlite y respaldos exportables.",
+        "Frontend moderno en React 19, TypeScript y Vite con soporte de empaquetado de escritorio en Electron.",
+        "Despliegue en producción en servidor propio containerizado con Docker y enrutado de forma segura mediante Cloudflare Tunnel.",
+      ],
+      en: [
+        "Integer-cent accounting precision eliminating floating-point rounding drift across balances and transfers.",
+        "Transactional persistence with database atomicity powered by node:sqlite and exportable backups.",
+        "Modern React 19, TypeScript, and Vite frontend with Electron desktop packaging support.",
+        "Production deployment on self-hosted Docker infrastructure securely exposed via Cloudflare Tunnel.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Ciclos Quincenales (1–15 y 16–fin de mes): Organización financiera adaptada al flujo salarial de República Dominicana (RD$).",
+        "Control Integral de Dinero: Cuentas, ingresos, gastos, transferencias, presupuestos, deudas, metas de ahorro, pagos recurrentes y lista de deseos.",
+        "Reportes y Respaldos: Exportación de datos a CSV y generación de respaldos completos de la base de datos SQLite.",
+        "Calculadora de Prestaciones Laborales: Estimaciones adaptadas tanto para República Dominicana como para Estados Unidos.",
+      ],
+      en: [
+        "Biweekly Cycles (1–15 & 16–End of Month): Budgeting tailored to Dominican Republic (RD$) payroll schedules.",
+        "Complete Money Management: Accounts, income/expenses, transfers, budgets, debts, savings goals, recurring bills, and wishlists.",
+        "Reports & Backups: One-click CSV data exports and full SQLite database backup management.",
+        "Labor Severance Calculator: Built-in calculations supporting both Dominican Republic and United States rules.",
+      ],
+    },
+    technicalSpecs: [
+      {
+        label: { es: "Frontend", en: "Frontend" },
+        value: { es: "React 19 + TypeScript + Vite + Electron", en: "React 19 + TypeScript + Vite + Electron" },
+      },
+      {
+        label: { es: "Backend & Datos", en: "Backend & Data" },
+        value: { es: "Node.js + node:sqlite (precisión en centavos)", en: "Node.js + node:sqlite (integer-cent precision)" },
+      },
+      {
+        label: { es: "Despliegue", en: "Deployment" },
+        value: { es: "Docker + Cloudflare Tunnel (Self-Hosted)", en: "Docker + Cloudflare Tunnel (Self-Hosted)" },
+      },
+      {
+        label: { es: "Exportación", en: "Export" },
+        value: { es: "Reportes CSV + Respaldo SQLite", en: "CSV Reports + SQLite Backup" },
+      },
+    ],
+  },
+  {
     id: "cuadreenv-usm",
     projectType: "personal",
     category: "security",
     image: usmAnalyticsImg,
     gallery: [usmAnalyticsImg, usmRbacImg, usmUsersImg, usmGeoImg],
+    repoUrls: [
+      { label: "GitHub Repo", url: "https://github.com/Eliezeruni-env/USM" },
+    ],
     tags: ["React", "TypeScript", "Vite", "Node.js", "Express", "PostgreSQL", "JWT", "2FA (TOTP)", "SSE", "Docker"],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\CuadreEnvUSM",
     categoryLabel: { es: "Proyecto Personal • Plano de Control SaaS", en: "Personal Project • SaaS Control Plane" },
@@ -987,6 +1085,7 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     category: "architecture",
     image: projectflowLoginImg,
     gallery: [projectflowLoginImg, projectflowBoardImg, projectflowDashboardImg],
+    liveUrl: "https://tamoenwork.epena.dev",
     tags: [
       "Node.js",
       "Express",
@@ -995,6 +1094,8 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       "PostgreSQL",
       "Supabase",
       "Tailwind CSS",
+      "Docker",
+      "Cloudflare Tunnel",
       "Multi-Tenant SaaS",
       "RBAC",
       "Swagger/OpenAPI",
@@ -1009,8 +1110,8 @@ export const projectsDataI18n: ProjectItemI18n[] = [
       en: "Flagship Personal Project • Multi-Tenant B2B SaaS",
     },
     title: {
-      es: "ProjectFlow (TamoEnWork) — SaaS Multi-Tenant de Gestión Ágil",
-      en: "ProjectFlow (TamoEnWork) — Multi-Tenant Agile Project SaaS",
+      es: "TamoEnWork (ProjectFlow) — SaaS Multi-Tenant de Gestión Ágil",
+      en: "TamoEnWork (ProjectFlow) — Multi-Tenant Agile Project SaaS",
     },
     shortDesc: {
       es: "SaaS Multi-Tenant de gestión ágil de proyectos (inspirado en Azure DevOps y Linear) para agencias y equipos de desarrollo. Incluye aislamiento multi-empresa, RBAC granular (DENY > ALLOW), dependencias con bloqueo automático, auto-asignación inteligente por capacidad, Autopilot de riesgo de sprints, auditoría inmutable y webhooks Git multi-proveedor.",
@@ -1085,66 +1186,235 @@ export const projectsDataI18n: ProjectItemI18n[] = [
           en: "Multer + SheetJS (xlsx) + pdf-parse + OpenAPI (/api-docs)",
         },
       },
+      {
+        label: { es: "Despliegue & API", en: "Deployment & API" },
+        value: {
+          es: "Docker + Cloudflare Tunnel · API: https://api-tamoenwork.epena.dev",
+          en: "Docker + Cloudflare Tunnel · API: https://api-tamoenwork.epena.dev",
+        },
+      },
     ],
   },
   {
     id: "personal-creditflow",
     projectType: "personal",
-    status: "api-ready",
-    category: "backend",
-    image: projectApiReadyImg,
-    tags: [".NET 10", "ASP.NET Core Web API", "C#", "Swagger/OpenAPI", "Arquitectura por Capas", "Git"],
+    category: "fullstack",
+    image: projectPersonalImg,
+    liveUrl: "https://creditflow.epena.dev",
+    tags: [
+      ".NET 10",
+      "ASP.NET Core Web API",
+      "C#",
+      "Swagger/OpenAPI",
+      "Docker",
+      "Cloudflare Tunnel",
+      "Arquitectura por Capas",
+    ],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\CreditFlow",
     repoUrls: [
-      { label: "API (.NET 10)", url: "https://github.com/mrZabala/CreditFlow" },
+      { label: "GitHub Repo", url: "https://github.com/mrZabala/CreditFlow" },
     ],
-    categoryLabel: { es: "Proyecto Personal • API REST (.NET 10)", en: "Personal Project • REST API (.NET 10)" },
+    categoryLabel: { es: "Proyecto Personal • Web App / .NET 10", en: "Personal Project • Web App / .NET 10" },
     title: {
-      es: "CreditFlow — API REST de Gestión de Créditos (.NET 10)",
-      en: "CreditFlow — Credit & Financial Processes REST API (.NET 10)",
+      es: "CreditFlow — Plataforma de Gestión de Créditos",
+      en: "CreditFlow — Credit & Financial Processes Platform",
     },
     shortDesc: {
-      es: "API REST para la gestión de créditos y procesos financieros construida con ASP.NET Core sobre .NET 10 con arquitectura por capas y Swagger/OpenAPI. Actualmente solo tenemos la API totalmente lista.",
-      en: "REST API for credit and financial process management built with ASP.NET Core on .NET 10 using layered architecture and Swagger/OpenAPI. Currently only the backend API is fully ready.",
+      es: "Aplicación web de gestión de créditos y procesos financieros construida con ASP.NET Core sobre .NET 10 con arquitectura por capas, Swagger/OpenAPI y despliegue en producción sobre infraestructura self-hosted con Docker y Cloudflare Tunnel.",
+      en: "Web application for credit and financial workflow management built with ASP.NET Core on .NET 10 using layered architecture, Swagger/OpenAPI, and deployed live on self-hosted infrastructure via Docker and Cloudflare Tunnel.",
     },
-    role: { es: "Backend Architect · API Ready", en: "Backend Architect · API Ready" },
+    role: { es: "Full Stack & Backend Architect", en: "Full Stack & Backend Architect" },
     overview: {
-      es: "Desarrollo de CreditFlow, una API REST para la gestión de créditos y procesos financieros, construida con ASP.NET Core sobre .NET 10. El proyecto utiliza una arquitectura por capas para separar responsabilidades entre la API, la lógica de negocio y el acceso a datos, facilitando su mantenimiento, escalabilidad y evolución. También se está configurando la documentación interactiva mediante Swagger/OpenAPI, aplicando buenas prácticas de diseño, organización del código y validación del proyecto mediante compilación y pruebas. Nota: Actualmente solo contamos con la API REST totalmente lista (sin interfaz frontend todavía).",
-      en: "CreditFlow is a REST API for managing credits and financial workflows, built with ASP.NET Core on .NET 10. It follows a clean layered architecture separating API controllers, business logic, and data access for maintainability, scalability, and evolution. Interactive Swagger/OpenAPI documentation is being configured alongside design best practices, clean code organization, and build/test validation. Note: Currently only the REST API is fully ready (no frontend UI yet).",
+      es: "CreditFlow es una aplicación web y API REST para la gestión de créditos y procesos financieros construida con ASP.NET Core sobre .NET 10. Utiliza una arquitectura por capas que separa limpiamente la capa web/API, la lógica de negocio y el acceso a datos, facilitando su mantenimiento y escalabilidad. Actualmente se encuentra desplegada en producción sobre infraestructura self-hosted en contenedores Docker con enrutamiento seguro mediante Cloudflare Tunnel bajo el dominio creditflow.epena.dev.",
+      en: "CreditFlow is a web application and REST API for managing credits and financial workflows, built with ASP.NET Core on .NET 10. It follows a layered architecture separating web/API endpoints, business logic, and data access for maintainability and scalability. Deployed live in production on self-hosted Docker infrastructure with secure routing through Cloudflare Tunnel at creditflow.epena.dev.",
     },
     architectureHighlights: {
       es: [
         "Arquitectura por capas que separa limpiamente la API, la lógica de negocio y el acceso a datos.",
-        "Construida sobre .NET 10 y ASP.NET Core Web API en C#.",
-        "Documentación interactiva en configuración mediante Swagger / OpenAPI.",
-        "Validación continua del proyecto mediante compilación, pruebas y control de versiones con Git.",
+        "Construida sobre .NET 10 y ASP.NET Core en C# con documentación Swagger / OpenAPI.",
+        "Despliegue en producción sobre infraestructura self-hosted con Docker y enrutamiento seguro vía Cloudflare Tunnel.",
+        "Validación continua mediante compilación, pruebas y control de versiones con Git.",
       ],
       en: [
         "Layered architecture cleanly separating API, business logic, and data access responsibilities.",
-        "Engineered on .NET 10 and ASP.NET Core Web API using C#.",
-        "Interactive endpoint documentation configured with Swagger / OpenAPI.",
-        "Validated via clean builds, automated tests, and structured Git workflows.",
+        "Engineered on .NET 10 and ASP.NET Core using C# with Swagger / OpenAPI documentation.",
+        "Production deployment on self-hosted Docker infrastructure routed securely via Cloudflare Tunnel.",
+        "Validated through clean builds, automated testing, and structured Git workflows.",
       ],
     },
     keyFeatures: {
       es: [
-        "API REST 100% Lista: Endpoints estructurados para gestión de créditos y procesos financieros.",
-        "Separación de Responsabilidades: Capas desacopladas listas para escalar e integrar clientes web o móviles.",
+        "Gestión de Créditos y Procesos Financieros: Flujos y endpoints estructurados en producción.",
+        "Separación de Responsabilidades: Capas desacopladas listas para escalar e integrar nuevos clientes.",
         "Documentación Swagger/OpenAPI: Exploración y prueba interactiva de contratos REST.",
-        "Solo Backend (por ahora): Listo para conectar un futuro cliente frontend.",
+        "Despliegue Self-Hosted en Vivo: Expuesta públicamente de forma segura en https://creditflow.epena.dev.",
       ],
       en: [
-        "100% Ready REST API: Structured endpoints for credit management and financial processes.",
-        "Separation of Concerns: Decoupled layers ready to scale and serve web or mobile clients.",
+        "Credit & Financial Workflow Management: Structured production endpoints and operations.",
+        "Separation of Concerns: Decoupled layers ready to scale and serve additional clients.",
         "Swagger/OpenAPI Documentation: Interactive exploration and testing of REST contracts.",
-        "Backend Only (for now): Ready to power a future frontend application.",
+        "Live Self-Hosted Deployment: Publicly accessible with zero-trust routing at https://creditflow.epena.dev.",
       ],
     },
     technicalSpecs: [
-      { label: { es: "Estado", en: "Status" }, value: { es: "Solo API REST totalmente lista", en: "REST API Ready (Backend Only)" } },
-      { label: { es: "Framework", en: "Framework" }, value: { es: ".NET 10 + ASP.NET Core Web API (C#)", en: ".NET 10 + ASP.NET Core Web API (C#)" } },
-      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Arquitectura por Capas", en: "Layered Architecture" } },
-      { label: { es: "Documentación", en: "Documentation" }, value: { es: "Swagger / OpenAPI + Git", en: "Swagger / OpenAPI + Git" } },
+      { label: { es: "Framework", en: "Framework" }, value: { es: ".NET 10 + ASP.NET Core (C#)", en: ".NET 10 + ASP.NET Core (C#)" } },
+      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Arquitectura por Capas + Swagger/OpenAPI", en: "Layered Architecture + Swagger/OpenAPI" } },
+      { label: { es: "Despliegue", en: "Deployment" }, value: { es: "Docker + Cloudflare Tunnel (Self-Hosted)", en: "Docker + Cloudflare Tunnel (Self-Hosted)" } },
+      { label: { es: "Estado", en: "Status" }, value: { es: "En Producción (Live)", en: "Live in Production" } },
+    ],
+  },
+  {
+    id: "personal-fastapi-learn",
+    projectType: "personal",
+    status: "api-ready",
+    category: "backend",
+    image: projectSelfHostedApiImg,
+    tags: [
+      "Python 3.12",
+      "FastAPI",
+      "SQLAlchemy",
+      "Alembic",
+      "PostgreSQL",
+      "Pydantic",
+      "OMDb API",
+      "Docker",
+    ],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\fastApi-Learn",
+    categoryLabel: {
+      es: "Proyecto Personal • Backend / API REST",
+      en: "Personal Project • Backend / REST API",
+    },
+    title: {
+      es: "fastApi-Learn (Movies API) — API REST de Gestión de Películas",
+      en: "fastApi-Learn (Movies API) — Movie Management REST API",
+    },
+    shortDesc: {
+      es: "API REST de gestión de películas desarrollada en FastAPI (Python 3.12) con arquitectura por capas (controladores, servicios, repositorios y esquemas Pydantic), integración con OMDb API, migraciones con Alembic y persistencia en PostgreSQL.",
+      en: "Movie management REST API built with FastAPI (Python 3.12) following a layered architecture (controllers, services, repositories, and Pydantic schemas), OMDb API integration, Alembic migrations, and PostgreSQL persistence.",
+    },
+    role: {
+      es: "Backend Developer · Self-Hosted API",
+      en: "Backend Developer · Self-Hosted API",
+    },
+    overview: {
+      es: "fastApi-Learn es una API REST para gestión de películas construida con Python 3.12 y FastAPI siguiendo una arquitectura por capas bien definida (controladores, servicios, repositorios y modelos/esquemas Pydantic). Integra consultas externas con la API de OMDb para enriquecer el catálogo cinematográfico, administra la evolución del esquema mediante migraciones con Alembic y persiste datos en PostgreSQL dentro de un entorno containerizado con Docker en infraestructura self-hosted.",
+      en: "fastApi-Learn is a movie management REST API engineered with Python 3.12 and FastAPI using a clean layered architecture (controllers, services, repositories, and Pydantic schemas). It integrates external lookups against the OMDb API to enrich film metadata, manages relational schema evolution via Alembic migrations, and persists data in PostgreSQL inside a Dockerized self-hosted environment.",
+    },
+    architectureHighlights: {
+      es: [
+        "Arquitectura por capas (controladores, servicios, repositorios y esquemas Pydantic) que garantiza bajo acoplamiento y alta testabilidad.",
+        "Integración externa con la API de OMDb para consulta y enriquecimiento de metadatos de películas.",
+        "Persistencia relacional en PostgreSQL gestionada con SQLAlchemy ORM y migraciones versionadas con Alembic.",
+        "Documentación interactiva OpenAPI / Swagger generada automáticamente por FastAPI y ejecución containerizada con Docker.",
+      ],
+      en: [
+        "Layered architecture (controllers, services, repositories, and Pydantic schemas) ensuring low coupling and high testability.",
+        "External OMDb API integration for querying and enriching movie metadata.",
+        "Relational persistence in PostgreSQL powered by SQLAlchemy ORM and versioned Alembic migrations.",
+        "Auto-generated OpenAPI / Swagger interactive docs via FastAPI, deployed in Docker containers on self-hosted infrastructure.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "CRUD Completo de Películas: Endpoints REST validados con esquemas estrictos de Pydantic.",
+        "Integración con OMDb API: Consulta y sincronización de información externa de títulos cinematográficos.",
+        "Migraciones Controladas: Evolución segura de la base de datos PostgreSQL mediante Alembic.",
+        "Servicio Backend Self-Hosted: Desplegado en infraestructura privada Docker sin exposición de dominio público.",
+      ],
+      en: [
+        "Complete Movies CRUD: REST endpoints validated with strict Pydantic request/response schemas.",
+        "OMDb API Integration: External lookup and enrichment of movie catalog details.",
+        "Controlled Migrations: Safe PostgreSQL schema evolution managed with Alembic.",
+        "Self-Hosted Backend Service: Deployed on private Docker infrastructure without public web exposure.",
+      ],
+    },
+    technicalSpecs: [
+      {
+        label: { es: "Framework", en: "Framework" },
+        value: { es: "Python 3.12 + FastAPI + Pydantic", en: "Python 3.12 + FastAPI + Pydantic" },
+      },
+      {
+        label: { es: "Persistencia", en: "Persistence" },
+        value: { es: "SQLAlchemy + Alembic + PostgreSQL", en: "SQLAlchemy + Alembic + PostgreSQL" },
+      },
+      {
+        label: { es: "Integración", en: "Integration" },
+        value: { es: "OMDb API + OpenAPI / Swagger", en: "OMDb API + OpenAPI / Swagger" },
+      },
+      {
+        label: { es: "Despliegue", en: "Deployment" },
+        value: { es: "Self-Hosted API (Docker · Red Privada)", en: "Self-Hosted API (Docker · Private Network)" },
+      },
+    ],
+  },
+  {
+    id: "personal-lab-datos-devops",
+    projectType: "personal",
+    status: "api-ready",
+    category: "backend",
+    image: projectPersonalImg,
+    repoUrls: [
+      { label: "GitHub Repo", url: "https://github.com/mrZabala/lab-datos-devops" },
+    ],
+    tags: ["Docker", "PostgreSQL", "DevOps", "Self-Hosted", "Data Engineering"],
+    repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\lab-datos-devops",
+    categoryLabel: {
+      es: "Proyecto Personal • Datos & DevOps (Self-Hosted)",
+      en: "Personal Project • Data & DevOps (Self-Hosted)",
+    },
+    title: {
+      es: "LabDatos-Devops — Laboratorio de Datos e Infraestructura Docker",
+      en: "LabDatos-Devops — Data & Docker Infrastructure Lab",
+    },
+    shortDesc: {
+      es: "Entorno de laboratorio de datos y prácticas DevOps desplegado en infraestructura self-hosted con contenedores Docker y persistencia dedicada en PostgreSQL sobre red interna.",
+      en: "Data engineering and DevOps practice environment deployed on self-hosted infrastructure using Docker containers and dedicated PostgreSQL persistence over a private network.",
+    },
+    role: {
+      es: "DevOps & Backend Developer",
+      en: "DevOps & Backend Developer",
+    },
+    overview: {
+      es: "LabDatos-Devops es un proyecto personal enfocado en experimentación de datos, persistencia relacional y despliegue containerizado con Docker. Opera en infraestructura propia (self-hosted) dentro de red interna con una instancia dedicada de PostgreSQL, priorizando reproducibilidad de entornos y buenas prácticas de infraestructura.",
+      en: "LabDatos-Devops is a personal project focused on data experimentation, relational persistence, and containerized deployment with Docker. It runs on self-hosted infrastructure over a private network with a dedicated PostgreSQL instance, prioritizing reproducible environments and clean infrastructure practices.",
+    },
+    architectureHighlights: {
+      es: [
+        "Orquestación reproducible mediante contenedores Docker en infraestructura self-hosted.",
+        "Instancia dedicada de PostgreSQL aislada en red privada sin exposición directa a Internet.",
+        "Estructura orientada a flujos de datos, pruebas de persistencia y prácticas DevOps.",
+      ],
+      en: [
+        "Reproducible container orchestration using Docker on self-hosted infrastructure.",
+        "Dedicated PostgreSQL instance isolated on a private network without direct public exposure.",
+        "Designed for data workflows, persistence testing, and DevOps engineering practices.",
+      ],
+    },
+    keyFeatures: {
+      es: [
+        "Infraestructura Containerizada: Despliegue aislado y portable mediante Docker.",
+        "Persistencia en PostgreSQL: Base de datos relacional dedicada para laboratorio de datos.",
+        "Entorno Self-Hosted Privado: Operación segura en red interna con repositorio en GitHub.",
+      ],
+      en: [
+        "Containerized Infrastructure: Isolated, portable deployment powered by Docker.",
+        "PostgreSQL Persistence: Dedicated relational database for data lab workloads.",
+        "Private Self-Hosted Environment: Secure internal network operation with GitHub repository.",
+      ],
+    },
+    technicalSpecs: [
+      {
+        label: { es: "Infraestructura", en: "Infrastructure" },
+        value: { es: "Docker (Self-Hosted · Red Privada)", en: "Docker (Self-Hosted · Private Network)" },
+      },
+      {
+        label: { es: "Base de Datos", en: "Database" },
+        value: { es: "PostgreSQL Dedicado", en: "Dedicated PostgreSQL" },
+      },
+      {
+        label: { es: "Categoría", en: "Category" },
+        value: { es: "Laboratorio de Datos & DevOps", en: "Data & DevOps Lab" },
+      },
     ],
   },
   {
@@ -1298,53 +1568,91 @@ export const projectsDataI18n: ProjectItemI18n[] = [
     projectType: "personal",
     category: "fullstack",
     image: projectPersonalImg,
-    tags: ["Full Stack", "REST API", "Web App", "Finanzas Personales", "Clean Architecture"],
+    liveUrl: "https://micualto.epena.dev",
+    tags: [
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Docker",
+      "Recharts",
+      "Zustand",
+      "React Query",
+      "JWT",
+      "Argon2",
+      "Zod",
+      "Swagger",
+    ],
     repoPath: "C:\\Users\\pelie\\source\\repos\\MyDev\\MiCualtoEnv",
     repoUrls: [
       { label: "API (Backend)", url: "https://github.com/Eliezeruni-env/MiCualtoEnv-Api" },
       { label: "Web App (Frontend)", url: "https://github.com/Eliezeruni-env/MiCualtoEnv-Web" },
     ],
-    categoryLabel: { es: "Proyecto Personal • Finanzas & Control Financiero", en: "Personal Project • Personal Finance & Budgeting" },
+    categoryLabel: {
+      es: "Proyecto Personal • Full-Stack / Finanzas Personales",
+      en: "Personal Project • Full-Stack / Personal Finance",
+    },
     title: {
-      es: "MiCualtoEnv — Plataforma de Control Financiero Personal",
-      en: "MiCualtoEnv — Personal Finance & Expense Control Platform",
+      es: "MiCualto — Plataforma Full-Stack de Finanzas Personales",
+      en: "MiCualto — Full-Stack Personal Finance Platform",
     },
     shortDesc: {
-      es: "Aplicación Full Stack desacoplada (API + Web App) diseñada para el control financiero personal, registro de ingresos/gastos y seguimiento de presupuestos.",
-      en: "Decoupled Full Stack application (API + Web App) engineered for personal finance management, income/expense tracking, and budgeting.",
+      es: "Plataforma full-stack de gestión financiera con arquitectura cliente-servidor. Frontend en React 18, Tailwind CSS y Recharts (Zustand / React Query) conectado a una API REST en Express + Prisma ORM + PostgreSQL con autenticación JWT/Argon2, Zod y Swagger.",
+      en: "Full-stack personal finance platform with client-server architecture. React 18, Tailwind CSS, and Recharts frontend (Zustand / React Query) powered by an Express + Prisma ORM + PostgreSQL REST API featuring JWT/Argon2 auth, Zod validation, and Swagger docs.",
     },
     role: { es: "Full Stack Creator", en: "Full Stack Creator" },
     overview: {
-      es: "MiCualtoEnv es un proyecto personal dividido en dos repositorios desacoplados (MiCualtoEnv-Api y MiCualtoEnv-Web) orientado a la gestión financiera personal, permitiendo organizar ingresos, gastos, categorías y balances desde una interfaz web moderna conectada a su propia API REST.",
-      en: "MiCualtoEnv is a personal Full Stack platform split into two decoupled repositories (MiCualtoEnv-Api and MiCualtoEnv-Web) focused on personal finance management—tracking income, expenses, categories, and balances via a dedicated REST API.",
+      es: "MiCualto es una plataforma full-stack de gestión financiera con arquitectura cliente-servidor desacoplada (MiCualtoEnv-Web y MiCualtoEnv-Api). Ofrece un frontend moderno en React 18 + Vite + Tailwind CSS con gráficos interactivos en Recharts y manejo de estado con Zustand y React Query, respaldado por una API REST en Node.js + Express + TypeScript documentada con Swagger, autenticación robusta con JWT y hashing Argon2, validación estricta con Zod y persistencia en PostgreSQL mediante Prisma ORM, desplegada con Docker y Cloudflare Tunnel.",
+      en: "MiCualto is a full-stack personal finance management platform built with a decoupled client-server architecture (MiCualtoEnv-Web & MiCualtoEnv-Api). It features a modern React 18 + Vite + Tailwind CSS frontend with interactive Recharts visualizations and Zustand/React Query state management, backed by a Swagger-documented Node.js + Express + TypeScript REST API using JWT + Argon2 authentication, Zod validation, and PostgreSQL persistence via Prisma ORM, deployed with Docker and Cloudflare Tunnel.",
     },
     architectureHighlights: {
       es: [
-        "Arquitectura Full Stack desacoplada en dos repositorios independientes (API + Web).",
-        "Separación limpia entre presentación web y lógica de negocio / persistencia.",
-        "Control de versiones estructurado y código público disponible en GitHub.",
+        "Arquitectura cliente-servidor desacoplada en contenedores Docker y expuesta en producción en micualto.epena.dev.",
+        "Autenticación y seguridad endurecida mediante JWT, hashing de contraseñas con Argon2 y validación de esquemas con Zod.",
+        "Persistencia relacional tipada en PostgreSQL dedicada mediante Prisma ORM y documentación interactiva Swagger.",
+        "Frontend reactivo en React 18, TypeScript y Tailwind CSS con gestión de estado mediante Zustand y caché de servidor con React Query.",
       ],
       en: [
-        "Decoupled Full Stack architecture split across two repositories (API + Web).",
-        "Clean separation between web UI presentation and backend business logic/persistence.",
-        "Structured version control with public source code available on GitHub.",
+        "Decoupled client-server architecture running in Docker containers and live in production at micualto.epena.dev.",
+        "Hardened authentication and security using JWT, Argon2 password hashing, and strict Zod schema validation.",
+        "Type-safe relational persistence on dedicated PostgreSQL with Prisma ORM and interactive Swagger documentation.",
+        "Reactive React 18, TypeScript, and Tailwind CSS frontend using Zustand for client state and React Query for server caching.",
       ],
     },
     keyFeatures: {
       es: [
-        "Gestión de Ingresos y Gastos: Registro estructurado de movimientos financieros personales.",
-        "Arquitectura API + Web: Comunicación vía endpoints REST desacoplados.",
-        "Repositorios Públicos: Código fuente disponible para Backend y Frontend en GitHub.",
+        "Gestión Financiera Personal: Control estructurado de ingresos, gastos, categorías y balances en tiempo real.",
+        "Analítica Visual Interactiva: Gráficos financieros y resúmenes dinámicos construidos con Recharts.",
+        "API REST Documentada: Contratos claros y verificables mediante Swagger UI con validación Zod.",
+        "Seguridad de Grado Producción: Sesiones JWT y protección de credenciales con Argon2 sobre PostgreSQL.",
       ],
       en: [
-        "Income & Expense Tracking: Structured logging of personal financial movements.",
-        "API + Web Architecture: Communication via decoupled REST endpoints.",
-        "Public Repositories: Source code available for both Backend and Frontend on GitHub.",
+        "Personal Finance Management: Structured tracking of income, expenses, categories, and real-time balances.",
+        "Interactive Visual Analytics: Financial charts and dynamic summaries built with Recharts.",
+        "Documented REST API: Clear, testable API contracts via Swagger UI with Zod payload validation.",
+        "Production-Grade Security: JWT sessions and Argon2 credential hashing backed by PostgreSQL.",
       ],
     },
     technicalSpecs: [
-      { label: { es: "Arquitectura", en: "Architecture" }, value: { es: "Full Stack Desacoplado (API + Web)", en: "Decoupled Full Stack (API + Web)" } },
-      { label: { es: "Repositorios", en: "Repositories" }, value: { es: "MiCualtoEnv-Api + MiCualtoEnv-Web", en: "MiCualtoEnv-Api + MiCualtoEnv-Web" } },
+      {
+        label: { es: "Frontend", en: "Frontend" },
+        value: { es: "React 18 + TypeScript + Vite + Tailwind CSS + Recharts + Zustand/React Query", en: "React 18 + TypeScript + Vite + Tailwind CSS + Recharts + Zustand/React Query" },
+      },
+      {
+        label: { es: "Backend", en: "Backend" },
+        value: { es: "Node.js + Express + TypeScript + Zod + Swagger", en: "Node.js + Express + TypeScript + Zod + Swagger" },
+      },
+      {
+        label: { es: "Datos & Seguridad", en: "Data & Security" },
+        value: { es: "Prisma ORM + PostgreSQL + JWT + Argon2", en: "Prisma ORM + PostgreSQL + JWT + Argon2" },
+      },
+      {
+        label: { es: "Despliegue", en: "Deployment" },
+        value: { es: "Docker + Cloudflare Tunnel (Self-Hosted)", en: "Docker + Cloudflare Tunnel (Self-Hosted)" },
+      },
     ],
   },
   {

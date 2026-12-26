@@ -46,8 +46,12 @@ function Project() {
       if (activeFilter === "detp") return p.id.includes("detp");
       if (activeFilter === "cuadreenv") return p.id.includes("cuadreenv");
       if (activeFilter === "cuadreenv-usm") return p.id === "cuadreenv-usm";
+      if (activeFilter === "quincena") return p.id.includes("quincena");
+      if (activeFilter === "micualto") return p.id.includes("micualto");
       if (activeFilter === "projectflow") return p.id.includes("projectflow");
       if (activeFilter === "creditflow") return p.id.includes("creditflow");
+      if (activeFilter === "fastapi-learn") return p.id.includes("fastapi-learn");
+      if (activeFilter === "lab-datos") return p.id.includes("lab-datos-devops");
       if (activeFilter === "ecoruta") return p.id === "ecoruta-rd";
       if (activeFilter === "filmradar") return p.id.includes("filmradar");
       if (activeFilter === "games-world") return p.id.includes("games-world");
@@ -163,6 +167,18 @@ function Project() {
           ) : projectType === "personal" ? (
             <>
               <button
+                className={`filter-tab ${activeFilter === "quincena" ? "active" : ""}`}
+                onClick={() => setActiveFilter("quincena")}
+              >
+                <CodeIcon fontSize="small" /> {t.filterQuincena}
+              </button>
+              <button
+                className={`filter-tab ${activeFilter === "micualto" ? "active" : ""}`}
+                onClick={() => setActiveFilter("micualto")}
+              >
+                <CodeIcon fontSize="small" /> {t.filterMiCualto}
+              </button>
+              <button
                 className={`filter-tab ${activeFilter === "projectflow" ? "active" : ""}`}
                 onClick={() => setActiveFilter("projectflow")}
               >
@@ -172,7 +188,19 @@ function Project() {
                 className={`filter-tab ${activeFilter === "creditflow" ? "active" : ""}`}
                 onClick={() => setActiveFilter("creditflow")}
               >
-                <ApiIcon fontSize="small" /> {t.filterCreditFlow}
+                <HubIcon fontSize="small" /> {t.filterCreditFlow}
+              </button>
+              <button
+                className={`filter-tab ${activeFilter === "fastapi-learn" ? "active" : ""}`}
+                onClick={() => setActiveFilter("fastapi-learn")}
+              >
+                <ApiIcon fontSize="small" /> {t.filterFastApiLearn}
+              </button>
+              <button
+                className={`filter-tab ${activeFilter === "lab-datos" ? "active" : ""}`}
+                onClick={() => setActiveFilter("lab-datos")}
+              >
+                <StorageIcon fontSize="small" /> {t.filterLabDatos}
               </button>
               <button
                 className={`filter-tab ${activeFilter === "cuadreenv" ? "active" : ""}`}
